@@ -38,6 +38,8 @@
 | OPT-007 | P1 | Complete Integer and Mixed-Integer Models lesson, comparison and Python | Done | OPT_007_REVIEW.md; candidate/main/Pages/public verification |
 | OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
-| OPT-009 | P1 | Enumeration, Search, and Complexity — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
+| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009 released; five lessons and LAB-D remain |
+| OPT-010 | P1 | LP Relaxations and Bounds — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** a693042230b24ce0ad634e659299f5164d6460c6; see OPT_008_REVIEW.md. M5 is complete; M6/OPT-009 instructional design is next. Earlier releases remain accepted; AT-001 remains unexecuted.
+**Published teaching source:** 333a19d6efa23dfb37e123dd0deb69cf36b587ce; see OPT_009_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-010 instructional design is next and not started. AT-001 remains unexecuted.

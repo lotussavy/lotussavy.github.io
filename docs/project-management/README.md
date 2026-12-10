@@ -7,7 +7,7 @@
 
 ## Current checkpoint
 
-OPT-008 Model Assumptions and Validation and its reusable/standalone Model Audit Lab are released and verified live. M5/Level 2 is complete: eight total lessons, eight activities,43 glossary terms and 59 catalog entries. Read PROJECT_STATE.md and OPT_008_REVIEW.md for evidence and the next OPT-009/Algorithms design milestone. Prior releases remain accepted; AT-001 is unexecuted and OPT-009 is not started.
+OPT-009 Enumeration, Search, and Complexity and its reusable/standalone Enumeration Explorer are released and verified live. Nine lessons, nine activities, 48 glossary terms and 66 catalog entries are available. The foundation MVP and M5 remain accepted; M6 is in progress. Read PROJECT_STATE.md and OPT_009_REVIEW.md for evidence and the next OPT-010 design milestone. AT-001 remains unexecuted; OPT-010 is not started.
 
 ## Daily targets
 Read [DAILY_TARGETS.md](DAILY_TARGETS.md) for the current scope agreement and next owner-directed working target.

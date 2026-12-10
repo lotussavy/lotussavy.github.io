@@ -1,5 +1,21 @@
 # Project Changelog
 
+## 2026-12-10 — OPT-009 released; algorithms expansion started
+
+Teaching source 333a19d6efa23dfb37e123dd0deb69cf36b587ce passed [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125820), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125793), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061459), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061602), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061402). OPT_009_REVIEW.md records exact release evidence and review limits.
+
+Released the eleven-section lesson, five assessments, reusable/standalone Enumeration Explorer, exact Python and five glossary terms. Navigation connects nine lessons/activities, 48 terms and 66 entries. Full coverage certifies the finite model; incomplete discoveries, ties, no-incumbent states and complexity assumptions remain explicit.
+
+- 84 Node checks pass: 80 model/data/search and four generated catalog/metadata tests. New coverage includes 549 count settings, 720 full project models in both orders against independent capacity DP, and 8,288 independently checked prefix records.
+- Nine Python examples execute; 28 regressions pass, including 720 new HiGHS comparisons, complete DP ties and displayed/downloaded source identity.
+- Twelve behavior suites and 69 accessibility/reflow audits pass on 23 routes at 1280/375/320px. Strict build checks 124 HTML pages and 5,503 local references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125820), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125793), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061459), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061602), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061402).
+- Direct production controls, prefixes, exact completion, ties, infeasibility, navigation and 46 mathematical passages with assistive-MathML alternatives verified, with zero renderer errors. All 23 public routes return HTTP200; 30 JS/Python files match source; deployed catalog/metadata tests pass.
+- Main simulated mobile Lighthouse: performance 85, accessibility 100, SEO 100, LCP 3.4 s, CLS 0, TBT 270 ms. These are lab measurements, not field performance. AT-001 remains unexecuted.
+
+OPT-009 is complete; M5 remains accepted and M6 is in progress. Blueprint v2.1 and current handoff identify OPT-010: LP Relaxations and Bounds as next, not started. Documentation-only closeout preserves tested teaching code. Earlier entries remain historical evidence.
+
+
 ## 2026-12-09 — OPT-008 released; modeling expansion complete
 
 Teaching source a693042230b24ce0ad634e659299f5164d6460c6 passed [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48474769543), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48474769547), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475221002), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475220997), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475219989). OPT_008_REVIEW.md records exact evidence and the M5 acceptance scope.
