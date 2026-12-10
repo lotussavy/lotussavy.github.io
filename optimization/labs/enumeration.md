@@ -21,9 +21,9 @@ concepts: [enumeration, search-space, combinatorial-growth, time-complexity, big
 labs: [enumeration-explorer]
 reviewed_on: 2026-12-10
 last_modified_at: 2026-12-10
-math_reviewed: false
-accessibility_reviewed: false
-code_verified: false
+math_reviewed: true
+accessibility_reviewed: true
+code_verified: true
 robots: index,follow
 sitemap: true
 ---

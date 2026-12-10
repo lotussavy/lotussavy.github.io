@@ -67,7 +67,7 @@
         say('chart-desc', r.value === null ? 'No feasible incumbent has been found. The trace begins only after a feasible assignment is checked.' : 'After ' + r.checked + ' of ' + r.total + ' checks, best benefit is ' + r.value + '. The staircase shows the best feasible value so far; blank future steps are unchecked. The full numerical trace is below.');
         say('status', r.status + '. Checked ' + r.checked + ' of ' + r.total + '; feasible found ' + r.feasible + ', rejected ' + r.rejected + '. ' + get('incumbent').textContent + '. ' + r.certificate);
         return r;
-      } catch (error) { pause(); get('error').hidden = false; get('play').textContent = 'Play search'; return null; }
+      } catch (error) { pause(); get('error').hidden = false; get('play').textContent = 'Play search'; say('search-status', 'Paused — invalid inputs'); return null; }
     }
     function advance(amount) { if (!render()) return; checked = Math.min(current.total, checked + amount); if (checked === current.total) pause(); render(); }
     function restart() { pause(); checked = 0; render(); }
@@ -93,7 +93,7 @@
     });
     motion.addEventListener('change', function () { pause(); render(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) { pause(); render(); } });
-    window.addEventListener('pagehide', pause);
+    window.addEventListener('pagehide', function () { pause(); render(); });
     get('count-controls').disabled = false; get('controls').disabled = false; renderCounts(); render();
   });
 }());

@@ -13,3 +13,7 @@ Eight new Node groups pass, including all 549 count settings, all 720 project/ca
 ## First candidate findings
 
 Candidate 7fdc6abc9f96baf1282e07274be725ae66a2aed1 passed 80 model/data/search checks, four generated-catalog checks, Python verification, the strict 124-page/5,503-reference build, every retained behavior suite and 69 accessibility/reflow audits. The new behavior suite stopped at an immediate assertion after changing the reduced-motion preference: its media-query change event is asynchronous. The assertion now waits for the observable disabled control and still requires the same result. No assertion or threshold was removed. Explicit TeX brace commands also preserve visible set notation through Markdown processing. All flags remain false pending the complete corrected run.
+
+## Corrected candidate verification
+
+Corrected source e59edcd5fd0ef5da6f188e20ead3ac72b60908a3 passed the complete Optimization job in run 48584336639: 80 model/data/search tests, four generated-catalog tests, nine executable Python examples and 28 regressions, all twelve behavior suites and 69 accessibility/reflow audits. All five new knowledge checks, source identity, mathematical rendering, playback, reduced motion, mobile and static fallback passed. Review flags now record this executed scope. Final review also makes paused invalid-input state explicit and refreshes paused state before navigation; these changes retain the last valid trace. The final candidate reruns all gates before promotion; main/Pages/public checks remain pending.

@@ -66,6 +66,7 @@ const {chromium}=require('playwright');
       const before=await lab.locator('[data-en-ledger]').innerText();
       await order.evaluate(el=>{el.value='';el.dispatchEvent(new Event('change',{bubbles:true}));});
       assert.equal(await lab.locator('[data-en-error]').isVisible(),true);assert.equal(await lab.locator('[data-en-ledger]').innerText(),before);
+      assert.equal(await status.innerText(),'Paused — invalid inputs');
       await step.click();assert.equal(await lab.locator('[data-en-error]').isVisible(),true);
       await reset.click();assert.equal(await lab.locator('[data-en-error]').isVisible(),false);assert.equal(await checked.innerText(),'0 / 16');
       for(const summary of await lab.locator('summary').all())await summary.click();
