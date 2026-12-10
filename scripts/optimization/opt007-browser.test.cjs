@@ -67,7 +67,7 @@ const {chromium}=require('playwright');
         const quizzes=page.locator('details').filter({has:page.locator('summary strong')});assert.equal(await quizzes.count(),5);
         for(const q of await quizzes.all()){await q.locator('summary').click();assert.equal(await q.getAttribute('open'),'');}
         assert.ok(await page.locator('mjx-container').count()>=20);assert.equal(await page.locator('mjx-merror').count(),0);
-        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),0);
+        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),1);
         const file=await page.request.get(base+'/assets/code/optimization/opt007_example.py');assert.equal(file.status(),200);assert.equal(await file.text(),fs.readFileSync('assets/code/optimization/opt007_example.py','utf8'));
       }
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');

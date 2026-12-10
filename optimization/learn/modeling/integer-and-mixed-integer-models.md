@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "Linear Programs and Geometry"
   url: /optimization/learn/modeling/linear-programs-and-geometry/
+next_lesson:
+  title: "Model Assumptions and Validation"
+  url: /optimization/learn/modeling/model-assumptions-and-validation/
 concepts: [integer-program, mixed-integer-linear-program, lp-relaxation, integrality-gap, binary-variable, optimality-certificate]
 labs: [integrality-comparison]
 reviewed_on: 2026-12-09
@@ -323,7 +326,7 @@ No. With nonnegative t, u=0 forces t=0, while u=1 permits every duration from0 t
 
 Domains encode which decisions may be chosen. LP, MILP and ILP can share the same linear objective and constraints while having different feasible sets, optima or feasibility status. For fixed maximization data, LP relaxation supplies an upper bound. Rounding supplies neither a general feasibility guarantee nor an optimality certificate. Verify the restricted decision and preserve its actual ties and continuous intervals.
 
-Return to the [standalone Integrality Comparison]({{ '/optimization/labs/integrality/' | relative_url }}) or revisit [OPT-006's LP geometry]({{ '/optimization/learn/modeling/linear-programs-and-geometry/' | relative_url }}). **OPT-008: Model Assumptions and Validation** is the next planned lesson; it has not been released.
+Return to the [standalone Integrality Comparison]({{ '/optimization/labs/integrality/' | relative_url }}) or revisit [OPT-006's LP geometry]({{ '/optimization/learn/modeling/linear-programs-and-geometry/' | relative_url }}). Continue to [OPT-008: Model Assumptions and Validation]({{ '/optimization/learn/modeling/model-assumptions-and-validation/' | relative_url }}) to audit requirements, units, assumptions and evidence.
 
 ### References and reproducibility
 

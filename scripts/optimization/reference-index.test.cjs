@@ -10,10 +10,10 @@ const data = JSON.parse(fs.readFileSync(path.join(site, 'optimization/search-ind
 const index = m.prepareEntries(data.entries);
 
 test('generated catalog contains exactly the current glossary and every released lesson/activity', () => {
-  assert.equal(data.version, 1); assert.equal(index.length, 52);
-  assert.equal(index.filter(e => e.kind === 'term').length, 38);
-  assert.equal(index.filter(e => e.kind === 'lesson').length, 7);
-  assert.equal(index.filter(e => e.kind === 'lab').length, 7);
+  assert.equal(data.version, 1); assert.equal(index.length, 59);
+  assert.equal(index.filter(e => e.kind === 'term').length, 43);
+  assert.equal(index.filter(e => e.kind === 'lesson').length, 8);
+  assert.equal(index.filter(e => e.kind === 'lab').length, 8);
   for (const entry of index) {
     assert.ok(!entry.url.includes('template-preview') && !entry.url.includes('profit-preview'));
     const [route, anchor] = entry.url.split('#');
@@ -45,6 +45,9 @@ test('published index provides expected aliases, lesson IDs and scoped results',
   assert.equal(m.search(index, 'OPT007', 'lesson')[0].entry.id, 'page:OPT-007');
   assert.equal(m.search(index, 'Integrality Comparison', 'lab')[0].entry.id, 'page:OPT-007-ACTIVITY');
   assert.equal(m.search(index, 'MILP', 'term')[0].entry.id, 'term:mixed-integer-linear-program');
+  assert.equal(m.search(index, 'OPT008', 'lesson')[0].entry.id, 'page:OPT-008');
+  assert.equal(m.search(index, 'Model Audit Lab', 'lab')[0].entry.id, 'page:OPT-008-ACTIVITY');
+  assert.equal(m.search(index, 'units check', 'term')[0].entry.id, 'term:dimensional-consistency');
   assert.ok(m.search(index, 'budget', 'lab').some(hit => hit.entry.id === 'page:OPT-002-ACTIVITY'));
   assert.equal(m.search(index, 'unreleasedquizzicalterm', 'all').length, 0);
 });
@@ -54,7 +57,7 @@ test('every MVP route is indexable at one canonical URL; previews stay off the s
     '/optimization/concepts/', '/optimization/search/',
     ...data.entries.filter(e => e.kind !== 'term').map(e => e.url)];
   const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
-  assert.equal(routes.length, 19);
+  assert.equal(routes.length, 21);
   for (const route of routes) {
     const html = fs.readFileSync(path.join(site, route, 'index.html'), 'utf8');
     assert.equal((html.match(/<meta name="robots"/g) || []).length, 1, route);

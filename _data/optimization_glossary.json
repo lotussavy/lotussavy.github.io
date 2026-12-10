@@ -117,6 +117,22 @@
     ]
   },
   {
+    "id": "dimensional-consistency",
+    "title": "Dimensional consistency",
+    "aliases": [
+      "unit consistency",
+      "units check"
+    ],
+    "definition": "Compatibility of measurement units in equalities, inequalities and sums, with explicit conversions when representations differ.",
+    "example": "0.5n≤T uses hours on both sides;30n≤60T uses minutes. Comparing30n minutes directly with T hours is rejected before solving.",
+    "lesson": "OPT-008",
+    "related": [
+      "parameter",
+      "constraint",
+      "model-verification"
+    ]
+  },
+  {
     "id": "exhaustive-enumeration",
     "title": "Exhaustive enumeration",
     "aliases": [
@@ -433,6 +449,54 @@
     ]
   },
   {
+    "id": "model-assumption",
+    "title": "Model assumption",
+    "aliases": [
+      "assumption",
+      "modeling assumption"
+    ],
+    "definition": "A stated condition or simplification used to represent a decision setting. Its suitability depends on the intended use and supporting evidence.",
+    "example": "OPT-008 assumes each completed kit is sold in the same period, takes30 minutes and has constant unit revenue and cost; no inventory or setup effects are represented.",
+    "lesson": "OPT-008",
+    "related": [
+      "parameter",
+      "model-validation",
+      "sensitivity-analysis"
+    ]
+  },
+  {
+    "id": "model-validation",
+    "title": "Model validation",
+    "aliases": [
+      "validation",
+      "fitness for intended use"
+    ],
+    "definition": "Assessing whether a model adequately represents its intended real situation, using domain review, relevant evidence and stated acceptance criteria.",
+    "example": "Observed production and sales records could test the kit assumptions for a defined business use. Synthetic sensitivity rows alone provide no empirical validation.",
+    "lesson": "OPT-008",
+    "related": [
+      "model-assumption",
+      "model-verification",
+      "sensitivity-analysis"
+    ]
+  },
+  {
+    "id": "model-verification",
+    "title": "Model verification",
+    "aliases": [
+      "verification",
+      "implementation verification"
+    ],
+    "definition": "Checking that a model implementation faithfully performs the calculations and rules of its specified mathematical formulation.",
+    "example": "Independent enumeration and an interval certificate agree on the kit optimum4. They do not prove that actual processing times or demand match the assumptions.",
+    "lesson": "OPT-008",
+    "related": [
+      "model-validation",
+      "optimality-certificate",
+      "dimensional-consistency"
+    ]
+  },
+  {
     "id": "objective-function",
     "title": "Objective function",
     "aliases": [
@@ -561,6 +625,22 @@
       "decision-variable",
       "constraint",
       "decision-domain"
+    ]
+  },
+  {
+    "id": "sensitivity-analysis",
+    "title": "Sensitivity analysis",
+    "aliases": [
+      "parameter sensitivity",
+      "scenario comparison"
+    ],
+    "definition": "Examining how specified model outputs or decisions change when selected inputs or assumptions change, while recording what remains fixed.",
+    "example": "Under the default kit policy more time leaves profit20 because demand binds; raising demand to6 raises the computed optimum to30. These are hypothetical results, not observed validation data.",
+    "lesson": "OPT-008",
+    "related": [
+      "model-assumption",
+      "parameter",
+      "model-validation"
     ]
   },
   {
