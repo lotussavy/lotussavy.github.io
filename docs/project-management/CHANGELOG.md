@@ -1,8 +1,17 @@
 # Project Changelog
 
-## 2026-12-09 — OPT-006 implementation in review
+## 2026-12-09 — OPT-006 and LAB-C released and verified live
 
-OPT-006/LAB-C is implemented on opt006-linear-programs-geometry-2026-12-09. Local56 Node tests and four new Python regression groups pass, including40,656 independent LP comparisons and618 HiGHS checks. Complete lesson, full optimal-face UI, exact Python,34 glossary terms and six-lesson discovery are staged. Generated-site/browser/accessibility, main/Pages and public checks remain pending; see OPT_006_REVIEW.md. Earlier entries remain historical evidence.
+Teaching source `298e64ceb92ed22f47cb79c97f50a20445ff8d16` passed [candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465913) and [candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465887) before promotion; [main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948200), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948166) and [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452945787) succeeded.
+
+- Released the eleven-section lesson, five knowledge checks, reusable/standalone LAB-C, exact Python and four new glossary terms. Homepage, start guide and OPT-005 next link connect six lessons/activities and the 46-entry catalog.
+- All 60 Node checks, six executable examples and 16 Python regressions pass. New LP verification includes 40,656 independent geometry/objective comparisons, all 49 default objective pairs and 618 SciPy 1.17.0/HiGHS comparisons.
+- Nine behavior suites and 51 accessibility/reflow audits pass across 17 routes × 1280/375/320 px; no WCAG-tagged axe violations, document overflow, raw TeX or renderer errors. All earlier gates remain enabled.
+- Strict build checks 118 HTML pages and 5,087 local references. Public lesson and standalone interactions, edge/zero/empty cases, keyboard/reset and 52 math/assistive-MathML passages were observed. All 17 public routes return HTTP 200; 21 JS/Python files and three versioned LP scripts match source. Four metadata/catalog tests pass against production snapshots.
+- Main simulated mobile Lighthouse: 81 performance, 100 accessibility, 100 SEO; LCP 3.6 s, CLS 0, TBT 340 ms. Field-user performance remains unmeasured; the aspirational field LCP target is not claimed met. Dedicated screen-reader compatibility remains AT-001.
+- Closed OPT-006 and BL-011/LAB-C; M5 continues. Blueprint v1.8 and continuity records identify OPT-007: Integer and Mixed-Integer Models as the next owner-directed design milestone. OPT-007 was not started.
+
+See OPT_006_REVIEW.md for exact evidence, model semantics and review boundaries. The documentation-only closeout does not change tested teaching code.
 
 
 ## 2026-12-09 — OPT-005 released and verified live

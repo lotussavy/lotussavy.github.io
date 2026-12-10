@@ -27,13 +27,14 @@
 | BL-008 | P0 | LAB-B feasibility explorer | Done | 109,368 settings independently checked; area/line/point/empty cases and browser controls verified |
 | BL-009 | P0 | Glossary/search | Done | 30 terms, 38-entry local index; [validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093671), [site checks](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093583), [deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188091799) and direct public verification |
 | BL-010 | P0 | Complete MVP review | Done | MVP_REVIEW_REPORT.md; successful release/candidate workflows, live learner journey, source-identical assets/downloads and current metadata verification |
-| BL-011 | P1 | LAB-C LP region explorer | In Review | Independent geometry/HiGHS checks pass locally; candidate/browser/public gates pending |
+| BL-011 | P1 | LAB-C LP region explorer | Done | OPT_006_REVIEW.md; independent geometry/HiGHS checks, full browser/a11y gates and live verification |
 | BL-012 | P1 | Branch-and-bound explorer | Proposed | Verified tree trace after OPT-010 |
 | BL-013 | P2 | TSP lab | Proposed | Tiny-instance oracle and tour validator |
 | BL-014 | P2 | Prize-collecting lab | Proposed | Independent reward/cost checks |
 | BL-015 | P3 | eVTOL dispatch lab | Proposed | Resource and assumption audit |
 | AT-001 | P1 | Dedicated screen-reader compatibility | Ready | Not run; preserved under ADR-029 |
 | OPT-005 | P1 | Complete Variables and Domains lesson/activity/reproduction | Done | OPT_005_REVIEW.md; candidate/main checks, deployment and direct public verification |
-| OPT-006 | P1 | Complete Linear Programs and Geometry lesson, LAB-C and Python | In Review | Owner-authorized full release under ADR-038; implemented, local math checks pass; candidate/main/live verification pending |
+| OPT-006 | P1 | Complete Linear Programs and Geometry lesson, LAB-C and Python | Done | OPT_006_REVIEW.md; candidate/main checks, Pages and public verification |
+| OPT-007 | P1 | Integer and Mixed-Integer Models — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Current candidate:** opt006-linear-programs-geometry-2026-12-09; see OPT_006_REVIEW.md. BL-010/M4 and OPT-005 remain accepted. M5 continues; OPT-007–008 remain planned. AT-001 remains unexecuted.
+**Published teaching source:** `298e64ceb92ed22f47cb79c97f50a20445ff8d16`; see OPT_006_REVIEW.md for release evidence. BL-010/M4 and OPT-005 remain accepted. M5 continues with OPT-007–008 planned; OPT-007 design is next. AT-001 remains unexecuted.
