@@ -19,7 +19,8 @@ const { chromium } = require('playwright');
     '/optimization/concepts/', '/optimization/search/',
     '/optimization/start/', '/optimization/about/',
     '/optimization/learn/modeling/variables-and-domains/', '/optimization/labs/domains/',
-    '/optimization/learn/modeling/linear-programs-and-geometry/', '/optimization/labs/linear-programming/'];
+    '/optimization/learn/modeling/linear-programs-and-geometry/', '/optimization/labs/linear-programming/',
+    '/optimization/learn/modeling/integer-and-mixed-integer-models/', '/optimization/labs/integrality/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {

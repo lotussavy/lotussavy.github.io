@@ -251,6 +251,23 @@
     ]
   },
   {
+    "id": "integer-program",
+    "title": "Integer linear program",
+    "aliases": [
+      "ILP",
+      "integer program",
+      "integer programming"
+    ],
+    "definition": "A model with a linear objective and linear constraints in which every decision variable must be integer. Bounds specify which integers are allowed.",
+    "example": "For whole-hour x and y, maximize 4x+3y subject to x+y≤5.5, 2x+y≤7 and 0≤x,y≤5. The optimizer is (2,3), value17.",
+    "lesson": "OPT-007",
+    "related": [
+      "integer-variable",
+      "linear-program",
+      "mixed-integer-linear-program"
+    ]
+  },
+  {
     "id": "integer-variable",
     "title": "Integer variable",
     "aliases": [
@@ -265,6 +282,22 @@
       "decision-domain",
       "binary-variable",
       "continuous-variable"
+    ]
+  },
+  {
+    "id": "integrality-gap",
+    "title": "Integrality gap",
+    "aliases": [
+      "absolute integrality gap",
+      "LP relaxation gap"
+    ],
+    "definition": "A comparison between the optimal value of an integer or mixed-integer model and its LP relaxation. Here the absolute maximization gap is zLP−zrestricted, with both finite optima known; this differs from a solver termination gap.",
+    "example": "OPT-007 has an LP bound18 and integer optimum17, so its absolute gap is1 point. If the integer model is infeasible, this finite difference is undefined.",
+    "lesson": "OPT-007",
+    "related": [
+      "lp-relaxation",
+      "optimal-value",
+      "optimality-gap"
     ]
   },
   {
@@ -333,6 +366,22 @@
     ]
   },
   {
+    "id": "lp-relaxation",
+    "title": "LP relaxation",
+    "aliases": [
+      "linear programming relaxation",
+      "linear relaxation"
+    ],
+    "definition": "The linear program obtained by removing integrality requirements while keeping the objective, bounds and other constraints. For maximization its optimum bounds the restricted optimum from above when both exist.",
+    "example": "Relaxing x,y to real values gives18, versus mixed17.5 and integer17. LP feasibility alone does not guarantee integer feasibility.",
+    "lesson": "OPT-007",
+    "related": [
+      "linear-program",
+      "mixed-integer-linear-program",
+      "upper-bound"
+    ]
+  },
+  {
     "id": "maximization",
     "title": "Maximization",
     "aliases": [
@@ -364,6 +413,23 @@
       "maximization",
       "objective-function",
       "constraint"
+    ]
+  },
+  {
+    "id": "mixed-integer-linear-program",
+    "title": "Mixed-integer linear program",
+    "aliases": [
+      "MILP",
+      "MIP",
+      "mixed integer programming"
+    ],
+    "definition": "A linear model that permits integer decisions together with continuous decisions. Only the designated integer coordinates must be whole.",
+    "example": "Requiring integer x while y remains continuous gives the optimum (1,4.5), value17.5, in OPT-007’s default activity-hour model.",
+    "lesson": "OPT-007",
+    "related": [
+      "integer-program",
+      "continuous-variable",
+      "lp-relaxation"
     ]
   },
   {

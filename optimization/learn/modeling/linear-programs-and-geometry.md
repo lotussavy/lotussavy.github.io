@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "Variables and Domains"
   url: /optimization/learn/modeling/variables-and-domains/
+next_lesson:
+  title: "Integer and Mixed-Integer Models"
+  url: /optimization/learn/modeling/integer-and-mixed-integer-models/
 concepts: [linear-program, feasible-set, extreme-point, level-set, tight-constraint, slack, optimal-face]
 labs: [lp-region-explorer]
 reviewed_on: 2026-12-09
@@ -305,7 +308,7 @@ The empty preset imposes contradictory limits and has no feasible decision. A fe
 
 An LP combines continuous decisions, a linear objective and linear constraints. Geometry separates the feasible region from its ranking. For this nonempty bounded polytope, vertex evaluation finds a best value, while the optimal face includes every tied convex combination. A constraint being tight alone is insufficient; a valid bound plus a feasible point attaining it supplies a certificate.
 
-Revisit the [standalone Linear Programming Explorer]({{ '/optimization/labs/linear-programming/' | relative_url }}) or [OPT-003's feasibility explanation]({{ '/optimization/learn/foundations/feasibility-and-trade-offs/' | relative_url }}). **OPT-007: Integer and Mixed-Integer Models** is the next planned lesson and has not been released.
+Revisit the [standalone Linear Programming Explorer]({{ '/optimization/labs/linear-programming/' | relative_url }}) or [OPT-003's feasibility explanation]({{ '/optimization/learn/foundations/feasibility-and-trade-offs/' | relative_url }}). Continue to [OPT-007: Integer and Mixed-Integer Models]({{ '/optimization/learn/modeling/integer-and-mixed-integer-models/' | relative_url }}) to compare LP relaxation, integrality requirements and rounding.
 
 ### References and reproducibility
 

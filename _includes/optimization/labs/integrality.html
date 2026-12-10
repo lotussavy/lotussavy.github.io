@@ -1,0 +1,50 @@
+<section class="ol-im" data-im aria-labelledby="ol-im-title">
+  <p class="ol-im-kicker">OPT-007 · Integrality comparison</p>
+  <h3 id="ol-im-title">What changes when a decision must be whole?</h3>
+  <p>Maximize <strong data-im-formula>4x + 3y</strong> synthetic points. x and y are activity-hours. An integer restriction means scheduling that activity in whole one-hour blocks; the mixed model restricts only x.</p>
+  <p class="ol-im-note">All three models use the same objective, resource limits and bounds 0 ≤ x, y ≤ 5. The candidate sliders sample quarter-hours; every real feasible y remains available in the mixed model.</p>
+  <fieldset data-im-controls disabled>
+    <legend>Compare models on the same resources</legend>
+    <div class="ol-im-inputs">
+      <div><label for="ol-im-kind">Decision domains</label><select id="ol-im-kind" data-im-kind><option value="lp">LP: x and y continuous</option><option value="mixed">Mixed: x integer, y continuous</option><option value="integer">Integer: x and y integer</option></select></div>
+      <div><label for="ol-im-preset">Reference scenario</label><select id="ol-im-preset" data-im-preset><option value="default">Three distinct optima</option><option value="exact">Relaxation already integral</option><option value="thin">Integer infeasible, LP feasible</option><option value="empty">All models infeasible</option><option value="tie">Tied mixed intervals</option><option value="zero">Zero objective</option><option value="custom" disabled>Custom settings</option></select></div>
+      <div><label for="ol-im-x">Selected A hours x: <output data-im-output="x" aria-live="off">1.5</output></label><input id="ol-im-x" data-im-input="x" type="range" min="0" max="5" step="0.25" value="1.5"></div>
+      <div><label for="ol-im-y">Selected B hours y: <output data-im-output="y" aria-live="off">4</output></label><input id="ol-im-y" data-im-input="y" type="range" min="0" max="5" step="0.25" value="4"></div>
+      <div><label for="ol-im-time">Time allowance T: <output data-im-output="time" aria-live="off">5.5</output> hours</label><input id="ol-im-time" data-im-input="time" type="range" min="0" max="10" step="0.5" value="5.5"></div>
+      <div><label for="ol-im-staff">Staffing S: <output data-im-output="staff" aria-live="off">7</output> staff-hours</label><input id="ol-im-staff" data-im-input="staff" type="range" min="0" max="15" step="0.5" value="7"></div>
+      <div><label for="ol-im-a">A score a: <output data-im-output="a" aria-live="off">4</output> points/hour</label><input id="ol-im-a" data-im-input="a" type="range" min="0" max="6" step="1" value="4"></div>
+      <div><label for="ol-im-b">B score b: <output data-im-output="b" aria-live="off">3</output> points/hour</label><input id="ol-im-b" data-im-input="b" type="range" min="0" max="6" step="1" value="3"></div>
+      <div class="ol-im-rule"><label><input type="checkbox" data-im-minimum-on> Apply minimum: x + y ≥ M</label><label for="ol-im-minimum">Minimum M: <output data-im-output="minimum" aria-live="off">0.5</output> hours</label><input id="ol-im-minimum" data-im-input="minimum" type="range" min="0" max="10" step="0.5" value="0.5" disabled></div>
+    </div>
+    <p class="ol-im-note">Use arrow keys on sliders. Rounding buttons use one LP-optimal vertex and change only the coordinates required to be integer in the selected model. Always recheck feasibility and optimality.</p>
+    <div class="ol-im-actions"><button type="button" data-im-select>Select an optimal decision</button><button type="button" data-im-round>Round LP decision</button><button type="button" data-im-floor>Floor LP decision</button><button type="button" data-im-reset>Reset comparison</button></div>
+  </fieldset>
+  <p class="ol-im-error" role="alert" data-im-error hidden>Settings could not be read. Reset the comparison to restore a valid model. The last valid results remain below.</p>
+  <div class="ol-im-metrics"><div><span>Selected decision</span><strong data-im-selected>(1.5, 4): optimal; 18 points</strong></div><div><span>Selected model optimum</span><strong data-im-best>18 points</strong></div><div><span>LP bound minus optimum</span><strong data-im-gap>0 points</strong></div></div>
+  <p data-im-all>All optimal decisions: (1.5, 4) hours.</p>
+  <p data-im-explanation>The LP permits the fractional optimum. Change only the domains to compare the same model under integrality restrictions.</p>
+  <div class="ol-im-scroll" tabindex="0" role="region" aria-label="Model comparison table; scroll horizontally on narrow screens"><table><caption>Same objective and constraints, different domains</caption><thead><tr><th scope="col">Model</th><th scope="col">All optimal decisions (hours)</th><th scope="col">Value (points)</th><th scope="col">LP bound minus optimum</th></tr></thead><tbody data-im-comparison><tr><th scope="row">LP: x,y real</th><td>(1.5, 4)</td><td>18</td><td>0</td></tr><tr><th scope="row">Mixed: x integer, y real</th><td>(1, 4.5)</td><td>17.5</td><td>0.5</td></tr><tr><th scope="row">Integer: x,y integer</th><td>(2, 3)</td><td>17</td><td>1</td></tr></tbody></table></div>
+  <figure class="ol-im-figure"><div class="ol-im-scroll" tabindex="0" role="region" aria-label="Feasible sets and optimal decisions graph; scroll horizontally on narrow screens">
+    <svg viewBox="0 0 560 520" role="img" aria-labelledby="ol-im-chart-title ol-im-chart-desc">
+      <title id="ol-im-chart-title">LP relaxation, integer slices and integer points</title>
+      <desc id="ol-im-chart-desc">Default continuous LP maximizes 4x+3y at (1.5,4), score18. With integer x the optimum is (1,4.5), score17.5. With integer x and y the optimum is (2,3), score17. Equivalent numbers and rule checks appear in tables.</desc>
+      <rect x="68" y="24" width="432" height="432" fill="#fff" stroke="#657e88"/>
+      <g stroke="#d6e2e7"><path d="M154.4 24V456M240.8 24V456M327.2 24V456M413.6 24V456M68 110.4H500M68 196.8H500M68 283.2H500M68 369.6H500"/></g>
+      <g data-im-region><polygon points="68,456 370.4,456 197.6,110.4 111.2,24 68,24" fill="#dff3e9" stroke="#165e47" stroke-width="3"/></g>
+      <g data-im-shape></g><g data-im-optimal><path d="M197.6 102.4L205.6 110.4L197.6 118.4L189.6 110.4Z" fill="#142f45"/></g>
+      <g data-im-marker><circle cx="197.6" cy="110.4" r="6" fill="#e89b3d" stroke="#392b17" stroke-width="2"/></g>
+      <g fill="#173b52" font-size="15" text-anchor="middle"><text x="68" y="480">0</text><text x="154.4" y="480">1</text><text x="240.8" y="480">2</text><text x="327.2" y="480">3</text><text x="413.6" y="480">4</text><text x="500" y="480">5</text><text x="284" y="510">Activity A hours (x)</text><text transform="translate(20 240) rotate(-90)">Activity B hours (y)</text></g>
+      <g fill="#173b52" font-size="15" text-anchor="end"><text x="56" y="461">0</text><text x="56" y="374.6">1</text><text x="56" y="288.2">2</text><text x="56" y="201.8">3</text><text x="56" y="115.4">4</text><text x="56" y="29">5</text></g>
+    </svg>
+  </div><figcaption>LP mode: filled polygon. Mixed mode: vertical purple segments at integer x. Integer mode: blue dots. The pale outline in restricted modes is only the LP relaxation. Dark diamonds or thick segments mark optimal decisions; the orange circle marks your selected point.</figcaption></figure>
+  <p data-im-shape-note>Current feasible set: the entire closed LP polygon. Boundaries and interior are included.</p>
+  <div class="ol-im-scroll" tabindex="0" role="region" aria-label="Candidate checks; scroll horizontally on narrow screens"><table><caption>Check the selected decision in the selected model</caption><thead><tr><th scope="col">Rule</th><th scope="col">Substitution</th><th scope="col">Result</th></tr></thead><tbody data-im-checks><tr><th scope="row">Integrality</th><td>x,y real</td><td>Pass</td></tr><tr><th scope="row">Bounds</th><td>0 ≤ x,y ≤ 5</td><td>Pass</td></tr><tr><th scope="row">Time</th><td>5.5 ≤ 5.5 hours</td><td>Pass</td></tr><tr><th scope="row">Staffing</th><td>7 ≤ 7 staff-hours</td><td>Pass</td></tr><tr><th scope="row">Minimum</th><td>Excluded</td><td>Off</td></tr></tbody></table></div>
+  <details><summary>Read every mixed slice and integer feasible point</summary><p data-im-slices>Mixed feasible intervals: x=0, y∈[0,5]; x=1, y∈[0,4.5]; x=2, y∈[0,3]; x=3, y∈[0,1]. The intervals do not include points between integer x values.</p><p data-im-points>Integer feasible points: (0,0)–(0,5); (1,0)–(1,4); (2,0)–(2,3); (3,0)–(3,1), in whole-hour steps.</p></details>
+  <p class="ol-im-note">Method: verified LP polygon geometry; enumerate six integer x values and optimize y on each feasible interval; enumerate all 36 integer pairs for the integer model. Tied intervals and points are retained. This is a small exact teaching method, not a general-purpose MIP solver. Floating-point membership and tie tolerance: 10⁻⁹; display: up to six decimals.</p>
+  <p class="ol-im-sr-only" data-im-status role="status" aria-live="polite" aria-atomic="true">Selected LP decision (1.5,4) is optimal; maximum18. Mixed optimum17.5; integer optimum17.</p>
+  <noscript><p>JavaScript is off; controls are disabled. The default LP optimum is (1.5,4), value18; mixed optimum (1,4.5), value17.5; integer optimum (2,3), value17. Rounding the LP point to (2,4) violates both resource limits. Flooring to (1,4) is feasible but scores16, below the integer optimum17.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/feasibility-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/lp-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/integrality-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/integrality-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>
