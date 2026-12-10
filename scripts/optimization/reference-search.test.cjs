@@ -14,8 +14,8 @@ const fixtures = m.prepareEntries([
 ]);
 const ids = result => result.map(hit => hit.entry.id);
 
-test('glossary has 30 unique, alphabetized definitions with valid examples and related terms', () => {
-  assert.equal(terms.length, 30);
+test('glossary has 34 unique, alphabetized definitions with valid examples and related terms', () => {
+  assert.equal(terms.length, 34);
   const all = new Set(terms.map(t => t.id)); assert.equal(all.size, terms.length);
   assert.deepEqual(terms.map(t => t.title), terms.map(t => t.title).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), 'en')));
   for (const t of terms) {
@@ -23,7 +23,7 @@ test('glossary has 30 unique, alphabetized definitions with valid examples and r
     assert.ok(t.title && t.definition && t.example && t.aliases.length);
     assert.ok(t.related.length >= 2 && new Set(t.related).size === t.related.length);
     for (const id of t.related) assert.ok(all.has(id) && id !== t.id, t.id + ' -> ' + id);
-    assert.match(t.lesson, /^OPT-00[1-5]$/);
+    assert.match(t.lesson, /^OPT-00[1-6]$/);
   }
 });
 

@@ -2,20 +2,18 @@
 
 **Updated:** December 9, 2026 (America/Chicago).
 
-The owner requested completing OPT-005, pushing it and making it live. The full lesson release is now complete; the earlier design-only allocation was superseded under ADR-037.
+The owner requested completing OPT-006 and making it live. ADR-038 supersedes the older instructional-design-only allocation. Complete the release and record its evidence; do not begin OPT-007.
 
 | Target | State | Evidence |
 |---|---|---|
-| OPT-005 instructional design | Done | Five aligned objectives, domain semantics, independent certificates and assessment |
-| Complete lesson and standalone Domain Explorer | Done | Eleven lesson sections, five knowledge checks, native controls, exact table/diagram and static fallback |
-| Independent Python reproduction | Done | Exact rational arithmetic, all optimizers preserved, source-identical displayed/downloaded code |
-| Navigation and discovery | Done | Homepage Level 2, start guide, OPT-004 next link, glossary and 40-entry search catalog |
-| Candidate and main verification | Done | 52 Node checks, twelve Python tests, eight browser suites and 45 accessibility/reflow audits |
-| Deployment and live verification | Done | Source e27bb088ee13366ed59031c313a3b0aa566f5c16; live controls, mathematics, search, 15 HTTP 200 routes and 18 source-identical assets/downloads |
-| Release documentation | Done | OPT_005_REVIEW, blueprint v1.7 and continuity records updated |
-| OPT-006 instructional design | Ready; not started | Next owner-directed milestone |
-| AT-001 dedicated screen-reader compatibility | Ready; unexecuted | Existing review limit remains explicit |
+| OPT-006 instructional design and math | Done | OPT_006_INSTRUCTIONAL_DESIGN.md; unique/edge/constant and degenerate cases |
+| Lesson, reusable/standalone LAB-C, Python | In Review | Implemented; local math tests pass |
+| Navigation and discovery | In Review | Six lessons/activities,34 glossary terms,46 catalog entries; build checks pending |
+| Candidate and main verification | In Progress | Run retained gates plus new LP suite/solver/51 accessibility audits |
+| Deployment and production verification | Pending | Promote only green candidate; inspect live interaction and byte-identical delivery |
+| Release documentation | In Progress | Record exact source/runs/results when verified |
+| AT-001 dedicated screen-reader compatibility | Ready; unexecuted | ADR-029 remains explicit |
 
 ## Restart
 
-Read PROJECT_STATE.md, MASTER_BLUEPRINT.md's Level 2 curriculum and LESSON_AUTHORING.md. Begin **OPT-006: Linear Programs and Geometry** with an independently verified small linear model and geometry/optimizer specification. The new Domain Explorer is a separate nonlinear teaching example; LAB-C is not yet built. No background work is implied.
+Read PROJECT_STATE.md and OPT_006_REVIEW.md; finish OPT-006/LAB-C release gates. OPT-007: Integer and Mixed-Integer Models is next after verified closeout; no work on it is implied.

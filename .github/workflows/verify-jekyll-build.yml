@@ -67,6 +67,7 @@ jobs:
           npx lighthouse http://127.0.0.1:8765/optimization/start/ --output=json --output-path=browser-audit/lighthouse-optimization-start-mobile.json --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,seo
           npx lighthouse http://127.0.0.1:8765/optimization/learn/foundations/what-does-optimal-mean/ --output=json --output-path=browser-audit/lighthouse-optimization-lesson-mobile.json --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,seo
           npx lighthouse http://127.0.0.1:8765/optimization/learn/modeling/variables-and-domains/ --output=json --output-path=browser-audit/lighthouse-optimization-domains-mobile.json --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,seo
+          npx lighthouse http://127.0.0.1:8765/optimization/learn/modeling/linear-programs-and-geometry/ --output=json --output-path=browser-audit/lighthouse-optimization-lp-mobile.json --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,seo
           node scripts/summarize_lighthouse.cjs
 
       - name: Upload screenshots and browser report

@@ -1,5 +1,10 @@
 # Project Changelog
 
+## 2026-12-09 — OPT-006 implementation in review
+
+OPT-006/LAB-C is implemented on opt006-linear-programs-geometry-2026-12-09. Local56 Node tests and four new Python regression groups pass, including40,656 independent LP comparisons and618 HiGHS checks. Complete lesson, full optimal-face UI, exact Python,34 glossary terms and six-lesson discovery are staged. Generated-site/browser/accessibility, main/Pages and public checks remain pending; see OPT_006_REVIEW.md. Earlier entries remain historical evidence.
+
+
 ## 2026-12-09 — OPT-005 released and verified live
 
 - Released `e27bb088ee13366ed59031c313a3b0aa566f5c16` after [candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769861) and [candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769817) checks passed. [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277397), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277681) and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444276217) succeeded.

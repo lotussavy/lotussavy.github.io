@@ -18,7 +18,8 @@ const { chromium } = require('playwright');
     '/optimization/labs/optimality/',
     '/optimization/concepts/', '/optimization/search/',
     '/optimization/start/', '/optimization/about/',
-    '/optimization/learn/modeling/variables-and-domains/', '/optimization/labs/domains/'];
+    '/optimization/learn/modeling/variables-and-domains/', '/optimization/labs/domains/',
+    '/optimization/learn/modeling/linear-programs-and-geometry/', '/optimization/labs/linear-programming/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {

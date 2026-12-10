@@ -1,0 +1,54 @@
+<section class="ol-lp" data-lp aria-labelledby="ol-lp-title">
+  <p class="ol-lp-kicker">LAB-C · Linear programming</p>
+  <h3 id="ol-lp-title">Where does the best objective line touch?</h3>
+  <p>Choose continuous hours of Activity A (x) and B (y). Maximize <strong data-lp-formula>3x + 2y</strong> synthetic score points. Both activities use shared time; A uses two staff-hours per activity-hour and B uses one.</p>
+  <p class="ol-lp-note">The domain always includes every real pair with 0 ≤ x, y ≤ 10. Half-hour candidate controls sample that continuous region. Objective coefficients a and b are points per activity-hour; they are parameters, fixed while solving each scenario.</p>
+  <fieldset data-lp-controls disabled>
+    <legend>Change the objective, point or constraints</legend>
+    <div class="ol-lp-inputs">
+      <div><label for="ol-lp-a">Activity A score a: <output data-lp-output="a">3</output> points/hour</label><input id="ol-lp-a" data-lp-input="a" type="range" min="0" max="6" step="1" value="3"></div>
+      <div><label for="ol-lp-b">Activity B score b: <output data-lp-output="b">2</output> points/hour</label><input id="ol-lp-b" data-lp-input="b" type="range" min="0" max="6" step="1" value="2"></div>
+      <div><label for="ol-lp-x">Selected A hours x: <output data-lp-output="x">3</output></label><input id="ol-lp-x" data-lp-input="x" type="range" min="0" max="10" step="0.5" value="3"></div>
+      <div><label for="ol-lp-y">Selected B hours y: <output data-lp-output="y">4</output></label><input id="ol-lp-y" data-lp-input="y" type="range" min="0" max="10" step="0.5" value="4"></div>
+      <div class="ol-lp-rule"><label><input type="checkbox" data-lp-toggle="timeOn" checked> Apply time: x + y ≤ T</label><label for="ol-lp-time">Time T: <output data-lp-output="time">8</output> hours</label><input id="ol-lp-time" data-lp-input="time" type="range" min="0" max="20" step="1" value="8"></div>
+      <div class="ol-lp-rule"><label><input type="checkbox" data-lp-toggle="staffOn" checked> Apply staffing: 2x + y ≤ S</label><label for="ol-lp-staff">Staffing S: <output data-lp-output="staff">10</output> staff-hours</label><input id="ol-lp-staff" data-lp-input="staff" type="range" min="0" max="30" step="1" value="10"></div>
+      <div class="ol-lp-rule"><label><input type="checkbox" data-lp-toggle="minimumOn"> Apply minimum: x + y ≥ M</label><label for="ol-lp-minimum">Minimum M: <output data-lp-output="minimum">6</output> hours</label><input id="ol-lp-minimum" data-lp-input="minimum" type="range" min="0" max="20" step="1" value="6" disabled></div>
+      <div class="ol-lp-rule"><label for="ol-lp-preset">Example scenario</label><select id="ol-lp-preset" data-lp-preset><option value="default">Default: unique optimum</option><option value="favor">Favor activity B</option><option value="edge">Optimal edge</option><option value="zero">Zero objective</option><option value="empty">Empty set</option><option value="line">Line segment</option><option value="point">Single point</option><option value="custom" disabled>Custom settings</option></select></div>
+    </div>
+    <p class="ol-lp-note">Use arrow keys on sliders. Unchecked constraints are excluded; their stored limits are inactive. The fixed 0–10 bounds prevent an unbounded objective in this lab.</p>
+    <div class="ol-lp-actions"><button type="button" data-lp-select>Select an optimal point</button><button type="button" data-lp-reset>Reset explorer</button></div>
+  </fieldset>
+  <p class="ol-lp-error" data-lp-error role="alert" hidden>Settings could not be read. Reset the explorer to restore a valid model; the last valid results remain below.</p>
+  <div class="ol-lp-metrics"><div><span>Selected decision</span><strong data-lp-selected>(3, 4): feasible; 17 points</strong></div><div><span>Maximum score</span><strong data-lp-value>18 points</strong></div><div><span>Solution status</span><strong data-lp-solution>Unique optimal point</strong></div></div>
+  <p data-lp-set><strong>All optimal decisions:</strong> (2, 6) hours.</p>
+  <p data-lp-region>Feasible set: nonempty area. The polygon includes its edges and interior.</p>
+  <figure class="ol-lp-figure">
+    <div class="ol-lp-scroll" tabindex="0" role="region" aria-label="Linear programming graph; scroll horizontally on narrow screens">
+      <svg viewBox="0 0 560 520" role="img" aria-labelledby="ol-lp-chart-title ol-lp-chart-desc" data-lp-chart>
+        <title id="ol-lp-chart-title">Feasible region and objective level lines</title>
+        <desc id="ol-lp-chart-desc">Default vertices are (0,0), (5,0), (2,6), (0,8). Selected (3,4) scores 17. The objective's highest feasible level is 18 at (2,6). Equivalent coordinates, scores and rule checks follow.</desc>
+        <rect x="68" y="24" width="432" height="432" fill="#fff" stroke="#657e88"/>
+        <g stroke="#d6e2e7"><path d="M154.4 24V456M240.8 24V456M327.2 24V456M413.6 24V456M68 110.4H500M68 196.8H500M68 283.2H500M68 369.6H500"/></g>
+        <g data-lp-shape><polygon points="68,456 284,456 154.4,196.8 68,110.4" fill="#dff3e9" stroke="#165e47" stroke-width="3"/></g>
+        <g data-lp-lines><path d="M68 110.4L413.6 456" stroke="#0c667a" stroke-width="2.5" fill="none"/><path d="M68 24L284 456" stroke="#66479a" stroke-width="2.5" stroke-dasharray="8 5" fill="none"/></g>
+        <g data-lp-levels><path d="M68 88.8L312.8 456" stroke="#9a4217" stroke-width="2.5" stroke-dasharray="3 5" fill="none"/><path d="M68 67.2L327.2 456" stroke="#142f45" stroke-width="3" stroke-dasharray="12 4 2 4" fill="none"/></g>
+        <g data-lp-optimal><path d="M154.4 188.8L162.4 196.8L154.4 204.8L146.4 196.8Z" fill="#142f45" stroke="#fff" stroke-width="2"/></g>
+        <g data-lp-marker><circle cx="197.6" cy="283.2" r="7" fill="#e89b3d" stroke="#392b17" stroke-width="2"/><text x="209.6" y="270.2">✓ (3, 4)</text></g>
+        <g fill="#173b52" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle"><text x="68" y="480">0</text><text x="154.4" y="480">2</text><text x="240.8" y="480">4</text><text x="327.2" y="480">6</text><text x="413.6" y="480">8</text><text x="500" y="480">10</text><text x="284" y="510">Activity A hours (x)</text><text transform="translate(20 240) rotate(-90)">Activity B hours (y)</text></g>
+        <g fill="#173b52" font-family="system-ui,sans-serif" font-size="15" text-anchor="end"><text x="56" y="461">0</text><text x="56" y="374.6">2</text><text x="56" y="288.2">4</text><text x="56" y="201.8">6</text><text x="56" y="115.4">8</text><text x="56" y="29">10</text></g>
+      </svg>
+    </div>
+    <figcaption>Green outline = feasible area, segment or point. Orange circle with ✓ or × = selected decision. Dark diamonds = optimal vertices; a thick dark segment connects tied endpoints. For a constant objective, the entire green set is optimal.</figcaption>
+  </figure>
+  <ul class="ol-lp-legend" aria-label="Line styles"><li>Solid blue: time boundary; dashed purple: staffing; dotted brown: minimum (shown only when enabled).</li><li>Dotted orange: selected score level. Dash-dot dark: maximum feasible score level.</li></ul>
+  <p data-lp-level-note>Parallel objective lines: 3x + 2y = 17 through the selected point; 3x + 2y = 18 at the optimum.</p>
+  <p data-lp-interpretation>Staffing is tight at (3, 4), but that alone does not prove optimality: its score 17 is below the feasible maximum 18.</p>
+  <div class="ol-lp-scroll" tabindex="0" role="region" aria-label="Selected point rule checks; scroll horizontally on narrow screens"><table><caption>Check every rule at the selected point</caption><thead><tr><th scope="col">Rule</th><th scope="col">Substitution</th><th scope="col">Result / slack</th></tr></thead><tbody data-lp-checks><tr><th scope="row">Domain</th><td>0 ≤ x, y ≤ 10</td><td>Pass; inside bounds</td></tr><tr><th scope="row">Time</th><td>7 ≤ 8 hours</td><td>Pass; slack 1 hour</td></tr><tr><th scope="row">Staffing</th><td>10 ≤ 10 staff-hours</td><td>Pass; tight (slack 0)</td></tr><tr><th scope="row">Minimum activity</th><td>Excluded</td><td>Off; no check applied</td></tr></tbody></table></div>
+  <div class="ol-lp-scroll" tabindex="0" role="region" aria-label="Vertex scores; scroll horizontally on narrow screens"><table><caption>Every feasible vertex and its objective value</caption><thead><tr><th scope="col">Point (x, y), hours</th><th scope="col">Score, points</th><th scope="col">Optimal vertex?</th></tr></thead><tbody data-lp-vertices><tr><th scope="row">(0, 0)</th><td>0</td><td>No</td></tr><tr><th scope="row">(5, 0)</th><td>15</td><td>No</td></tr><tr><th scope="row">(2, 6)</th><td>18</td><td>Yes</td></tr><tr><th scope="row">(0, 8)</th><td>16</td><td>No</td></tr></tbody></table></div>
+  <p class="ol-lp-note">Method: clip the bounded square by active half-planes, evaluate the linear objective at every vertex, then preserve the full optimal face. For this nonempty bounded polytope a vertex attains the maximum; tied vertices also make all their convex combinations optimal. Floating-point comparisons use tolerance 10⁻⁹; displayed numbers use up to six decimals.</p>
+  <p class="ol-lp-sr-only" role="status" aria-live="polite" aria-atomic="true" data-lp-status>Selected (3, 4) is feasible with score 17. Maximum 18 at (2, 6); unique optimal point.</p>
+  <noscript><p>JavaScript is off; controls are disabled. The default continuous LP maximizes 3x+2y subject to x+y≤8, 2x+y≤10 and 0≤x,y≤10. Its unique optimizer is (2,6), value 18. The default graph and tables remain readable. For objective 2x+y, the entire segment from (2,6) to (5,0) is optimal, including (3,4).</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/feasibility-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/lp-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/lp-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

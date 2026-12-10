@@ -27,13 +27,13 @@
 | BL-008 | P0 | LAB-B feasibility explorer | Done | 109,368 settings independently checked; area/line/point/empty cases and browser controls verified |
 | BL-009 | P0 | Glossary/search | Done | 30 terms, 38-entry local index; [validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093671), [site checks](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093583), [deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188091799) and direct public verification |
 | BL-010 | P0 | Complete MVP review | Done | MVP_REVIEW_REPORT.md; successful release/candidate workflows, live learner journey, source-identical assets/downloads and current metadata verification |
-| BL-011 | P1 | LP region explorer | Proposed | Solver cross-check after MVP |
+| BL-011 | P1 | LAB-C LP region explorer | In Review | Independent geometry/HiGHS checks pass locally; candidate/browser/public gates pending |
 | BL-012 | P1 | Branch-and-bound explorer | Proposed | Verified tree trace after OPT-010 |
 | BL-013 | P2 | TSP lab | Proposed | Tiny-instance oracle and tour validator |
 | BL-014 | P2 | Prize-collecting lab | Proposed | Independent reward/cost checks |
 | BL-015 | P3 | eVTOL dispatch lab | Proposed | Resource and assumption audit |
 | AT-001 | P1 | Dedicated screen-reader compatibility | Ready | Not run; preserved under ADR-029 |
 | OPT-005 | P1 | Complete Variables and Domains lesson/activity/reproduction | Done | OPT_005_REVIEW.md; candidate/main checks, deployment and direct public verification |
-| OPT-006 | P1 | Linear Programs and Geometry — instructional design | Ready | Next owner-directed lesson; define linear model, 2D geometry and independent optimum checks; not started |
+| OPT-006 | P1 | Complete Linear Programs and Geometry lesson, LAB-C and Python | In Review | Owner-authorized full release under ADR-038; implemented, local math checks pass; candidate/main/live verification pending |
 
-**Published source:** `e27bb088ee13366ed59031c313a3b0aa566f5c16`; see OPT_005_REVIEW.md for release evidence. BL-010/M4 remain accepted. M5 is in progress with OPT-005 complete; OPT-006 instructional design is next. AT-001 remains unexecuted.
+**Current candidate:** opt006-linear-programs-geometry-2026-12-09; see OPT_006_REVIEW.md. BL-010/M4 and OPT-005 remain accepted. M5 continues; OPT-007–008 remain planned. AT-001 remains unexecuted.

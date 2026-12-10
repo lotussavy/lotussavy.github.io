@@ -1,5 +1,10 @@
 # Current Validation Checkpoint — OPT-005 / December 9, 2026
 
+## 2026-12-09 — OPT-006 candidate verification
+
+OPT-006/LAB-C is implemented on opt006-linear-programs-geometry-2026-12-09. Local56 Node tests and four new Python regression groups pass, including40,656 independent LP comparisons and618 HiGHS checks. Complete lesson, full optimal-face UI, exact Python,34 glossary terms and six-lesson discovery are staged. Generated-site/browser/accessibility, main/Pages and public checks remain pending; see OPT_006_REVIEW.md. Earlier entries remain historical evidence.
+
+
 **Released source:** `e27bb088ee13366ed59031c313a3b0aa566f5c16`, branch `opt005-variables-domains-2026-12-09`. OPT-005 and its reusable/standalone Domain Explorer are complete and verified live. Earlier checkpoints below are historical; the foundation MVP remains accepted.
 
 - 52 Node checks pass: 48 model/data/search regressions plus four built index/metadata checks. New independent tests cover all 13 supported limits, all 975 domain/U/candidate combinations, continuous certificates, off-grid values, set nesting, rounding failure, ties, invalid settings and immutable outputs.

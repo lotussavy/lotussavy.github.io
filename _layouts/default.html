@@ -32,6 +32,9 @@
     {% if page.labs contains 'domain-explorer' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-domains.css' | relative_url }}">
     {% endif %}
+    {% if page.labs contains 'lp-region-explorer' %}
+    <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-lp.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    {% endif %}
     <script>
       window.MathJax = {
         tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },

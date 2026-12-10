@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "What Does ‘Optimal’ Mean?"
   url: /optimization/learn/foundations/what-does-optimal-mean/
+next_lesson:
+  title: "Linear Programs and Geometry"
+  url: /optimization/learn/modeling/linear-programs-and-geometry/
 concepts: [decision-variable, decision-domain, continuous-variable, integer-variable, binary-variable, feasible-set, optimizer]
 labs: [domain-explorer]
 reviewed_on: 2026-12-09
@@ -282,7 +285,7 @@ Let y be 0 or 1 and define physical runtime t=4y hours. Then impose 4y≤U. If U
 
 A variable's domain specifies which values may be chosen. Continuous, integer and binary decisions express different modeling assumptions. Feasibility requires the domain and every other rule; the objective ranks only feasible choices. Restricting a fixed maximization model can reduce its best value, and rounding a continuous optimizer does not solve the restricted model.
 
-Explore the [standalone Domain Explorer]({{ '/optimization/labs/domains/' | relative_url }}) or revisit [OPT-004]({{ '/optimization/learn/foundations/what-does-optimal-mean/' | relative_url }}). **OPT-006: Linear Programs and Geometry** is planned next; it has not been released.
+Explore the [standalone Domain Explorer]({{ '/optimization/labs/domains/' | relative_url }}), then continue to [OPT-006: Linear Programs and Geometry]({{ '/optimization/learn/modeling/linear-programs-and-geometry/' | relative_url }}). It adds a linear objective to a two-variable feasible region and explains vertices, tight constraints and optimal edges.
 
 ### References and reproducibility
 

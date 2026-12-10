@@ -51,7 +51,7 @@ jobs:
 
       - name: Test verified mathematical engine and UI
         run: |
-          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/reference-search.test.cjs
+          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/lp-model.test.cjs scripts/optimization/reference-search.test.cjs
 
       - name: Verify Python teaching examples
         run: |
@@ -65,6 +65,13 @@ jobs:
           python3 scripts/optimization/opt004_example.test.py
           python3 assets/code/optimization/opt005_example.py
           python3 scripts/optimization/opt005_example.test.py
+
+      - name: Verify OPT-006 against the HiGHS LP solver
+        run: |
+          python3 assets/code/optimization/opt006_example.py
+          python3 -m venv /tmp/optimization-lp-oracle
+          /tmp/optimization-lp-oracle/bin/pip install scipy==1.17.0
+          /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt006_example.test.py
 
       - name: Set up Ruby and Bundler
         uses: ruby/setup-ruby@v1
@@ -120,6 +127,12 @@ jobs:
           test -f _site/assets/js/optimization/domains-model.js
           test -f _site/assets/js/optimization/domains-ui.js
           test -f _site/assets/code/optimization/opt005_example.py
+          test -f _site/optimization/learn/modeling/linear-programs-and-geometry/index.html
+          test -f _site/optimization/labs/linear-programming/index.html
+          test -f _site/assets/css/optimization-lp.css
+          test -f _site/assets/js/optimization/lp-model.js
+          test -f _site/assets/js/optimization/lp-ui.js
+          test -f _site/assets/code/optimization/opt006_example.py
           test -f _site/assets/css/optimization-reference.css
           ! test -d _site/docs/project-management
           echo "Optimization Lab build smoke checks passed"
@@ -178,6 +191,13 @@ jobs:
           set -o pipefail
           node scripts/optimization/opt005-browser.test.cjs 2>&1 | tee /tmp/optimization-opt005-browser.log
 
+      - name: Browser-test OPT-006 and LAB-C linear programming
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/optimization/opt006-browser.test.cjs 2>&1 | tee /tmp/optimization-opt006-browser.log
+
       - name: Browser-test glossary and local search
         if: success() || failure()
         shell: bash
@@ -218,6 +238,8 @@ jobs:
             /tmp/optimization-opt004-browser.json
             /tmp/optimization-opt005-browser.log
             /tmp/optimization-opt005-browser.json
+            /tmp/optimization-opt006-browser.log
+            /tmp/optimization-opt006-browser.json
             /tmp/optimization-reference-browser.log
             /tmp/optimization-reference-browser.json
             /tmp/optimization-mvp-browser.log
@@ -234,6 +256,8 @@ jobs:
             _site/optimization/start/index.html
             _site/optimization/learn/modeling/variables-and-domains/index.html
             _site/optimization/labs/domains/index.html
+            _site/optimization/learn/modeling/linear-programs-and-geometry/index.html
+            _site/optimization/labs/linear-programming/index.html
             _site/optimization/about/index.html
             _site/optimization/search-index.json
             _site/optimization/learn/foundations/what-does-optimal-mean/index.html

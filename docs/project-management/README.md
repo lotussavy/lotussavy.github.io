@@ -7,7 +7,7 @@
 
 ## Current checkpoint
 
-OPT-005 Variables and Domains and the reusable/standalone Domain Explorer are released and verified live. Five lessons, five activities, 30 glossary terms and a 40-entry search catalog are available. The four-lesson foundation MVP remains accepted; M5 is in progress. Read PROJECT_STATE.md and OPT_005_REVIEW.md for current evidence and the next OPT-006 instructional-design milestone. AT-001 remains unexecuted; OPT-006 has not started.
+OPT-006 Linear Programs and Geometry and LAB-C are implemented and in candidate review. Six lessons/activities,34 glossary terms and46 search entries are expected after publication. The foundation MVP and OPT-005 remain accepted. Read PROJECT_STATE.md and OPT_006_REVIEW.md for pending release gates; AT-001 remains unexecuted. OPT-007 is not started.
 
 ## Daily targets
 Read [DAILY_TARGETS.md](DAILY_TARGETS.md) for the current scope agreement and next owner-directed working target.

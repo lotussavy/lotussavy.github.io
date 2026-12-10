@@ -135,6 +135,22 @@
     ]
   },
   {
+    "id": "extreme-point",
+    "title": "Extreme point",
+    "aliases": [
+      "vertex",
+      "corner point"
+    ],
+    "definition": "A feasible point that cannot be expressed as a strict convex combination of two distinct feasible points. In a bounded two-dimensional polytope these are polygon corners, segment endpoints or a singleton.",
+    "example": "The default LP has vertices (0,0), (5,0), (2,6) and (0,8). A nonempty bounded LP has an optimal vertex, but other optimal points can also exist.",
+    "lesson": "OPT-006",
+    "related": [
+      "feasible-set",
+      "linear-program",
+      "optimal-face"
+    ]
+  },
+  {
     "id": "feasible-set",
     "title": "Feasible set",
     "aliases": [
@@ -252,6 +268,38 @@
     ]
   },
   {
+    "id": "level-set",
+    "title": "Level set",
+    "aliases": [
+      "objective line",
+      "objective level line"
+    ],
+    "definition": "The set of points at which an objective has one specified value. For a nonconstant two-variable linear objective it is a straight line.",
+    "example": "3x+2y=17 and 3x+2y=18 are parallel lines. For the zero objective, level zero is the entire plane; other levels are empty.",
+    "lesson": "OPT-006",
+    "related": [
+      "objective-function",
+      "objective-value",
+      "linear-program"
+    ]
+  },
+  {
+    "id": "linear-program",
+    "title": "Linear program",
+    "aliases": [
+      "LP",
+      "linear programming"
+    ],
+    "definition": "A model with continuous decision variables, a linear objective and linear equality or inequality constraints, including bounds.",
+    "example": "Maximize 3x+2y over real 0≤x,y≤10, x+y≤8 and 2x+y≤10. Adding an integer restriction changes the model class.",
+    "lesson": "OPT-006",
+    "related": [
+      "continuous-variable",
+      "constraint",
+      "objective-function"
+    ]
+  },
+  {
     "id": "local-optimum",
     "title": "Local optimum",
     "aliases": [
@@ -352,6 +400,22 @@
     ]
   },
   {
+    "id": "optimal-face",
+    "title": "Optimal face",
+    "aliases": [
+      "optimal edge",
+      "LP optimal set"
+    ],
+    "definition": "The set of all feasible points attaining the best value of a linear program. It may be a vertex, a segment or a higher-dimensional face, including the whole feasible region.",
+    "example": "For objective 2x+y, the entire feasible segment from (2,6) to (5,0) is optimal, including nonvertex (3,4).",
+    "lesson": "OPT-006",
+    "related": [
+      "optimizer",
+      "extreme-point",
+      "optimal-value"
+    ]
+  },
+  {
     "id": "optimal-value",
     "title": "Optimal value",
     "aliases": [
@@ -442,7 +506,7 @@
     ],
     "definition": "For an upper-limit inequality, the right side minus the left side at a feasible point. Zero slack means equality. For a lower limit, the analogous excess above its minimum is called surplus.",
     "example": "At (3, 4), the time rule x + y ≤ 8 has slack 8 − 7 = 1 hour.",
-    "lesson": "OPT-003",
+    "lesson": "OPT-006",
     "related": [
       "constraint",
       "tight-constraint",
@@ -459,7 +523,7 @@
     ],
     "definition": "A constraint holding with equality at the point considered. Tightness alone does not prove that relaxing it improves an objective. It differs from simply switching a rule on.",
     "example": "At (3, 4), staffing 2x + y ≤ 10 is tight, while time x + y ≤ 8 is not.",
-    "lesson": "OPT-003",
+    "lesson": "OPT-006",
     "related": [
       "slack",
       "constraint",

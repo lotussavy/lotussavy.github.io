@@ -1,21 +1,21 @@
 # Optimization Lab — Project Blueprint
 
-**Version:** 1.7
+**Version:** 1.8
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M5 modeling expansion in progress — OPT-005 released; next milestone is OPT-006 instructional design
+**Status:** M5 modeling expansion in progress — OPT-005 released; OPT-006/LAB-C in candidate review
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
 
 ## Current implementation checkpoint — December 9, 2026
 
-The four-lesson foundation MVP remains accepted under MVP_REVIEW_REPORT.md. OPT-005 Variables and Domains extends the published path into Level 2 with a reusable/standalone Domain Explorer, exact-rational Python reproduction, five knowledge checks and primary references. Source `e27bb088ee13366ed59031c313a3b0aa566f5c16` passed candidate/main checks, Pages deployment and direct public verification; see OPT_005_REVIEW.md.
+The four-lesson foundation MVP and OPT-005 remain accepted under their release reports. The owner authorized completing and publishing OPT-006 under ADR-038. The complete lesson, reusable/standalone LAB-C, exact Python and discovery integration are implemented; OPT_006_REVIEW.md records local evidence and pending release gates.
 
-The current package has five lessons, five activities, 30 glossary terms and a 40-entry local catalog. Homepage, start guide, OPT-004/005 navigation and glossary links connect the extension. All prior checks remain enabled; 52 Node checks, twelve Python regressions, eight browser suites and 45 accessibility/reflow audits pass.
+The candidate contains six lessons, six activities,34 glossary terms and46 catalog entries. Its56 local model/data/search tests and four new Python regression groups pass, including40,656 LP comparisons and618 HiGHS checks. Generated-index, browser/a11y, strict build/links, main/Pages and production verification remain pending.
 
-**M5 is in progress:** OPT-005 is complete; OPT-006–008 and LAB-C remain planned. Dedicated screen-reader compatibility remains AT-001 under ADR-029. The next owner-directed milestone is **OPT-006: Linear Programs and Geometry — instructional design**.
+**M5 is in progress:** OPT-005 is complete, OPT-006/LAB-C is in review, and OPT-007–008 remain planned. Dedicated screen-reader compatibility remains AT-001 under ADR-029. Finish this authorized release before the next owner-directed lesson, OPT-007: Integer and Mixed-Integer Models.
 
 ## 1. Executive charter
 
@@ -525,7 +525,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: OPT-006 — Linear Programs and Geometry, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define a small two-variable linear model, feasible-region interactions, independent corner/binding-constraint checks and an optimizer cross-check before implementation. OPT-005 and the foundation release are accepted; retain their evidence and the AT-001 review boundary. OPT-006 and LAB-C remain unstarted until the next owner-directed session.
+**Next: finish the owner-authorized OPT-006/LAB-C live release.** Resume from PROJECT_STATE.md and OPT_006_REVIEW.md. Complete candidate/main/Pages/public checks, retaining every prior gate and the AT-001 review boundary. OPT-007: Integer and Mixed-Integer Models is the next planned curriculum lesson; do not start it as part of OPT-006 closeout.
 
 ### Verification record required for each subsequent task
 
@@ -565,3 +565,5 @@ Optimization; decision variable; parameter; objective function; constraint; feas
 | 1.5 | 2026-11-17 | Released 30-term glossary and 38-entry local search; recorded M3 completion and concrete BL-010 review plan | Owner-authorized BL-009 release and review explanation |
 | 1.6 | 2026-12-09 | Closed BL-010/M4 using successful release workflows and fresh production verification; recorded performance/accessibility limits and next OPT-005 design milestone | Owner-authorized foundation closeout |
 | 1.7 | 2026-12-09 | Released OPT-005/Domain Explorer/Python, integrated Level 2 and 40-entry discovery, recorded verified release and next OPT-006 design target | Owner-authorized complete OPT-005 live release |
+
+| 1.8 | 2026-12-09 | Complete OPT-006/LAB-C owner-authorized release scope; independent geometry/HiGHS checks, six-lesson discovery and retained review boundaries | In candidate review; publication authorized |
