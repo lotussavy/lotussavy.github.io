@@ -30,8 +30,8 @@ labs: [lp-region-explorer]
 reviewed_on: 2026-12-09
 last_modified_at: 2026-12-09
 math_reviewed: true
-accessibility_reviewed: false
-code_verified: false
+accessibility_reviewed: true
+code_verified: true
 license: "© 2026 Kamal Acharya. All rights reserved."
 robots: index,follow
 sitemap: true

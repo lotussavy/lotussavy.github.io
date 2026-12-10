@@ -18,13 +18,15 @@ MIT's primary geometry lecture, SciPy linprog and Python Fraction documentation 
 |---|---|
 | Mathematical/data/search | 56 Node checks pass, including eight new LP groups, 40,656 independent comparisons and all49 default objective pairs; previous exhaustive geometry checks retained |
 | Python LP | Example executes; four regression groups pass, including618 HiGHS comparisons under SciPy1.17.0 and displayed/downloaded-source identity |
-| Generated catalog/metadata | Pending build: expect46 entries=34 terms+6 lessons+6 activities,17 public routes |
-| Browser/accessibility | Pending candidate run; new suite plus all eight earlier suites and51 viewport audits retained |
+| Generated catalog/metadata | Four generated tests pass;46 entries=34 terms+6 lessons+6 activities,17 canonical/indexable public routes; previews excluded |
+| Browser/accessibility | First candidate Optimization validation passed: nine behavior suites and51 audits=17 routes×1280/375/320px; zero WCAG-tagged axe violations, document overflow, raw TeX or math-renderer errors |
 | Main/Pages/public delivery | Pending; do not mark release complete before verification |
 
 ## Review boundary
 
 Native keyboard controls, named numerical/graph alternatives, reduced motion, mobile reflow and WCAG-tagged axe audits are included in acceptance. Dedicated NVDA/VoiceOver/Orca compatibility remains unexecuted AT-001 under ADR-029. Automated/assisted inspection is not full WCAG conformance, an independent external human peer review, or a learning-outcome study. Lighthouse is a local simulated baseline, not field-user performance.
+
+First candidate source92fe913930377a48c14e0244bd638a4c61eeee48 passed [Optimization validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452009322). Strict site build/link job passed (118 HTML pages;5,087 link/asset references). Final review flags now reflect completed checks. Range-output live announcements are suppressed in favor of the single atomic summary; this small change is rechecked in the final candidate.
 
 ## Next gate
 
