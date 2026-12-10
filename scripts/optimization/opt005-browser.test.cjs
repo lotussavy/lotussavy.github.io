@@ -34,6 +34,7 @@ const { chromium } = require('playwright');
       assert.equal(await lab.locator('[data-dm-selected]').innerText(), 'Infeasible');
       await lab.getByRole('button', { name: 'Select an optimal x', exact: true }).click();
       assert.equal(await candidate.inputValue(), '1');
+      assert.equal(await lab.locator('[data-dm-best]').innerText(), '1 hour; 8 points');
       await slider(cap, 0.5);
       assert.match(await lab.locator('[data-dm-domain-check]').innerText(), /^Pass:/);
       assert.match(await lab.locator('[data-dm-limit-check]').innerText(), /^Fail:/);

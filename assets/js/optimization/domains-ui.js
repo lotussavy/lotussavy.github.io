@@ -8,6 +8,8 @@
     function text(key, value) { get(key).textContent = value; }
     function fmt(x) { return String(Number(x.toFixed(6))); }
     function list(xs) { return xs.map(fmt).join(' and '); }
+    function duration(x) { var value = fmt(x); return value + (value === '1' ? ' hour' : ' hours'); }
+    function durations(xs) { return list(xs) + (xs.length === 1 && fmt(xs[0]) === '1' ? ' hour' : ' hours'); }
     function svg(tag, attrs) {
       var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
       Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
@@ -27,9 +29,9 @@
       text('selected', selected.feasible ? 'Feasible' : 'Infeasible');
       text('score', fmt(selected.score) + ' points (formula value)');
       text('domain-check', selected.domainOK ? 'Pass: x belongs to the ' + kind + ' domain.' : 'Fail: ' + fmt(x) + ' is not in the ' + kind + ' domain.');
-      text('limit-check', (selected.limitOK ? 'Pass: ' : 'Fail: ') + fmt(x) + (selected.limitOK ? ' ≤ ' : ' > ') + fmt(cap) + ' hours.');
+      text('limit-check', (selected.limitOK ? 'Pass: ' : 'Fail: ') + fmt(x) + (selected.limitOK ? ' ≤ ' : ' > ') + duration(cap) + '.');
       var active = comparison.filter(function (r) { return r.domain === kind; })[0];
-      text('best', list(active.optimizers) + ' hours; ' + fmt(active.value) + ' points');
+      text('best', durations(active.optimizers) + '; ' + fmt(active.value) + ' points');
       text('interpretation', kind === 'continuous'
         ? 'Any real runtime in [0, ' + fmt(cap) + '] is allowed. The quarter-hour slider is only a way to sample this interval.'
         : kind === 'integer'
@@ -65,8 +67,8 @@
           get('marks').append(svg('path', { d: 'M' + (px - 7) + ' ' + (y - 7) + 'l14 14m0-14l-14 14', stroke: '#8a3029', 'stroke-width': 3, fill: 'none' }));
         }
       });
-      var summary = 'At x = ' + fmt(x) + ' hours with time limit ' + fmt(cap) + ', the ' + kind + ' decision is ' + (selected.feasible ? 'feasible' : 'infeasible') +
-        '. Formula value: ' + fmt(selected.score) + ' points. All optimal ' + kind + ' runtimes: ' + list(active.optimizers) + ' hours; optimal score ' + fmt(active.value) + ' points.';
+      var summary = 'At x = ' + duration(x) + ' with time limit ' + fmt(cap) + ', the ' + kind + ' decision is ' + (selected.feasible ? 'feasible' : 'infeasible') +
+        '. Formula value: ' + fmt(selected.score) + ' points. All optimal ' + kind + ' runtimes: ' + durations(active.optimizers) + '; optimal score ' + fmt(active.value) + ' points.';
       if (!selected.feasible) summary += ' The selected formula value cannot compete as a feasible solution.';
       text('status', summary);
       get('chart').querySelector('desc').textContent = summary + ' Solid segment: all real feasible times. Filled dots: discrete feasible times. An outlined circle means the candidate is allowed in that row; a cross means excluded. The table lists every discrete value.';
