@@ -32,6 +32,8 @@ The four-lesson foundation release remains accepted under MVP_REVIEW_REPORT.md. 
 
 ## Pending release gates
 
+The first candidate's production build, 52 Node checks (48 model/data/search and four generated-index checks), all Python checks, the complete five-lesson journey and 45 accessibility/reflow audits pass. The new activity suite exposed a selector-label mismatch caused by wrapping option text inside the label; use an explicit separate label. The retained reference suite correctly exposed a stale fallback count of eight rather than ten lesson/activity links. Correct both and rerun the complete candidate gates; an incomplete browser suite is not a release pass.
+
 Run both candidate workflows with all prior gates retained. New acceptance covers the lesson and standalone activity, domain/time checks, optimizer selection/ties, rounding, zero/sub-hour cases, keyboard, error/recovery, mathematics, mobile, reduced motion and static fallback. Expand reference/index counts to 40 entries and accessibility/reflow to 15 routes × three widths. Promote only after all gates pass, then record exact source/run/deployment/public evidence here and in the continuity files.
 
 ## Review boundary

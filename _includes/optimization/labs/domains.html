@@ -6,13 +6,14 @@
   <fieldset data-dm-controls disabled>
     <legend>Change the domain and test a candidate</legend>
     <div class="dm-inputs">
-      <label for="dm-domain">Decision domain
+      <div class="dm-field">
+        <label for="dm-domain">Decision domain</label>
         <select id="dm-domain" data-dm-domain>
           <option value="continuous">Continuous: any real duration</option>
           <option value="integer">Integer: whole-hour blocks</option>
           <option value="binary">Binary: zero or one hour</option>
         </select>
-      </label>
+      </div>
       <label for="dm-cap">Time limit U: <output data-dm-cap-value for="dm-cap">4</output> hours
         <input id="dm-cap" data-dm-cap type="range" min="0" max="6" step="0.5" value="4">
       </label>
