@@ -1,6 +1,6 @@
 # OPT-005 Release Review — Variables and Domains
 
-**Review date:** December 9, 2026 (America/Chicago). **Disposition:** In Review; local mathematics/Python checks pass. Candidate build/browser/accessibility checks, promotion, deployment and public verification are pending.
+**Review date:** December 9, 2026 (America/Chicago). **Disposition:** In Review; local mathematics/Python checks pass. The corrected candidate passes the Domain Explorer and retained browser suites plus 45 accessibility/reflow audits. Final publication metadata, site-wide performance checks, promotion, deployment and public verification remain pending.
 
 ## Authorized scope and package
 
@@ -39,3 +39,5 @@ Run both candidate workflows with all prior gates retained. New acceptance cover
 ## Review boundary
 
 Use ADR-029's explicit accessibility scope: native controls, labels/status, keyboard, contrast, mathematical alternatives, reflow and automated audits. Dedicated NVDA/VoiceOver/Orca compatibility remains AT-001. No independent external peer review, student outcome study or empirical machine validation is claimed.
+
+**Corrected candidate:** 366396025f4f2b638e1fcd856fee90f14ad342e1; Optimization workflow 48440893905. The selector label and fallback count are corrected; all browser and accessibility steps succeed. Accessibility flags are now set from executed evidence under ADR-029. Recheck the final source before promotion.

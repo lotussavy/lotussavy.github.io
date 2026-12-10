@@ -22,7 +22,7 @@ labs: [domain-explorer]
 reviewed_on: 2026-12-09
 last_modified_at: 2026-12-09
 math_reviewed: true
-accessibility_reviewed: false
+accessibility_reviewed: true
 code_verified: true
 robots: index,follow
 sitemap: true

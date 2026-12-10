@@ -30,7 +30,7 @@ labs: [domain-explorer]
 reviewed_on: 2026-12-09
 last_modified_at: 2026-12-09
 math_reviewed: true
-accessibility_reviewed: false
+accessibility_reviewed: true
 code_verified: true
 license: "© 2026 Kamal Acharya. All rights reserved."
 robots: index,follow
@@ -105,7 +105,7 @@ A **domain** is the allowed-value set assigned to a variable. Bounds and other c
 | Type | General meaning | Example when that meaning fits |
 |---|---|---|
 | Continuous | Real values are permitted within the stated bounds | A divisible fuel quantity or continuously adjustable duration |
-| Integer | Whole-number values are permitted | The number of vehicles assigned |
+| Integer | Integral values; bounds determine whether negative values are allowed | The number of vehicles assigned |
 | Binary | Only 0 and 1 are permitted | Whether one specific facility opens or one specified action is taken |
 
 Integers are not automatically nonnegative: \\(-2\\) is an integer. Nonnegativity is an additional bound when the decision needs it. Likewise, “continuous” does not mean unbounded, positive, or evenly spaced.
