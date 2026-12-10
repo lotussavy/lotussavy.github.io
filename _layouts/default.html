@@ -41,6 +41,9 @@
     {% if page.labs contains 'model-audit' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-validation.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     {% endif %}
+    {% if page.labs contains 'enumeration-explorer' %}
+    <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-enumeration.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    {% endif %}
     <script>
       window.MathJax = {
         tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },

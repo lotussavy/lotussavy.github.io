@@ -21,7 +21,8 @@ const { chromium } = require('playwright');
     '/optimization/learn/modeling/variables-and-domains/', '/optimization/labs/domains/',
     '/optimization/learn/modeling/linear-programs-and-geometry/', '/optimization/labs/linear-programming/',
     '/optimization/learn/modeling/integer-and-mixed-integer-models/', '/optimization/labs/integrality/',
-    '/optimization/learn/modeling/model-assumptions-and-validation/', '/optimization/labs/model-audit/'];
+    '/optimization/learn/modeling/model-assumptions-and-validation/', '/optimization/labs/model-audit/',
+    '/optimization/learn/algorithms/enumeration-search-and-complexity/', '/optimization/labs/enumeration/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {
@@ -30,7 +31,7 @@ const { chromium } = require('playwright');
         try {
           const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
           assert.equal(response.status(), 200, route);
-          if (route.includes('/learn/foundations/') || route.includes('/learn/modeling/')) {
+          if (route.includes('/learn/foundations/') || route.includes('/learn/modeling/') || route.includes('/learn/algorithms/')) {
             await page.waitForFunction(() => Boolean(window.MathJax?.startup?.promise));
             await page.evaluate(() => window.MathJax.startup.promise);
             assert.ok(await page.locator('mjx-container').count() >= 20, 'Every mathematical passage is typeset');

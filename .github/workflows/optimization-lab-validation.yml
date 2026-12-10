@@ -51,7 +51,7 @@ jobs:
 
       - name: Test verified mathematical engine and UI
         run: |
-          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/lp-model.test.cjs scripts/optimization/integrality-model.test.cjs scripts/optimization/validation-model.test.cjs scripts/optimization/reference-search.test.cjs
+          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/lp-model.test.cjs scripts/optimization/integrality-model.test.cjs scripts/optimization/validation-model.test.cjs scripts/optimization/enumeration-model.test.cjs scripts/optimization/reference-search.test.cjs
 
       - name: Verify Python teaching examples
         run: |
@@ -66,7 +66,7 @@ jobs:
           python3 assets/code/optimization/opt005_example.py
           python3 scripts/optimization/opt005_example.test.py
 
-      - name: Verify OPT-006–008 against HiGHS
+      - name: Verify OPT-006–009 against HiGHS
         run: |
           python3 assets/code/optimization/opt006_example.py
           python3 -m venv /tmp/optimization-lp-oracle
@@ -76,6 +76,8 @@ jobs:
           /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt007_example.test.py
           python3 assets/code/optimization/opt008_example.py
           /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt008_example.test.py
+          python3 assets/code/optimization/opt009_example.py
+          /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt009_example.test.py
 
       - name: Set up Ruby and Bundler
         uses: ruby/setup-ruby@v1
@@ -149,6 +151,12 @@ jobs:
           test -f _site/assets/js/optimization/validation-model.js
           test -f _site/assets/js/optimization/validation-ui.js
           test -f _site/assets/code/optimization/opt008_example.py
+          test -f _site/optimization/learn/algorithms/enumeration-search-and-complexity/index.html
+          test -f _site/optimization/labs/enumeration/index.html
+          test -f _site/assets/css/optimization-enumeration.css
+          test -f _site/assets/js/optimization/enumeration-model.js
+          test -f _site/assets/js/optimization/enumeration-ui.js
+          test -f _site/assets/code/optimization/opt009_example.py
           test -f _site/assets/css/optimization-reference.css
           ! test -d _site/docs/project-management
           echo "Optimization Lab build smoke checks passed"
@@ -228,6 +236,13 @@ jobs:
           set -o pipefail
           node scripts/optimization/opt008-browser.test.cjs 2>&1 | tee /tmp/optimization-opt008-browser.log
 
+      - name: Browser-test OPT-009 and enumeration explorer
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/optimization/opt009-browser.test.cjs 2>&1 | tee /tmp/optimization-opt009-browser.log
+
       - name: Browser-test glossary and local search
         if: success() || failure()
         shell: bash
@@ -274,6 +289,8 @@ jobs:
             /tmp/optimization-opt007-browser.json
             /tmp/optimization-opt008-browser.log
             /tmp/optimization-opt008-browser.json
+            /tmp/optimization-opt009-browser.log
+            /tmp/optimization-opt009-browser.json
             /tmp/optimization-reference-browser.log
             /tmp/optimization-reference-browser.json
             /tmp/optimization-mvp-browser.log
@@ -296,6 +313,8 @@ jobs:
             _site/optimization/labs/integrality/index.html
             _site/optimization/learn/modeling/model-assumptions-and-validation/index.html
             _site/optimization/labs/model-audit/index.html
+            _site/optimization/learn/algorithms/enumeration-search-and-complexity/index.html
+            _site/optimization/labs/enumeration/index.html
             _site/optimization/about/index.html
             _site/optimization/search-index.json
             _site/optimization/learn/foundations/what-does-optimal-mean/index.html

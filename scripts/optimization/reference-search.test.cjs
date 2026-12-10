@@ -14,8 +14,8 @@ const fixtures = m.prepareEntries([
 ]);
 const ids = result => result.map(hit => hit.entry.id);
 
-test('glossary has 43 unique, alphabetized definitions with valid examples and related terms', () => {
-  assert.equal(terms.length, 43);
+test('glossary has 48 unique, alphabetized definitions with valid examples and related terms', () => {
+  assert.equal(terms.length, 48);
   const all = new Set(terms.map(t => t.id)); assert.equal(all.size, terms.length);
   assert.deepEqual(terms.map(t => t.title), terms.map(t => t.title).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), 'en')));
   for (const t of terms) {
@@ -23,13 +23,13 @@ test('glossary has 43 unique, alphabetized definitions with valid examples and r
     assert.ok(t.title && t.definition && t.example && t.aliases.length);
     assert.ok(t.related.length >= 2 && new Set(t.related).size === t.related.length);
     for (const id of t.related) assert.ok(all.has(id) && id !== t.id, t.id + ' -> ' + id);
-    assert.match(t.lesson, /^OPT-00[1-8]$/);
+    assert.match(t.lesson, /^OPT-00[1-9]$/);
   }
 });
 
 test('every released concept chip resolves to a glossary term and every term has a published lesson', () => {
   const lessons = new Set(), conceptIds = new Set(terms.map(t => t.id));
-  for (const track of ['foundations', 'modeling']) for (const file of fs.readdirSync(path.join(root, 'optimization/learn', track))) {
+  for (const track of ['foundations', 'modeling', 'algorithms']) for (const file of fs.readdirSync(path.join(root, 'optimization/learn', track))) {
     const source = fs.readFileSync(path.join(root, 'optimization/learn', track, file), 'utf8');
     if (!source.includes('lesson_status: published')) continue;
     lessons.add(source.match(/^lesson_id: (.+)$/m)[1]);

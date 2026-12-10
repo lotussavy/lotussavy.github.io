@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
     assert.equal(await steps.count(), 4);
     assert.equal(await page.locator('.or-path a[href*="/labs/"]').count(), 4);
     await page.getByRole('link', { name: 'Begin with OPT-001', exact: true }).press('Enter');
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 9; i++) {
       assert.equal(await page.locator('.ol-lesson-id').innerText(), 'OPT-00' + i);
       const download = '/assets/code/optimization/opt00' + i + '_example.py';
       // Live navigation can expose the heading before the download link is parsed.
@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
       const response = await page.request.get(base + download);
       assert.equal(response.status(), 200);
       assert.equal(await response.text(), fs.readFileSync('assets/code/optimization/opt00' + i + '_example.py', 'utf8'));
-      if (i < 8) await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).click();
+      if (i < 9) await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).click();
       else assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).count(), 0);
     }
     await page.locator('.ol-resource-nav').getByRole('link', { name: 'Search the Optimization Lab', exact: true }).click();
@@ -62,6 +62,6 @@ const { chromium } = require('playwright');
     await nojs.locator('.ol-review').getByRole('link', { name: 'Report a correction', exact: true }).click();
     assert.equal(await nojs.getByRole('link', { name: 'Email a correction', exact: true }).isVisible(), true);
     await plain.close(); assert.deepEqual(errors, []);
-    console.log('PASS: full beginner-to-modeling journey, eight source-identical downloads, concept lookup, correction template, mobile, reduced motion and static navigation');
+    console.log('PASS: full beginner-to-algorithms journey, nine source-identical downloads, concept lookup, correction template, mobile, reduced motion and static navigation');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

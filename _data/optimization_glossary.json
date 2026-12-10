@@ -34,6 +34,22 @@
     ]
   },
   {
+    "id": "big-o-notation",
+    "title": "Big-O notation",
+    "aliases": [
+      "asymptotic upper bound",
+      "big O"
+    ],
+    "definition": "An asymptotic upper bound on the growth of a specified nonnegative function: beyond some size, it is at most a fixed constant times the comparison function. It is neither an exact equality nor a measured runtime.",
+    "example": "The direct coordinate-inspection loop in OPT-009 has work n × 2^n, hence an O(n × 2^n) upper bound under its stated arithmetic model.",
+    "related": [
+      "time-complexity",
+      "combinatorial-growth",
+      "enumeration"
+    ],
+    "lesson": "OPT-009"
+  },
+  {
     "id": "binary-variable",
     "title": "Binary variable",
     "aliases": [
@@ -49,6 +65,22 @@
       "decision-variable",
       "decision-domain"
     ]
+  },
+  {
+    "id": "combinatorial-growth",
+    "title": "Combinatorial growth",
+    "aliases": [
+      "candidate growth",
+      "combinatorial explosion"
+    ],
+    "definition": "The increase in the number of combinations or orderings as decisions or objects are added. The count depends on the representation and does not by itself establish the runtime of every algorithm.",
+    "example": "Adding one yes/no decision doubles the assignment count from 2^n to 2^(n+1).",
+    "related": [
+      "search-space",
+      "enumeration",
+      "time-complexity"
+    ],
+    "lesson": "OPT-009"
   },
   {
     "id": "constraint",
@@ -131,6 +163,22 @@
       "constraint",
       "model-verification"
     ]
+  },
+  {
+    "id": "enumeration",
+    "title": "Enumeration",
+    "aliases": [
+      "exhaustive search",
+      "brute-force search"
+    ],
+    "definition": "Systematically generating candidates in a specified finite space. Exhaustive search checks the whole space; complete coverage with correct rule and score evaluation can certify the best feasible value or infeasibility.",
+    "example": "OPT-009 checks all sixteen four-project assignments; nine are feasible and the unique maximum is benefit 11.",
+    "related": [
+      "search-space",
+      "optimality-certificate",
+      "combinatorial-growth"
+    ],
+    "lesson": "OPT-009"
   },
   {
     "id": "exhaustive-enumeration",
@@ -628,6 +676,22 @@
     ]
   },
   {
+    "id": "search-space",
+    "title": "Search space",
+    "aliases": [
+      "candidate space",
+      "assignment space"
+    ],
+    "definition": "The set of candidates defined by a search representation. Here it is the Cartesian product of individual domains before shared constraints are checked; its feasible subset can be smaller.",
+    "example": "Four binary project variables yield sixteen candidate assignments, even though default effort capacity leaves only nine feasible choices.",
+    "related": [
+      "enumeration",
+      "decision-domain",
+      "feasible-set"
+    ],
+    "lesson": "OPT-009"
+  },
+  {
     "id": "sensitivity-analysis",
     "title": "Sensitivity analysis",
     "aliases": [
@@ -675,6 +739,22 @@
       "constraint",
       "trade-off"
     ]
+  },
+  {
+    "id": "time-complexity",
+    "title": "Time complexity",
+    "aliases": [
+      "algorithm complexity",
+      "operation count"
+    ],
+    "definition": "How a specified algorithm’s work grows with input size under a stated computation model. Per-candidate work, representation and arithmetic costs matter as well as the number of candidates.",
+    "example": "Directly inspecting n coordinates for each of 2^n assignments takes Theta(n × 2^n) coordinate operations under unit-cost arithmetic.",
+    "related": [
+      "big-o-notation",
+      "enumeration",
+      "combinatorial-growth"
+    ],
+    "lesson": "OPT-009"
   },
   {
     "id": "trade-off",

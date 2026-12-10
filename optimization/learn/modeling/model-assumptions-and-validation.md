@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "Integer and Mixed-Integer Models"
   url: /optimization/learn/modeling/integer-and-mixed-integer-models/
+next_lesson:
+  title: "Enumeration, Search, and Complexity"
+  url: /optimization/learn/algorithms/enumeration-search-and-complexity/
 concepts: [model-assumption, model-verification, model-validation, dimensional-consistency, sensitivity-analysis, infeasibility]
 labs: [model-audit]
 reviewed_on: 2026-12-09
@@ -319,7 +322,7 @@ Under the stated synthetic assumptions, increasing time from 3 to 4 hours leaves
 
 Verification, policy auditing and validation answer different questions. Check domains, units, requirement coverage, every proposed decision, complete ties and infeasibility witnesses. Use independent calculations and deliberate failure cases to test implementation. Use sensitivity to expose dependence on assumptions, and relevant real-system evidence to assess adequacy for a defined use.
 
-Explore the [standalone Model Audit Lab]({{ '/optimization/labs/model-audit/' | relative_url }}) or revisit [OPT-007's domain and relaxation comparison]({{ '/optimization/learn/modeling/integer-and-mixed-integer-models/' | relative_url }}). This completes the four modeling lessons in Level 2. **OPT-009: Enumeration, Search, and Complexity** is the next planned lesson in the Algorithms level; it has not been released.
+Explore the [standalone Model Audit Lab]({{ '/optimization/labs/model-audit/' | relative_url }}) or revisit [OPT-007's domain and relaxation comparison]({{ '/optimization/learn/modeling/integer-and-mixed-integer-models/' | relative_url }}). This completes the four modeling lessons in Level 2. Continue with [OPT-009: Enumeration, Search, and Complexity]({{ '/optimization/learn/algorithms/enumeration-search-and-complexity/' | relative_url }}) in the Algorithms level.
 
 ### References and reproducibility
 

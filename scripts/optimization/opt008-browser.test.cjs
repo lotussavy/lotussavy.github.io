@@ -68,7 +68,7 @@ const {chromium}=require('playwright');
         for(const question of await questions.all()){await question.locator('summary').click();assert.equal(await question.getAttribute('open'),'');}
         assert.ok(await page.locator('mjx-container').count()>=20);assert.equal(await page.locator('mjx-merror').count(),0);
         const file=await page.request.get(base+'/assets/code/optimization/opt008_example.py');assert.equal(file.status(),200);assert.equal(await file.text(),fs.readFileSync('assets/code/optimization/opt008_example.py','utf8'));
-        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),0);
+        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),1);
       }
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');
       for(const width of [375,320]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),route+'/'+width);for(const scroller of await lab.locator('.ol-va-scroll').all())assert.equal(await scroller.getAttribute('tabindex'),'0');}
