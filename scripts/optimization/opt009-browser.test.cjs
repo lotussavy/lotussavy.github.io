@@ -58,7 +58,10 @@ const {chromium}=require('playwright');
       await page.waitForTimeout(650);assert.equal(await checked.innerText(),paused);
       await lab.getByRole('button',{name:'Play search',exact:true}).click();await order.selectOption('descending');
       assert.equal(await checked.innerText(),'0 / 16');assert.equal(await lab.getByRole('button',{name:'Play search',exact:true}).isEnabled(),true);
-      await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await lab.getByRole('button',{name:'Play search',exact:true}).isDisabled(),true);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      // Media-query change events are asynchronous; observe the rendered response.
+      await page.waitForFunction(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelector('[data-en-play]').disabled);
+      assert.equal(await lab.getByRole('button',{name:'Play search',exact:true}).isDisabled(),true);
       assert.match(await lab.locator('[data-en-motion-note]').innerText(),/Reduced motion/);await step.click();assert.equal(await checked.innerText(),'1 / 16');
       const before=await lab.locator('[data-en-ledger]').innerText();
       await order.evaluate(el=>{el.value='';el.dispatchEvent(new Event('change',{bubbles:true}));});

@@ -82,7 +82,7 @@ Finding B,C establishes a feasible score of 9. Does it establish that no better 
 
 ## What you observed
 
-For four binary decisions, the candidate space is \\(\{0,1\}^4\\) and contains \\(2^4=16\\) assignments. A bit string follows project order A,B,C,D: \\(1001\\) means choose A and D. Selection order does not matter in this model; A,D and D,A are the same subset.
+For four binary decisions, the candidate space is \\(\lbrace 0,1\rbrace ^4\\) and contains \\(2^4=16\\) assignments. A bit string follows project order A,B,C,D: \\(1001\\) means choose A and D. Selection order does not matter in this model; A,D and D,A are the same subset.
 
 The complete default feasible set has nine choices:
 
@@ -100,12 +100,12 @@ At capacity 6, D and A,C both earn 8. At capacity 0, the empty choice earns 0 if
 
 **Enumeration** generates the members of a specified finite candidate space. **Exhaustive search** checks the whole space. Here the **candidate space** is the Cartesian product of the individual binary domains, before the shared effort and nonempty rules are applied.
 
-Let \\(S=\{0,1\}^n\\). The **feasible set** \\(F\subseteq S\\) contains assignments satisfying all rules. The **evaluated record** \\(E_k\subseteq S\\) contains the first k checked assignments under the chosen order.
+Let \\(S=\lbrace 0,1\rbrace ^n\\). The **feasible set** \\(F\subseteq S\\) contains assignments satisfying all rules. The **evaluated record** \\(E_k\subseteq S\\) contains the first k checked assignments under the chosen order.
 
 If \\(E_k\cap F\\) is nonempty, an **incumbent** is a feasible assignment attaining
 
 \\[
-L_k=\max\{f(x):x\in E_k\cap F\}.
+L_k=\max\lbrace f(x):x\in E_k\cap F\rbrace .
 \\]
 
 For maximization, \\(L_k\\) is a lower bound on the true optimal value. It may already equal that value, but the record alone need not prove equality. If no feasible candidate has been found, \\(L_k\\) is left undefined in this interface; it is not replaced by zero.
@@ -119,7 +119,7 @@ The binary project model is
 \\[
 \max\ f(x)=\sum_{i=1}^{n}v_i x_i,
 \qquad \sum_{i=1}^{n}w_i x_i\le B,
-\qquad x_i\in\{0,1\}.
+\qquad x_i\in\lbrace 0,1\rbrace .
 \\]
 
 When enabled, the nonempty requirement adds \\(\sum_{i=1}^{n}x_i\ge1\\). Here \\(w_i\\) is effort in units, \\(B\\) is effort capacity and \\(v_i\\) is benefit in points. Benefit and effort are different quantities; the constraint and objective have their own consistent units.
@@ -152,7 +152,7 @@ The exact direct search proceeds as follows:
 4. Replace the incumbent when a feasible score improves; retain a new tie when it equals the incumbent.
 5. After all \\(2^n\\) candidates are checked, report all optimal assignments, or infeasibility if none passed the rules.
 
-The rank-to-bit-string map is one-to-one and covers every member of \\(\{0,1\}^n\\). Therefore, complete coverage plus correct rule and score calculations proves this finite model's answer. Rejecting an infeasible assignment still counts as checking it; this implementation does not prune ungenerated subspaces.
+The rank-to-bit-string map is one-to-one and covers every member of \\(\lbrace 0,1\rbrace ^n\\). Therefore, complete coverage plus correct rule and score calculations proves this finite model's answer. Rejecting an infeasible assignment still counts as checking it; this implementation does not prune ungenerated subspaces.
 
 For a generalized version with n projects, this direct evaluation inspects n coordinates for each of \\(2^n\\) assignments. Under unit-cost integer arithmetic, its evaluation work is
 
