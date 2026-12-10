@@ -7,7 +7,7 @@
 
 ## Current checkpoint
 
-The foundation MVP is accepted in its recorded review scope: four lessons, four activities including LAB-A/B, beginner guide, 30 glossary terms, local search, concept relationships and editorial/corrections page. BL-010/M4 closed on December 9, 2026 after successful release workflows and current production verification. Start with PROJECT_STATE.md and MVP_REVIEW_REPORT.md for evidence and the next OPT-005 instructional-design milestone. AT-001 remains unexecuted. OPT-005 has not started.
+OPT-005 Variables and Domains and the reusable/standalone Domain Explorer are released and verified live. Five lessons, five activities, 30 glossary terms and a 40-entry search catalog are available. The four-lesson foundation MVP remains accepted; M5 is in progress. Read PROJECT_STATE.md and OPT_005_REVIEW.md for current evidence and the next OPT-006 instructional-design milestone. AT-001 remains unexecuted; OPT-006 has not started.
 
 ## Daily targets
 Read [DAILY_TARGETS.md](DAILY_TARGETS.md) for the current scope agreement and next owner-directed working target.

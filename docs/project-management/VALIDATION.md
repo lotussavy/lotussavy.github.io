@@ -1,4 +1,22 @@
-# Current Validation Checkpoint — BL-010 / December 9, 2026
+# Current Validation Checkpoint — OPT-005 / December 9, 2026
+
+**Released source:** `e27bb088ee13366ed59031c313a3b0aa566f5c16`, branch `opt005-variables-domains-2026-12-09`. OPT-005 and its reusable/standalone Domain Explorer are complete and verified live. Earlier checkpoints below are historical; the foundation MVP remains accepted.
+
+- 52 Node checks pass: 48 model/data/search regressions plus four built index/metadata checks. New independent tests cover all 13 supported limits, all 975 domain/U/candidate combinations, continuous certificates, off-grid values, set nesting, rounding failure, ties, invalid settings and immutable outputs.
+- All five Python examples execute and all twelve regressions pass. OPT-005 uses exact rational arithmetic, preserves all optimal points and has a byte-identical displayed/downloaded example.
+- Eight browser suites pass, including domain/time checks, optimum selection, zero/sub-hour capacity, ties, keyboard, error/reset, mathematics, no-JavaScript fallbacks and the complete five-lesson learner journey.
+- Forty-five open-disclosure WCAG-tagged axe/reflow audits pass: 15 routes × 1280/375/320 px. No violations, document overflow, raw TeX or math-renderer errors. Diagram/table scrolling stays inside labeled keyboard-focusable regions.
+- Strict production Jekyll build and same-site checker pass: 116 HTML pages and 4,949 link/asset references. Catalog contains 30 terms, five lessons and five activities; all 15 public canonical/indexable routes are in the sitemap, with previews excluded.
+- Candidate [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769861) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769817), main [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277397) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277681), and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444276217): success.
+- Direct production browser inspection confirms three domains, tied integer optimizers, sub-hour binary infeasibility, keyboard/reset, standalone activity and OPT005 search discovery. The lesson has 45 rendered passages and 45 assistive-MathML alternatives, zero renderer errors and no desktop overflow.
+- All 15 public routes return HTTP 200; all 13 optimization JavaScript files and five Python downloads match source. Four existing metadata/index checks also pass against downloaded production snapshots.
+- OPT-005 mobile Lighthouse: 93/100 performance, 100/100 accessibility, 100/100 SEO; LCP 2.0 s, CLS 0, TBT 270 ms. These are simulated local-CI measurements, not field-user Core Web Vitals. An earlier candidate measured 86 performance and LCP 3.4 s. Record these as variable lab baselines rather than evidence of a software performance improvement; field-user performance remains unmeasured.
+- Review repairs include an explicit selector label, ten-item static search fallback assertions and singular-hour result wording. All original mathematical/browser/accessibility gates remain enabled.
+- Dedicated screen-reader compatibility remains unexecuted AT-001. No external peer-review or student outcome study is claimed. Next owner-directed milestone is OPT-006 instructional design; it has not started.
+
+---
+
+## Historical Validation Checkpoint — BL-010 / December 9, 2026
 
 **Published website source:** `59e96934b7638097e32eeab6d9e020b869206226`. **Verified closeout test checkpoint:** `ccb06d3d50e4a11dbd4829aae82eb098e26fa992`, branch `bl010-closeout-2026-12-09`. BL-010/M4 are accepted within the recorded review scope. This supersedes earlier pending MVP statements; the dated checkpoints below are historical.
 

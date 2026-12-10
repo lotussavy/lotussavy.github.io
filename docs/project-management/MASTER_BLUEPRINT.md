@@ -1,19 +1,21 @@
 # Optimization Lab — Project Blueprint
 
-**Version:** 1.6
+**Version:** 1.7
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M4 foundation MVP accepted within documented review scope; next milestone is OPT-005 instructional design
+**Status:** M5 modeling expansion in progress — OPT-005 released; next milestone is OPT-006 instructional design
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
 
 ## Current implementation checkpoint — December 9, 2026
 
-The foundation MVP is complete: OPT-001–004, four activities (including LAB-A/B), beginner guide, 30-term glossary, 38-entry local search, explicit concept relationships and editorial/corrections page. Published website source `59e96934b7638097e32eeab6d9e020b869206226` passed candidate/main validation and Pages deployment on November 17. Fresh production verification and the final acceptance/handoff are recorded in MVP_REVIEW_REPORT.md. The closeout test checkpoint `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` passes candidate workflows and adds an explicit download-link wait without changing the published teaching models.
+The four-lesson foundation MVP remains accepted under MVP_REVIEW_REPORT.md. OPT-005 Variables and Domains extends the published path into Level 2 with a reusable/standalone Domain Explorer, exact-rational Python reproduction, five knowledge checks and primary references. Source `e27bb088ee13366ed59031c313a3b0aa566f5c16` passed candidate/main checks, Pages deployment and direct public verification; see OPT_005_REVIEW.md.
 
-**BL-010/M4 are accepted within ADR-029/ADR-036's review boundary.** Dedicated screen-reader compatibility remains AT-001. The next owner-directed milestone is **OPT-005: Variables and Domains — instructional design**, beginning M5/Level 2. OPT-005 and advanced labs have not been started.
+The current package has five lessons, five activities, 30 glossary terms and a 40-entry local catalog. Homepage, start guide, OPT-004/005 navigation and glossary links connect the extension. All prior checks remain enabled; 52 Node checks, twelve Python regressions, eight browser suites and 45 accessibility/reflow audits pass.
+
+**M5 is in progress:** OPT-005 is complete; OPT-006–008 and LAB-C remain planned. Dedicated screen-reader compatibility remains AT-001 under ADR-029. The next owner-directed milestone is **OPT-006: Linear Programs and Geometry — instructional design**.
 
 ## 1. Executive charter
 
@@ -523,7 +525,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: OPT-005 — Variables and Domains, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define the learning objectives, prerequisite recap, continuous/integer/binary comparison, independently verified outcomes and knowledge checks before implementation. The foundation release is accepted; retain its review evidence and AT-001 follow-up. OPT-005 and advanced labs remain unstarted until the next owner-directed session.
+**Next: OPT-006 — Linear Programs and Geometry, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define a small two-variable linear model, feasible-region interactions, independent corner/binding-constraint checks and an optimizer cross-check before implementation. OPT-005 and the foundation release are accepted; retain their evidence and the AT-001 review boundary. OPT-006 and LAB-C remain unstarted until the next owner-directed session.
 
 ### Verification record required for each subsequent task
 
@@ -562,3 +564,4 @@ Optimization; decision variable; parameter; objective function; constraint; feas
 | 1.4 | 2026-11-17 | Recorded complete OPT-004/comparator release, independent certificates, pinned CI runner repair and next glossary/search target | Owner-authorized next-step release |
 | 1.5 | 2026-11-17 | Released 30-term glossary and 38-entry local search; recorded M3 completion and concrete BL-010 review plan | Owner-authorized BL-009 release and review explanation |
 | 1.6 | 2026-12-09 | Closed BL-010/M4 using successful release workflows and fresh production verification; recorded performance/accessibility limits and next OPT-005 design milestone | Owner-authorized foundation closeout |
+| 1.7 | 2026-12-09 | Released OPT-005/Domain Explorer/Python, integrated Level 2 and 40-entry discovery, recorded verified release and next OPT-006 design target | Owner-authorized complete OPT-005 live release |

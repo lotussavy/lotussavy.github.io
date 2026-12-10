@@ -1,5 +1,15 @@
 # Project Changelog
 
+## 2026-12-09 — OPT-005 released and verified live
+
+- Released `e27bb088ee13366ed59031c313a3b0aa566f5c16` after [candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769861) and [candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769817) checks passed. [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277397), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277681) and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444276217) succeeded.
+- Added Variables and Domains, a reusable/standalone Domain Explorer, exact-rational Python reproduction, five knowledge checks and primary references. Model/domain/units, integer ties, rounding and binary-duration semantics are explicit.
+- Integrated Level 2 on the homepage, start guide, OPT-004 next link, glossary and 40-entry search catalog. Retained the four-lesson foundation scope and all previous regressions.
+- 52 Node checks, twelve Python regressions, eight browser suites, strict build, 4,949 references and 45 accessibility/reflow audits pass. Direct public controls, 45 equations/MathML alternatives, search/navigation and source-identical downloads were verified.
+- Repaired the selector label, static fallback count and singular-hour result wording. Recorded an OPT-005 mobile Lighthouse baseline (93 performance, LCP 2.0 s) without claiming field-user performance.
+- Updated blueprint v1.7 and continuity records. AT-001 remains unexecuted; OPT-006 instructional design is next. No OPT-006 or LAB-C implementation was started.
+
+
 ## 2026-12-09 — Foundation MVP release closeout completed
 
 - Reconciled the incomplete November handoff with successful release candidate/main workflows and Pages deployment for `59e96934b7638097e32eeab6d9e020b869206226`.

@@ -33,6 +33,7 @@
 | BL-014 | P2 | Prize-collecting lab | Proposed | Independent reward/cost checks |
 | BL-015 | P3 | eVTOL dispatch lab | Proposed | Resource and assumption audit |
 | AT-001 | P1 | Dedicated screen-reader compatibility | Ready | Not run; preserved under ADR-029 |
-| OPT-005 | P1 | Variables and Domains — instructional design | Ready | Next owner-directed milestone after accepted MVP; define continuous/integer/binary example, independent outcomes and assessment; not started |
+| OPT-005 | P1 | Complete Variables and Domains lesson/activity/reproduction | Done | OPT_005_REVIEW.md; candidate/main checks, deployment and direct public verification |
+| OPT-006 | P1 | Linear Programs and Geometry — instructional design | Ready | Next owner-directed lesson; define linear model, 2D geometry and independent optimum checks; not started |
 
-**Published website source:** `59e96934b7638097e32eeab6d9e020b869206226`. **Verified closeout test checkpoint:** `ccb06d3d50e4a11dbd4829aae82eb098e26fa992`, branch `bl010-closeout-2026-12-09`. See MVP_REVIEW_REPORT.md for acceptance and workflow evidence. BL-010/M4 are complete in the stated scope. OPT-005 instructional design is next and has not started. AT-001 remains unexecuted.
+**Published source:** `e27bb088ee13366ed59031c313a3b0aa566f5c16`; see OPT_005_REVIEW.md for release evidence. BL-010/M4 remain accepted. M5 is in progress with OPT-005 complete; OPT-006 instructional design is next. AT-001 remains unexecuted.

@@ -2,35 +2,38 @@
 
 **Updated:** December 9, 2026 (America/Chicago).
 
-**Active work:** Owner-authorized complete OPT-005 release, branch opt005-variables-domains-2026-12-09. Implementation and local mathematical/Python checks are complete; candidate build/browser/accessibility checks and publication remain pending. OPT_005_REVIEW.md records the exact current boundary. The foundation checkpoint below remains the latest released baseline until OPT-005 is verified live.
+**Current checkpoint:** OPT-005 Variables and Domains and the reusable/standalone Domain Explorer are published and verified live. This is the first completed lesson of M5/Level 2. The four-lesson foundation MVP remains accepted; OPT-006–008 and LAB-C are planned.
 
-**Current checkpoint:** BL-010/full foundation MVP review is complete. M4 is accepted within the recorded review scope. OPT-001–004, four activities, the beginner guide, 30-term glossary, local search, concept relationships and editorial/corrections page are live. The release report reconciles the previously unfinished November handoff with successful release workflows and fresh production verification.
-
-**Published website source:** `59e96934b7638097e32eeab6d9e020b869206226`, deployed November 17, 2026. **Verified closeout test checkpoint:** `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` on `bl010-closeout-2026-12-09`. Its only code change waits for each lesson's download link before the existing assertions; published lesson content and computational models are unchanged. The subsequent documentation closeout records acceptance.
+**Published source:** `e27bb088ee13366ed59031c313a3b0aa566f5c16`, branch `opt005-variables-domains-2026-12-09`, promoted after candidate checks. The subsequent documentation-only closeout records the successful main/deployment/public checks without changing the teaching code.
 
 | Work item | State | Evidence / next action |
 |---|---|---|
-| BL-001–009 / foundation components | Done | Prior reviews retained; current model, Python and deployed metadata checks pass |
-| BL-010 / full MVP review | Done | [Final acceptance report](MVP_REVIEW_REPORT.md); release workflows and direct live learner journey verified |
-| M4 / foundation MVP launch | Complete in stated scope | Thirteen public routes, four activities, four source-identical Python downloads and editorial/reference paths |
-| AT-001 / dedicated screen-reader compatibility | Ready; unexecuted | Preserve ADR-029; no universal compatibility or full WCAG claim |
-| OPT-005 / Variables and Domains | Ready; not started | Next owner-directed milestone: instructional design for continuous, integer and binary domains |
+| BL-001–010 / foundation MVP | Done | Earlier release reports and retained regressions |
+| OPT-005 / design, lesson, Domain Explorer and Python | Done | [OPT_005_REVIEW.md](OPT_005_REVIEW.md); five knowledge checks, independent certificates and live verification |
+| M5 / modeling expansion | In Progress | OPT-005 released; OPT-006–008 and LAB-C remain planned |
+| AT-001 / dedicated screen-reader compatibility | Ready; unexecuted | Existing ADR-029 review boundary retained |
+| OPT-006 / Linear Programs and Geometry | Ready; not started | Next owner-directed milestone: instructional design and independent 2D LP geometry/optimum specification |
 
-## Live learning journey
+## Live learning path
 
-[Homepage](https://lotussavy.github.io/optimization/) → [Start](https://lotussavy.github.io/optimization/start/) → OPT-001 → OPT-002 → OPT-003 → OPT-004 → [Search](https://lotussavy.github.io/optimization/search/) → [Glossary](https://lotussavy.github.io/optimization/concepts/) → [About/corrections](https://lotussavy.github.io/optimization/about/).
+- [OPT-005: Variables and Domains](https://lotussavy.github.io/optimization/learn/modeling/variables-and-domains/)
+- [Domain Explorer](https://lotussavy.github.io/optimization/labs/domains/)
+- [Python reproduction](https://lotussavy.github.io/assets/code/optimization/opt005_example.py)
+- Homepage Level 2, beginner guide and OPT-004's next link lead to OPT-005. Four glossary terms now link to the modeling lesson.
+- Local search contains 40 entries: 30 terms, five lessons and five activities. Public preview/noindex exclusions remain intact. OPT-005 links back to OPT-004 and marks OPT-006 planned without a dead forward link.
 
-The start guide connects decision, domain, constraints, feasible set, objective and optimality evidence. Thirty glossary terms provide 90 related-term links. The search catalog contains 38 entries: four lessons, four activities and 30 terms. Query matching remains local; drafts/previews and later levels remain excluded. A separate concept-graph route is outside the accepted P0 requirement.
+## Mathematical and technical evidence
 
-## Verification and release evidence
+The original runtime model uses S(x)=10x−2x² points, x in [0,6], and time limit U. Continuous, integer and binary rules are compared with the same objective/limit. At U=4, the certified answers are continuous x=2.5 / value 12.5, integer x=2 and 3 / value 12 and binary x=1 / value 8. Continuous proof uses a completed square; finite domains use enumeration. The graph does not establish optimality. Binary means a one-hour optional block; a longer block is explicitly encoded with a separate indicator.
 
-- Original published source: [Optimization validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192648807), [site-wide checks](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192648754) and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192649324) all succeeded.
-- December closeout candidate: [Optimization validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197163) and [site-wide checks](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197195) succeeded before promotion. The full seven-suite browser acceptance and 39 accessibility/reflow audits remain enabled.
-- Fresh December checks: 40 Node model/data/search tests plus four existing index/metadata tests against downloaded production HTML, search catalog and sitemap: 44 passed. All four Python examples execute; nine Python regression tests pass.
-- All 13 public foundation routes returned HTTP 200. The 11 published optimization JavaScript files and four Python downloads are byte-identical to repository source. Preview/noindex and sitemap exclusions pass.
-- Direct production browser review followed the entire lesson path and checked profit optimum/keyboard/reset, budget infeasibility, area/empty/line/singleton cases, global certificate/tied optima/infeasible candidates, incumbent lookup, glossary anchors and the correction template. OPT-004 renders 54 mathematical passages and 54 assistive-MathML alternatives without renderer errors.
-- Mobile, no-JavaScript, reduced-motion and automated contrast/accessibility evidence comes from the recorded CI suites. Dedicated screen-reader compatibility and learner-outcome studies were not performed. See the report for exact scope, historical local checks and Lighthouse baselines.
+- 52 Node checks pass: 48 model/data/search tests and four generated-index/metadata tests. The eight new model tests cover 13 limits and 975 domain/candidate/control combinations, independent certificates, off-grid values, nesting, rounding, ties, errors and immutability.
+- Five Python examples execute; twelve Python regressions pass, including exact-rational verification and displayed/downloaded-code identity.
+- Eight browser suites and 45 accessibility/reflow audits pass across 15 routes × 1280/375/320 px. Controls, reset/error recovery, keyboard, ties, limits, mathematics, static fallbacks and discovery retain previous coverage.
+- Strict production build and same-site checks pass: 116 HTML pages and 4,949 link/asset references.
+- Candidate [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769861) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48443769817), main [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277397) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444277681), and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48444276217): success.
+- Direct production review confirmed the lesson and standalone activity, three domain cases, sub-hour infeasibility, keyboard/reset, search/links and 45 rendered mathematical passages with 45 assistive-MathML alternatives and zero renderer errors. Fifteen routes return HTTP 200; all 18 optimization JavaScript/Python files match source. Four metadata checks pass against the deployed pages/catalog/sitemap.
+- OPT-005 mobile Lighthouse lab baseline: 93/100 performance, 100/100 accessibility, 100/100 SEO; LCP 2.0 s, CLS 0, TBT 270 ms. This is a simulated local-CI baseline, not field-user performance. Dedicated screen-reader compatibility, independent external peer review and learning-outcome studies remain unperformed.
 
 ## Next exact action
 
-When the owner begins the next lesson, design **OPT-005: Variables and Domains**, the first lesson in M5/Level 2. Define the learning objectives and prerequisites, the continuous/integer/binary comparison, independent expected outcomes and knowledge checks before implementation. Keep existing foundation examples and review limits explicit. OPT-005 has not been drafted or published in this wrap-up; no background work is implied.
+When the owner begins the next lesson, design **OPT-006: Linear Programs and Geometry**. Define a small two-variable linear model, a feasible-region visualization, independent corner/binding-constraint checks and an optimizer cross-check. Preserve the released domain lesson and foundation path. OPT-006 has not been started; no background work is implied.
