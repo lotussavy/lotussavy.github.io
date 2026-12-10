@@ -30,8 +30,8 @@ labs: [model-audit]
 reviewed_on: 2026-12-09
 last_modified_at: 2026-12-09
 math_reviewed: true
-accessibility_reviewed: false
-code_verified: false
+accessibility_reviewed: true
+code_verified: true
 license: "© 2026 Kamal Acharya. All rights reserved."
 robots: index,follow
 sitemap: true
@@ -131,7 +131,7 @@ subject to
 n\in\lbrace0,1,\ldots,12\rbrace.
 \\]
 
-Here \\(P,C\\) are dollars per kit, so \\(\Pi\\) is dollars per period. The time coefficient is **0.5 hour per kit**. Equivalently,
+Here \\(P,C\\) are dollars per kit, so \\(\Pi\\) is a dollar amount for the modeled period. The time coefficient is **0.5 hour per kit**. Equivalently,
 
 \\[
 30n\le60T

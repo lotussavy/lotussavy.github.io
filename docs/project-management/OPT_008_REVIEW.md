@@ -18,7 +18,7 @@ Verification, declared-policy auditing, sensitivity and intended-use validation 
 |---|---|
 | Pure model |Eight new groups pass;79,092 sampled formulations agree with an independent bounds/sign oracle and policy checks|
 | Python |Four new groups pass, including640 HiGHS comparisons, exact certificates and displayed/downloaded source identity|
-| Build/catalog/browser/a11y |Pending candidate checks; every earlier gate retained|
+| Build/catalog/browser/a11y |First candidate Optimization validation passed:76 Node checks,24 Python regressions,11 behavior suites and63 audits across21 routes×1280/375/320px; no WCAG-tagged axe violations, overflow, raw TeX or renderer errors. Strict build checks122 pages and5,361 local references|
 | Main/Pages/public delivery |Pending; no release completion claimed yet|
 
 ## Review boundary and next gate
@@ -26,3 +26,5 @@ Verification, declared-policy auditing, sensitivity and intended-use validation 
 Audit native controls, labels, numerical/graph alternatives, keyboard, contrast, reduced motion, mobile reflow and WCAG-tagged axe. AT-001 dedicated screen-reader compatibility remains unexecuted under ADR-029. Automated/assisted review is not full WCAG conformance, external human peer review, a learning-outcome study or real-world model validation. Lighthouse is simulated local performance.
 
 Pass both candidate workflows, promote tested source, then verify main/Pages/public controls, source delivery and metadata. Close OPT-008 and M5 only with recorded evidence. OPT-009 remains unstarted.
+
+First candidate `ae0fad8c0e4bb04f805a90419d91cd3cd4545006` passed [Optimization validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48474308825). Review flags now reflect executed checks; final candidate/main/Pages/public gates still precede completion. The objective is described as a dollar amount for the modeled period, preserving dimensional clarity.
