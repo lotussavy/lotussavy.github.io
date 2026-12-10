@@ -29,6 +29,9 @@
     {% if page.labs contains 'optimality-comparator' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-optimality.css' | relative_url }}">
     {% endif %}
+    {% if page.labs contains 'domain-explorer' %}
+    <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-domains.css' | relative_url }}">
+    {% endif %}
     <script>
       window.MathJax = {
         tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },

@@ -1,5 +1,9 @@
 # Architecture & Project Decision Register
 
+## ADR-037 — complete and publish OPT-005 with an independent domain comparison
+
+**Accepted December 9, 2026 (America/Chicago).** The owner requested “Complete OPT-005 and push it and make it live.” Complete the full lesson, reusable standalone Domain Explorer, independent rational Python example and publication checks in this session. This supersedes the earlier design-only allocation. Keep the same original quadratic score and allowance when comparing continuous, integer and binary feasible sets; state the changed scheduling meaning, preserve ties, and verify the real optimum analytically rather than by sampling. This is a one-variable nonlinear teaching activity, not LAB-C or an LP solver. Extend existing navigation, search/index assertions and browser/accessibility coverage without removing earlier checks. Preserve ADR-029/AT-001. OPT-006 follows only after the OPT-005 release is verified.
+
 A decision is **Proposed**, **Accepted**, **Superseded**, or **Rejected**. Include rationale, alternatives, and evidence. Revising an accepted decision requires a new entry or explicit supersession.
 
 | ID | Decision | State | Rationale / trigger |

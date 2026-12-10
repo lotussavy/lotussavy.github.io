@@ -23,14 +23,14 @@ test('glossary has 30 unique, alphabetized definitions with valid examples and r
     assert.ok(t.title && t.definition && t.example && t.aliases.length);
     assert.ok(t.related.length >= 2 && new Set(t.related).size === t.related.length);
     for (const id of t.related) assert.ok(all.has(id) && id !== t.id, t.id + ' -> ' + id);
-    assert.match(t.lesson, /^OPT-00[1-4]$/);
+    assert.match(t.lesson, /^OPT-00[1-5]$/);
   }
 });
 
 test('every released concept chip resolves to a glossary term and every term has a published lesson', () => {
   const lessons = new Set(), conceptIds = new Set(terms.map(t => t.id));
-  for (const file of fs.readdirSync(path.join(root, 'optimization/learn/foundations'))) {
-    const source = fs.readFileSync(path.join(root, 'optimization/learn/foundations', file), 'utf8');
+  for (const track of ['foundations', 'modeling']) for (const file of fs.readdirSync(path.join(root, 'optimization/learn', track))) {
+    const source = fs.readFileSync(path.join(root, 'optimization/learn', track, file), 'utf8');
     if (!source.includes('lesson_status: published')) continue;
     lessons.add(source.match(/^lesson_id: (.+)$/m)[1]);
     const inline = source.match(/^concepts: \[(.*)\]/m);

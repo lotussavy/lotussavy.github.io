@@ -2,6 +2,8 @@
 
 **Updated:** December 9, 2026 (America/Chicago).
 
+**Active work:** Owner-authorized complete OPT-005 release, branch opt005-variables-domains-2026-12-09. Implementation and local mathematical/Python checks are complete; candidate build/browser/accessibility checks and publication remain pending. OPT_005_REVIEW.md records the exact current boundary. The foundation checkpoint below remains the latest released baseline until OPT-005 is verified live.
+
 **Current checkpoint:** BL-010/full foundation MVP review is complete. M4 is accepted within the recorded review scope. OPT-001–004, four activities, the beginner guide, 30-term glossary, local search, concept relationships and editorial/corrections page are live. The release report reconciles the previously unfinished November handoff with successful release workflows and fresh production verification.
 
 **Published website source:** `59e96934b7638097e32eeab6d9e020b869206226`, deployed November 17, 2026. **Verified closeout test checkpoint:** `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` on `bl010-closeout-2026-12-09`. Its only code change waits for each lesson's download link before the existing assertions; published lesson content and computational models are unchanged. The subsequent documentation closeout records acceptance.

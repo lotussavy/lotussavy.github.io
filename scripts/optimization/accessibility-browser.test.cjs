@@ -17,7 +17,8 @@ const { chromium } = require('playwright');
     '/optimization/learn/foundations/what-does-optimal-mean/',
     '/optimization/labs/optimality/',
     '/optimization/concepts/', '/optimization/search/',
-    '/optimization/start/', '/optimization/about/'];
+    '/optimization/start/', '/optimization/about/',
+    '/optimization/learn/modeling/variables-and-domains/', '/optimization/labs/domains/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {
@@ -26,7 +27,7 @@ const { chromium } = require('playwright');
         try {
           const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
           assert.equal(response.status(), 200, route);
-          if (route.includes('/learn/foundations/')) {
+          if (route.includes('/learn/foundations/') || route.includes('/learn/modeling/')) {
             await page.waitForFunction(() => Boolean(window.MathJax?.startup?.promise));
             await page.evaluate(() => window.MathJax.startup.promise);
             assert.ok(await page.locator('mjx-container').count() >= 20, 'Every mathematical passage is typeset');

@@ -33,7 +33,7 @@ const { chromium } = require('playwright');
     await page.goto(base + '/optimization/search/', { waitUntil: 'domcontentloaded' });
     const query = page.getByLabel('Search optimization content'), kind = page.getByLabel('Content type');
     await page.waitForFunction(() => !document.querySelector('[data-search-controls]').disabled);
-    assert.equal(await page.locator('[data-search-results]>li').count(), 38);
+    assert.equal(await page.locator('[data-search-results]>li').count(), 40);
     const requests = []; page.on('request', request => requests.push(request.url()));
     await query.fill('OPT003'); await query.press('Enter');
     assert.equal(await page.locator('[data-search-results]>li').first().getByRole('link').innerText(), 'Feasibility and Trade-offs');
@@ -54,7 +54,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('[data-search-output] img').count(), 0);
     await page.getByRole('button', { name: 'Clear search', exact: true }).click();
     assert.equal(await query.inputValue(), ''); assert.equal(await kind.inputValue(), 'all');
-    assert.equal(await page.locator('[data-search-results]>li').count(), 38);
+    assert.equal(await page.locator('[data-search-results]>li').count(), 40);
     // Query changes never submit to a search service or send the URL fragment.
     assert.ok(requests.every(url => !url.includes('q=') && !url.includes('#')));
     await query.fill('slack');
@@ -74,7 +74,7 @@ const { chromium } = require('playwright');
     await page.unroute('**/optimization/search-index.json');
     await page.getByRole('button', { name: 'Retry search', exact: true }).click();
     await page.waitForFunction(() => !document.querySelector('[data-search-controls]').disabled);
-    assert.equal(await page.locator('[data-search-results]>li').count(), 38);
+    assert.equal(await page.locator('[data-search-results]>li').count(), 40);
     for (const width of [375, 320]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
@@ -88,7 +88,7 @@ const { chromium } = require('playwright');
     assert.equal(await nojs.getByLabel('Search optimization content').isDisabled(), true);
     assert.match(await nojs.locator('noscript').innerText(), /glossary and every published lesson/);
     await plain.close(); assert.deepEqual(errors, []);
-    results.push({ glossaryTerms: 30, indexedEntries: 38, behavior: 'passed', fallbacks: 'passed' });
+    results.push({ glossaryTerms: 30, indexedEntries: 40, behavior: 'passed', fallbacks: 'passed' });
     console.log('PASS: glossary and local search; aliases, filters, AND matching, fragment sharing, anchor recovery, cross-links, empty/error/retry, mobile and no-JavaScript navigation');
   } finally { fs.writeFileSync('/tmp/optimization-reference-browser.json', JSON.stringify({ results, errors }, null, 2)); await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

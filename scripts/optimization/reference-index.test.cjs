@@ -10,10 +10,10 @@ const data = JSON.parse(fs.readFileSync(path.join(site, 'optimization/search-ind
 const index = m.prepareEntries(data.entries);
 
 test('generated catalog contains exactly the current glossary and every released lesson/activity', () => {
-  assert.equal(data.version, 1); assert.equal(index.length, 38);
+  assert.equal(data.version, 1); assert.equal(index.length, 40);
   assert.equal(index.filter(e => e.kind === 'term').length, 30);
-  assert.equal(index.filter(e => e.kind === 'lesson').length, 4);
-  assert.equal(index.filter(e => e.kind === 'lab').length, 4);
+  assert.equal(index.filter(e => e.kind === 'lesson').length, 5);
+  assert.equal(index.filter(e => e.kind === 'lab').length, 5);
   for (const entry of index) {
     assert.ok(!entry.url.includes('template-preview') && !entry.url.includes('profit-preview'));
     const [route, anchor] = entry.url.split('#');
@@ -37,6 +37,8 @@ test('published index provides expected aliases, lesson IDs and scoped results',
     assert.equal(m.search(index, query, 'all')[0].entry.id, id, query);
   }
   assert.equal(m.search(index, 'budget', 'lesson')[0].entry.id, 'page:OPT-002');
+  assert.equal(m.search(index, 'OPT005', 'lesson')[0].entry.id, 'page:OPT-005');
+  assert.equal(m.search(index, 'Domain Explorer', 'lab')[0].entry.id, 'page:OPT-005-ACTIVITY');
   assert.ok(m.search(index, 'budget', 'lab').some(hit => hit.entry.id === 'page:OPT-002-ACTIVITY'));
   assert.equal(m.search(index, 'unreleasedquizzicalterm', 'all').length, 0);
 });
@@ -46,7 +48,7 @@ test('every MVP route is indexable at one canonical URL; previews stay off the s
     '/optimization/concepts/', '/optimization/search/',
     ...data.entries.filter(e => e.kind !== 'term').map(e => e.url)];
   const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
-  assert.equal(routes.length, 13);
+  assert.equal(routes.length, 15);
   for (const route of routes) {
     const html = fs.readFileSync(path.join(site, route, 'index.html'), 'utf8');
     assert.equal((html.match(/<meta name="robots"/g) || []).length, 1, route);

@@ -1,0 +1,73 @@
+<section class="ol-domains" data-domains aria-labelledby="dm-title">
+  <p class="dm-kicker">OPT-005 · Domain Explorer</p>
+  <h3 id="dm-title">Which values may the decision take?</h3>
+  <p>Choose a machine runtime x in hours. Maximize the original synthetic score S(x) = 10x − 2x² points, with 0 ≤ x ≤ U. Change only the allowed values and the time limit.</p>
+  <p class="dm-note"><strong>Three different scheduling rules:</strong> any real duration; whole-hour blocks; or skip/run exactly one hour. The binary case does not mean “run for U hours.” Coefficients are teaching assumptions.</p>
+  <fieldset data-dm-controls disabled>
+    <legend>Change the domain and test a candidate</legend>
+    <div class="dm-inputs">
+      <label for="dm-domain">Decision domain
+        <select id="dm-domain" data-dm-domain>
+          <option value="continuous">Continuous: any real duration</option>
+          <option value="integer">Integer: whole-hour blocks</option>
+          <option value="binary">Binary: zero or one hour</option>
+        </select>
+      </label>
+      <label for="dm-cap">Time limit U: <output data-dm-cap-value for="dm-cap">4</output> hours
+        <input id="dm-cap" data-dm-cap type="range" min="0" max="6" step="0.5" value="4">
+      </label>
+      <label for="dm-candidate">Candidate x: <output data-dm-candidate-value for="dm-candidate">2.5</output> hours
+        <input id="dm-candidate" data-dm-candidate type="range" min="0" max="6" step="0.25" value="2.5">
+      </label>
+    </div>
+    <p class="dm-help">Use arrow keys on the sliders. Quarter-hour candidate steps sample a continuous interval; they do not define its full domain. Changing the domain keeps your candidate so you can see whether it becomes invalid.</p>
+    <div class="dm-actions">
+      <button type="button" class="dm-primary" data-dm-optimum>Select an optimal x</button>
+      <button type="button" data-dm-reset>Reset explorer</button>
+    </div>
+    <p class="dm-help">When two optimal integer values tie, the button selects the smaller one; the table preserves both.</p>
+  </fieldset>
+  <p role="alert" class="dm-error" data-dm-error hidden></p>
+  <div class="dm-metrics">
+    <div><span>Selected candidate</span><strong data-dm-selected>Feasible</strong></div>
+    <div><span>Arithmetic score at selected x</span><strong data-dm-score>12.5 points (formula value)</strong></div>
+    <div><span>All optimal x in the selected domain</span><strong data-dm-best>2.5 hours; 12.5 points</strong></div>
+  </div>
+  <ul class="dm-checks">
+    <li data-dm-domain-check>Pass: x belongs to the continuous domain.</li>
+    <li data-dm-limit-check>Pass: 2.5 ≤ 4 hours.</li>
+  </ul>
+  <p data-dm-interpretation>Any real runtime in [0, 4] is allowed. The quarter-hour slider is only a way to sample this interval.</p>
+  <figure class="dm-figure">
+    <div class="dm-scroll" tabindex="0" role="region" aria-label="Three domain number lines; scroll horizontally on a narrow screen">
+      <svg data-dm-chart viewBox="0 0 520 232" role="img" aria-labelledby="dm-chart-title dm-chart-desc">
+        <title id="dm-chart-title">Allowed runtimes under continuous, integer and binary rules</title>
+        <desc id="dm-chart-desc">With U=4 and x=2.5, the continuous candidate is feasible; it is excluded by integer and binary domains. A solid segment represents every real value. Filled dots represent discrete allowed times. Circle means the candidate is allowed; cross means excluded. Read the comparison table for exact values.</desc>
+        <g fill="#173b52" font-size="14" font-family="system-ui,sans-serif"><text x="6" y="49">Continuous</text><text x="6" y="111">Integer</text><text x="6" y="173">Binary</text><text x="106" y="208">0</text><text x="168" y="208">1</text><text x="230" y="208">2</text><text x="292" y="208">3</text><text x="354" y="208">4</text><text x="416" y="208">5</text><text x="478" y="208">6</text><text x="220" y="229">Runtime x (hours)</text></g>
+        <g stroke="#a2b8c2" stroke-width="2"><path d="M108 44H480M108 106H480M108 168H480"/></g>
+        <g data-dm-marks>
+          <path d="M108 44H356" stroke="#096b70" stroke-width="7"/>
+          <g fill="#096b70"><circle cx="108" cy="44" r="5"/><circle cx="356" cy="44" r="5"/><circle cx="108" cy="106" r="6"/><circle cx="170" cy="106" r="6"/><circle cx="232" cy="106" r="6"/><circle cx="294" cy="106" r="6"/><circle cx="356" cy="106" r="6"/><circle cx="108" cy="168" r="6"/><circle cx="170" cy="168" r="6"/></g>
+          <circle cx="263" cy="44" r="10" fill="none" stroke="#66418c" stroke-width="3"/>
+          <path d="M256 99l14 14m0-14l-14 14M256 161l14 14m0-14l-14 14" stroke="#8a3029" stroke-width="3" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Segment = every real feasible time; dots = discrete feasible times. An outlined circle means x is allowed in that row; a cross means it is excluded. Only the domain and time limit determine these marks, not the objective value.</figcaption>
+  </figure>
+  <div class="dm-scroll" tabindex="0" role="region" aria-label="Exact domain comparison table; scroll horizontally if needed">
+    <table>
+      <caption>Same score and time limit; different allowed values</caption>
+      <thead><tr><th scope="col">Domain</th><th scope="col">All feasible x (hours)</th><th scope="col">All optimal x (hours)</th><th scope="col">Maximum score (points)</th><th scope="col">Evidence</th></tr></thead>
+      <tbody data-dm-rows>
+        <tr class="dm-active"><th scope="row">Continuous (selected)</th><td>All real x in [0, 4] (infinitely many)</td><td>2.5</td><td>12.5</td><td>Analytic bound over the entire real interval</td></tr>
+        <tr><th scope="row">Integer</th><td>{0, 1, 2, 3, 4}</td><td>2 and 3</td><td>12</td><td>Exhaustive enumeration of all 5 feasible choices</td></tr>
+        <tr><th scope="row">Binary</th><td>{0, 1}</td><td>1</td><td>8</td><td>Exhaustive enumeration of all 2 feasible choices</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-dm-status role="status" aria-live="polite" aria-atomic="true">At x = 2.5 hours with time limit 4, the continuous decision is feasible. The best continuous score is 12.5 points at 2.5 hours.</p>
+  <noscript><p>The controls require JavaScript. The default number lines, exact comparison table and worked values remain available. At U=4: continuous x=2.5 gives 12.5; integer x=2 or 3 gives 12; binary x=1 gives 8.</p></noscript>
+</section>
+<script defer src="{{ '/assets/js/optimization/domains-model.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/optimization/domains-ui.js' | relative_url }}"></script>

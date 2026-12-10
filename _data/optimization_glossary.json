@@ -43,7 +43,7 @@
     ],
     "definition": "An integer variable whose only permitted values are 0 and 1, often representing an off/on or no/yes choice.",
     "example": "A yes/no operating choice can use 1 for operate and 0 for stay idle.",
-    "lesson": "OPT-002",
+    "lesson": "OPT-005",
     "related": [
       "integer-variable",
       "decision-variable",
@@ -76,7 +76,7 @@
     ],
     "definition": "A variable allowed to take any real value in its domain, subject to the constraints. A slider with discrete steps can only sample that continuous domain.",
     "example": "LAB-B allows fractional activity-hours, even though its sliders move in half-hour steps.",
-    "lesson": "OPT-003",
+    "lesson": "OPT-005",
     "related": [
       "decision-domain",
       "integer-variable",
@@ -93,7 +93,7 @@
     ],
     "definition": "The permitted type and range of a decision variable before any additional restrictions are imposed. The domain is part of the model.",
     "example": "A fleet may require integer n from 0 to 12; activity-hours x may be continuous from 0 to 10.",
-    "lesson": "OPT-002",
+    "lesson": "OPT-005",
     "related": [
       "continuous-variable",
       "integer-variable",
@@ -244,7 +244,7 @@
     ],
     "definition": "A variable restricted to whole-number values in its domain. A fractional value is not feasible merely because it satisfies resource inequalities.",
     "example": "OPT-001 permits 0, 1, …, 12 vehicles; 4.5 vehicles is outside that domain.",
-    "lesson": "OPT-002",
+    "lesson": "OPT-005",
     "related": [
       "decision-domain",
       "binary-variable",
