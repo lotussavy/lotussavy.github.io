@@ -2,38 +2,38 @@
 
 **Updated:** December 9, 2026 (America/Chicago).
 
-**Current checkpoint:** OPT-006 Linear Programs and Geometry and reusable/standalone LAB-C are published and verified live. OPT-005 and the foundation MVP remain accepted. M5 continues with OPT-007–008 still planned.
+**Current checkpoint:** OPT-007 Integer and Mixed-Integer Models and the reusable/standalone Integrality Comparison are published and verified live. The foundation MVP, OPT-005–006 and LAB-C remain accepted. M5 continues with OPT-008 still planned.
 
-**Published teaching source:** `298e64ceb92ed22f47cb79c97f50a20445ff8d16`, branch `opt006-linear-programs-geometry-2026-12-09`, promoted after both final candidate workflows passed. A documentation-only closeout records successful main/deployment/public checks without changing tested teaching code.
+**Published teaching source:** 8c7657f70a4e1d9bb9901a27baed84631c8b3e01, branch opt007-integer-mixed-models-2026-12-09, promoted after both final candidate workflows passed. Documentation-only closeout records successful main/Pages/public checks without changing tested teaching code.
 
 | Work item | State | Evidence / next action |
 |---|---|---|
-| BL-001–010 / foundation MVP | Done | Earlier release reports; regressions retained |
-| OPT-005 / Variables and Domains | Done | OPT_005_REVIEW.md |
-| OPT-006 / lesson, LAB-C and Python | Done | OPT_006_REVIEW.md; five knowledge checks, independent certificates and live verification |
-| BL-011 / LAB-C LP region explorer | Done | Reusable/standalone UI; 40,656 independent LP comparisons and 618 HiGHS cross-checks |
-| M5 / modeling expansion | In Progress | OPT-005–006 and LAB-C complete; OPT-007–008 planned |
-| OPT-007 / Integer and Mixed-Integer Models | Ready; not started | Next owner-directed instructional design |
-| AT-001 / dedicated screen-reader compatibility | Ready; unexecuted | ADR-029 boundary retained |
+| BL-001–010 / foundation MVP |Done|Earlier reports; regressions retained|
+| OPT-005–006 / domains and LP geometry |Done|OPT_005_REVIEW.md, OPT_006_REVIEW.md|
+| BL-011 / LAB-C LP explorer |Done|Independent geometry/HiGHS and live verification|
+| OPT-007 / lesson, comparison and Python |Done|OPT_007_REVIEW.md; aligned assessments, exact certificates and public verification|
+| M5 / modeling expansion |In Progress|OPT-005–007 and LAB-C complete; OPT-008 planned|
+| OPT-008 / Model Assumptions and Validation |Ready; not started|Next owner-directed instructional design|
+| AT-001 / dedicated screen-reader compatibility |Ready; unexecuted|ADR-029 boundary retained|
 
 ## Live learning path
 
-- [OPT-006: Linear Programs and Geometry](https://lotussavy.github.io/optimization/learn/modeling/linear-programs-and-geometry/)
-- [LAB-C: Linear Programming Explorer](https://lotussavy.github.io/optimization/labs/linear-programming/)
-- [Exact Python reproduction](https://lotussavy.github.io/assets/code/optimization/opt006_example.py)
-- Homepage Level 2, start guide and OPT-005's next link connect the release. The catalog has 46 entries: 34 terms, six lessons and six activities. All 17 public routes are canonical/indexable/on the sitemap; previews stay excluded.
+-  [OPT-007: Integer and Mixed-Integer Models](https://lotussavy.github.io/optimization/learn/modeling/integer-and-mixed-integer-models/)
+-  [Integrality Comparison](https://lotussavy.github.io/optimization/labs/integrality/)
+-  [Exact Python](https://lotussavy.github.io/assets/code/optimization/opt007_example.py)
+-  Homepage Level 2, start guide and OPT-006 next link connect seven lessons, seven activities,38 glossary terms and 52 catalog entries. All19 public routes are canonical/indexable/on the sitemap; previews remain excluded.
 
-## Mathematical and technical evidence
+## Evidence
 
-Default maximize 3x+2y over x+y≤8, 2x+y≤10 and 0≤x,y≤10 has unique optimizer (2,6), value 18, certified by summing the two resource bounds. Tight selected (3,4) scores only 17. Objective 2x+y has an entire optimal segment; a zero objective makes every feasible point optimal. Empty, line and singleton sets remain distinct. All controls represent a bounded continuous model, not a sampled grid or integer program.
+Default LP(1.5,4)/18, x-integer mixed(1,4.5)/17.5 and integer(2,3)/17 share one linear objective and resources. LP superset bounds, rounding failures, complete mixed intervals/tied points, integer infeasibility and binary activation are explained without treating interface samples as continuous domains.
 
-- 60 Node checks pass: 56 model/data/search and four generated metadata/catalog checks. LP tests cover 40,656 independent models and all 49 default coefficient pairs; older exhaustive geometry/model gates remain enabled.
-- Six Python examples execute; 16 regressions pass, including 618 SciPy 1.17.0/HiGHS comparisons and displayed/downloaded-source identity.
-- Nine browser suites and 51 accessibility/reflow audits pass: 17 routes × 1280/375/320 px. Strict Jekyll build checks 118 HTML pages and 5,087 local link/asset references.
-- Candidate [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465913) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465887), main [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948200) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948166), and [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452945787): success.
-- Direct public review confirms lesson/activity controls, edge/zero/empty cases, keyboard/reset and 52 mathematical passages with 52 assistive-MathML alternatives and zero errors. All 17 public routes return HTTP 200; all 21 optimization JS/Python files match source; deployed metadata/catalog tests pass.
-- Main mobile Lighthouse: 81/100 performance, 100/100 accessibility, 100/100 SEO; LCP 3.6 s, CLS 0, TBT 340 ms. This is a variable local simulated baseline, not field-user performance. The aspirational field LCP target remains unmeasured; AT-001 and independent external peer/learner studies remain unperformed.
+- 68 Node checks pass:64 model/data/search plus four generated catalog/metadata tests. New tests cover36,456 independent cases and all 49 default coefficient pairs.
+- Seven Python examples execute;20 regressions pass, including 1,854 HiGHS comparisons with documented solver settings and source identity.
+- Ten behavior suites and 57 accessibility/reflow audits pass across 19 routes×1280/375/320px. Strict Jekyll build checks 120 pages and 5,224 local references.
+- Successful release gates: [candidate_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875683), [candidate_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875649), [main_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329126), [main_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329180), [pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471328518).
+- Direct public controls, model comparisons, rounding, infeasibility and reset verified. 51 rendered mathematical passages have 51 assistive-MathML alternatives and zero errors. All19 routes return HTTP200;24 JS/Python files match source; deployed catalog/metadata tests pass.
+- Main mobile Lighthouse: performance 90, accessibility 100, SEO 100, LCP 2.0 s, CLS 0, TBT 360 ms. This is a variable local simulation; field performance and the aspirational field LCP target remain unmeasured. AT-001 and external human peer/learner studies remain unperformed.
 
 ## Next exact action
 
-When the owner begins the next lesson, design **OPT-007: Integer and Mixed-Integer Models**. Define a small LP relaxation versus integer/mixed-integer comparison, explain integrality requirements and independently verify all feasible/optimal decisions. Preserve OPT-005/006 and the foundation regressions. OPT-007 is not started; no background work is implied.
+When the owner begins the next lesson, design **OPT-008: Model Assumptions and Validation**. Define realistic assumption checks, an intentionally inconsistent model, independent detection tests and assessment alignment. Preserve prior releases and regression gates. OPT-008 is not started; no background work is implied.

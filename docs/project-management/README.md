@@ -7,7 +7,7 @@
 
 ## Current checkpoint
 
-OPT-006 Linear Programs and Geometry and reusable/standalone LAB-C are released and verified live. Six lessons, six activities, 34 glossary terms and a 46-entry search catalog are available. The foundation MVP and OPT-005 remain accepted; M5 is in progress. Read PROJECT_STATE.md and OPT_006_REVIEW.md for evidence and the next OPT-007 instructional-design milestone. AT-001 remains unexecuted; OPT-007 is not started.
+OPT-007 Integer and Mixed-Integer Models and its reusable/standalone Integrality Comparison are released and verified live. Seven lessons, seven activities,38 glossary terms and 52 search entries are available. Read PROJECT_STATE.md and OPT_007_REVIEW.md for current evidence. Prior releases remain accepted; M5 continues with OPT-008 design next. AT-001 remains unexecuted and OPT-008 is not started.
 
 ## Daily targets
 Read [DAILY_TARGETS.md](DAILY_TARGETS.md) for the current scope agreement and next owner-directed working target.

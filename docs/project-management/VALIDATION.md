@@ -1,5 +1,19 @@
 # Current Validation Checkpoint — OPT-005 / December 9, 2026
 
+## 2026-12-09 — OPT-007 released and verified live
+
+Teaching source 8c7657f70a4e1d9bb9901a27baed84631c8b3e01 passed [candidate_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875683), [candidate_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875649), [main_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329126), [main_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329180), [pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471328518). OPT_007_REVIEW.md records exact evidence and review boundaries.
+
+- Completed the eleven-section lesson, five assessments, reusable/standalone comparison, exact Python and four glossary additions. Navigation connects seven lessons/activities,38 terms and 52 entries.
+- 68 Node checks, seven executable examples and 20 Python regressions pass. New coverage includes36,456 independently checked models and 1,854 HiGHS comparisons; solver presolve/tolerance settings are documented without weakening assertions.
+- Ten behavior suites and 57 accessibility/reflow audits pass. Strict build checks 120 HTML pages and 5,224 local references.
+- Direct public comparison/rounding/infeasibility/reset and 51 math/assistive-MathML passages verified.19 public routes return HTTP200;24 JS/Python files match source; deployed catalog/metadata tests pass.
+- Main simulated mobile Lighthouse: 90 / 100 / 100 performance/accessibility/SEO, LCP 2.0 s, CLS 0, TBT 360 ms. Field performance remains unmeasured; AT-001 remains unexecuted.
+- Closed OPT-007, updated blueprint v1.9 and current handoff. OPT-008: Model Assumptions and Validation is next and remains unstarted.
+
+Documentation-only closeout does not change tested teaching code. Earlier records remain historical evidence.
+
+
 ## 2026-12-09 — OPT-006 and LAB-C released and verified live
 
 Teaching source `298e64ceb92ed22f47cb79c97f50a20445ff8d16` passed [candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465913) and [candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452465887) before promotion; [main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948200), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452948166) and [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48452945787) succeeded.

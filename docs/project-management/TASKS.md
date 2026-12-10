@@ -35,6 +35,7 @@
 | AT-001 | P1 | Dedicated screen-reader compatibility | Ready | Not run; preserved under ADR-029 |
 | OPT-005 | P1 | Complete Variables and Domains lesson/activity/reproduction | Done | OPT_005_REVIEW.md; candidate/main checks, deployment and direct public verification |
 | OPT-006 | P1 | Complete Linear Programs and Geometry lesson, LAB-C and Python | Done | OPT_006_REVIEW.md; candidate/main checks, Pages and public verification |
-| OPT-007 | P1 | Integer and Mixed-Integer Models — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-007 | P1 | Complete Integer and Mixed-Integer Models lesson, comparison and Python | Done | OPT_007_REVIEW.md; candidate/main/Pages/public verification |
+| OPT-008 | P1 | Model Assumptions and Validation — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** `298e64ceb92ed22f47cb79c97f50a20445ff8d16`; see OPT_006_REVIEW.md for release evidence. BL-010/M4 and OPT-005 remain accepted. M5 continues with OPT-007–008 planned; OPT-007 design is next. AT-001 remains unexecuted.
+**Published teaching source:** 8c7657f70a4e1d9bb9901a27baed84631c8b3e01; see OPT_007_REVIEW.md. M5 continues with OPT-008 design next; prior releases remain accepted. AT-001 remains unexecuted.
