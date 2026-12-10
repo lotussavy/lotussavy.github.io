@@ -20,6 +20,8 @@ const { chromium } = require('playwright');
     for (let i = 1; i <= 4; i++) {
       assert.equal(await page.locator('.ol-lesson-id').innerText(), 'OPT-00' + i);
       const download = '/assets/code/optimization/opt00' + i + '_example.py';
+      // Live navigation can expose the heading before the download link is parsed.
+      await page.locator('a[href="' + download + '"]').first().waitFor({ state: 'attached' });
       assert.ok(await page.locator('a[href="' + download + '"]').count() > 0);
       const response = await page.request.get(base + download);
       assert.equal(response.status(), 200);
