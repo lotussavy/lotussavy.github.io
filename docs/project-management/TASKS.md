@@ -36,6 +36,8 @@
 | OPT-005 | P1 | Complete Variables and Domains lesson/activity/reproduction | Done | OPT_005_REVIEW.md; candidate/main checks, deployment and direct public verification |
 | OPT-006 | P1 | Complete Linear Programs and Geometry lesson, LAB-C and Python | Done | OPT_006_REVIEW.md; candidate/main checks, Pages and public verification |
 | OPT-007 | P1 | Complete Integer and Mixed-Integer Models lesson, comparison and Python | Done | OPT_007_REVIEW.md; candidate/main/Pages/public verification |
-| OPT-008 | P1 | Model Assumptions and Validation — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
+| M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
+| OPT-009 | P1 | Enumeration, Search, and Complexity — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** 8c7657f70a4e1d9bb9901a27baed84631c8b3e01; see OPT_007_REVIEW.md. M5 continues with OPT-008 design next; prior releases remain accepted. AT-001 remains unexecuted.
+**Published teaching source:** a693042230b24ce0ad634e659299f5164d6460c6; see OPT_008_REVIEW.md. M5 is complete; M6/OPT-009 instructional design is next. Earlier releases remain accepted; AT-001 remains unexecuted.

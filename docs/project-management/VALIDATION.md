@@ -1,11 +1,25 @@
 # Current Validation Checkpoint — OPT-005 / December 9, 2026
 
+## 2026-12-09 — OPT-008 released; modeling expansion complete
+
+Teaching source a693042230b24ce0ad634e659299f5164d6460c6 passed [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48474769543), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48474769547), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475221002), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475220997), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48475219989). OPT_008_REVIEW.md records exact evidence and the M5 acceptance scope.
+
+- Released the eleven-section lesson, five assessments, reusable/standalone audit, exact Python and five glossary additions. Navigation connects eight lessons/activities, 43 terms and 59 catalog entries.
+- 76 Node checks, eight executable examples and 24 Python regressions pass. New coverage includes 79,092 sampled formulations against independent certificates and 640 HiGHS comparisons.
+- Eleven suites and 63 accessibility/reflow audits pass. Strict build checks 122 HTML pages and 5,361 local references; every earlier gate remains enabled.
+- Direct public omissions, unit diagnostics, contradictions, reset and 43 math/assistive-MathML passages verified. All 21 routes return HTTP200;27 JS/Python files match source; deployed catalog/metadata checks pass.
+- Main simulated mobile Lighthouse: 89 / 100 / 100 performance/accessibility/SEO, LCP 3.4 s, CLS 0, TBT 140 ms. Field performance remains unmeasured. No empirical validation, external peer review or measured learning outcomes are claimed; AT-001 remains unexecuted.
+- Closed OPT-008/M5 (OPT-005–008 and LAB-C). Blueprint v2.0 and handoff identify M6/OPT-009: Enumeration, Search, and Complexity as next; that lesson was not started.
+
+Documentation-only closeout preserves tested teaching code. Earlier entries remain historical evidence.
+
+
 ## 2026-12-09 — OPT-007 released and verified live
 
 Teaching source 8c7657f70a4e1d9bb9901a27baed84631c8b3e01 passed [candidate_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875683), [candidate_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48470875649), [main_optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329126), [main_site](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471329180), [pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48471328518). OPT_007_REVIEW.md records exact evidence and review boundaries.
 
 - Completed the eleven-section lesson, five assessments, reusable/standalone comparison, exact Python and four glossary additions. Navigation connects seven lessons/activities,38 terms and 52 entries.
-- 68 Node checks, seven executable examples and 20 Python regressions pass. New coverage includes36,456 independently checked models and 1,854 HiGHS comparisons; solver presolve/tolerance settings are documented without weakening assertions.
+- 68 Node checks, seven executable examples and 20 Python regressions pass. New coverage includes 36,456 independently checked models and 1,854 HiGHS comparisons; solver presolve/tolerance settings are documented without weakening assertions.
 - Ten behavior suites and 57 accessibility/reflow audits pass. Strict build checks 120 HTML pages and 5,224 local references.
 - Direct public comparison/rounding/infeasibility/reset and 51 math/assistive-MathML passages verified.19 public routes return HTTP200;24 JS/Python files match source; deployed catalog/metadata tests pass.
 - Main simulated mobile Lighthouse: 90 / 100 / 100 performance/accessibility/SEO, LCP 2.0 s, CLS 0, TBT 360 ms. Field performance remains unmeasured; AT-001 remains unexecuted.

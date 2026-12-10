@@ -7,7 +7,7 @@
 
 ## Current checkpoint
 
-OPT-007 Integer and Mixed-Integer Models and its reusable/standalone Integrality Comparison are released and verified live. Seven lessons, seven activities,38 glossary terms and 52 search entries are available. Read PROJECT_STATE.md and OPT_007_REVIEW.md for current evidence. Prior releases remain accepted; M5 continues with OPT-008 design next. AT-001 remains unexecuted and OPT-008 is not started.
+OPT-008 Model Assumptions and Validation and its reusable/standalone Model Audit Lab are released and verified live. M5/Level 2 is complete: eight total lessons, eight activities,43 glossary terms and 59 catalog entries. Read PROJECT_STATE.md and OPT_008_REVIEW.md for evidence and the next OPT-009/Algorithms design milestone. Prior releases remain accepted; AT-001 is unexecuted and OPT-009 is not started.
 
 ## Daily targets
 Read [DAILY_TARGETS.md](DAILY_TARGETS.md) for the current scope agreement and next owner-directed working target.

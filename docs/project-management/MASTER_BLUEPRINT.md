@@ -1,21 +1,21 @@
 # Optimization Lab — Project Blueprint
 
-**Version:** 1.9
+**Version:** 2.0
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M5 modeling expansion in progress — OPT-005–007/LAB-C released; next milestone is OPT-008 instructional design
+**Status:** M5 complete — OPT-005–008/LAB-C released; next milestone is M6/OPT-009 instructional design
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
 
 ## Current implementation checkpoint — December 9, 2026
 
-The foundation MVP and OPT-005–006/LAB-C remain accepted. OPT-007 Integer and Mixed-Integer Models adds a complete LP/MILP/ILP comparison, exact Python, five knowledge checks and discovery integration. Source 8c7657f70a4e1d9bb9901a27baed84631c8b3e01 passed final candidate/main gates, Pages and direct production verification; see OPT_007_REVIEW.md.
+The foundation MVP and prior modeling releases remain accepted. OPT-008 Model Assumptions and Validation completes Level 2 with a reusable/standalone audit, exact Python, five knowledge checks and discovery integration. Source a693042230b24ce0ad634e659299f5164d6460c6 passed final candidate/main workflows, Pages and direct public checks; see OPT_008_REVIEW.md.
 
-The current package has seven lessons, seven activities,38 glossary terms and 52 catalog entries. All earlier gates remain enabled:68 Node checks,20 Python regressions, ten behavior suites and 57 accessibility/reflow audits pass. New verification includes36,456 independent geometry/objective cases and 1,854 HiGHS comparisons. Strict build checks 120 pages and 5,224 local references; public checks confirm19 routes and 24 source-identical JS/Python files.
+The package has eight lessons, eight activities,43 glossary terms and 59 catalog entries. All earlier gates remain enabled:76 Node checks,24 Python regressions,11 behavior suites and 63 accessibility/reflow audits pass. New coverage includes 79,092 independently checked sampled formulations and 640 HiGHS comparisons. Strict build checks 122 pages and 5,361 local references. Public checks confirm21 routes and 27 source-identical JS/Python files.
 
-**M5 is in progress:** OPT-005–007 and LAB-C are complete; OPT-008 remains planned. AT-001 remains unexecuted under ADR-029. Main mobile Lighthouse records 90 performance,100 accessibility,100 SEO, LCP 2.0 s, CLS 0 and TBT 360 ms; these are variable simulated measurements, not field performance. Next is **OPT-008: Model Assumptions and Validation — instructional design**.
+**M5 is complete:** OPT-005–008 and LAB-C meet the documented model/solver-cross-check exit criterion within the recorded review scope. M6/Algorithms is Ready; OPT-009 remains unstarted. AT-001 remains unexecuted under ADR-029. Main mobile Lighthouse records 89 performance, 100 accessibility, 100 SEO, LCP 3.4 s, CLS 0 and TBT 140 ms; these are variable simulated measurements, not field performance. Next is **OPT-009: Enumeration, Search, and Complexity — instructional design**.
 
 ## 1. Executive charter
 
@@ -525,7 +525,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: OPT-008 — Model Assumptions and Validation, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define assumption toggles, an intentionally inconsistent model, independent detection tests and assessments before implementation. OPT-007 and prior releases are accepted; retain their evidence and AT-001. OPT-008 is unstarted until the next owner-directed lesson session.
+**Next: OPT-009 — Enumeration, Search, and Complexity, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define a small candidate-count/search experiment, independent exact oracle and aligned assessments before implementation. M5 and prior releases are accepted; retain their evidence and AT-001. OPT-009 is unstarted until the next owner-directed lesson session.
 
 ### Verification record required for each subsequent task
 
@@ -569,3 +569,5 @@ Optimization; decision variable; parameter; objective function; constraint; feas
 | 1.8 | 2026-12-09 | Released OPT-006/LAB-C/Python with independent geometry/HiGHS checks, six-lesson discovery and verified candidate/main/Pages/public evidence; next OPT-007 design target | Owner-authorized live release |
 
 | 1.9 | 2026-12-09 | Released OPT-007/comparison/Python with independent LP/MILP/ILP verification, seven-lesson discovery and successful candidate/main/Pages/public checks; next OPT-008 design | Owner-authorized live release |
+
+| 2.0 | 2026-12-09 | Released OPT-008/Model Audit Lab/Python, completed OPT-005–008/LAB-C and M5 with independent checks and successful candidate/main/Pages/public evidence; next M6/OPT-009 design | Owner-authorized live release |
