@@ -1,19 +1,19 @@
 # Optimization Lab — Project Blueprint
 
-**Version:** 1.5
+**Version:** 1.6
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M3 complete in stated scope — glossary/search released; M4 full MVP review next
+**Status:** M4 foundation MVP accepted within documented review scope; next milestone is OPT-005 instructional design
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
 
-## Current implementation checkpoint — November 17, 2026
+## Current implementation checkpoint — December 9, 2026
 
-All four foundation lessons, LAB-A/B and the introductory activities remain released. BL-009 adds [30 glossary terms](https://lotussavy.github.io/optimization/concepts/) and [local search](https://lotussavy.github.io/optimization/search/) over 38 published entries. Candidate/main checks, deployment and public interaction passed on `e557de698779f0c8afa219ec1a1bc1d5f2ae5b8d`. See PROJECT_STATE.md and BL_009_REVIEW.md for evidence and the ADR-029/AT-001 accessibility boundary.
+The foundation MVP is complete: OPT-001–004, four activities (including LAB-A/B), beginner guide, 30-term glossary, 38-entry local search, explicit concept relationships and editorial/corrections page. Published website source `59e96934b7638097e32eeab6d9e020b869206226` passed candidate/main validation and Pages deployment on November 17. Fresh production verification and the final acceptance/handoff are recorded in MVP_REVIEW_REPORT.md. The closeout test checkpoint `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` passes candidate workflows and adds an explicit download-link wait without changing the published teaching models.
 
-M3 is complete in the recorded scope. M4/full MVP acceptance is still in progress. The next task is **BL-010: full MVP review**, specified but not executed in MVP_REVIEW_PLAN.md. The dedicated start-guide and editorial/corrections requirements plus overall package acceptance remain; basic related-term/prerequisite links are present and require end-to-end assessment. OPT-005 and advanced labs remain later work.
+**BL-010/M4 are accepted within ADR-029/ADR-036's review boundary.** Dedicated screen-reader compatibility remains AT-001. The next owner-directed milestone is **OPT-005: Variables and Domains — instructional design**, beginning M5/Level 2. OPT-005 and advanced labs have not been started.
 
 ## 1. Executive charter
 
@@ -523,7 +523,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: BL-010 — full MVP review.** Resume from PROJECT_STATE.md and current GitHub state. Follow MVP_REVIEW_PLAN.md to inspect and finish start-guide/editorial requirements, assess concept relationships and run the end-to-end package/release review. Record evidence, fixes, explicit limits and the acceptance verdict. OPT-005 and advanced labs remain unstarted.
+**Next: OPT-005 — Variables and Domains, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define the learning objectives, prerequisite recap, continuous/integer/binary comparison, independently verified outcomes and knowledge checks before implementation. The foundation release is accepted; retain its review evidence and AT-001 follow-up. OPT-005 and advanced labs remain unstarted until the next owner-directed session.
 
 ### Verification record required for each subsequent task
 
@@ -561,3 +561,4 @@ Optimization; decision variable; parameter; objective function; constraint; feas
 | 1.3 | 2026-11-13 | Recorded complete OPT-003/LAB-B release, independent geometry verification and next OPT-004 target | Owner-authorized live release |
 | 1.4 | 2026-11-17 | Recorded complete OPT-004/comparator release, independent certificates, pinned CI runner repair and next glossary/search target | Owner-authorized next-step release |
 | 1.5 | 2026-11-17 | Released 30-term glossary and 38-entry local search; recorded M3 completion and concrete BL-010 review plan | Owner-authorized BL-009 release and review explanation |
+| 1.6 | 2026-12-09 | Closed BL-010/M4 using successful release workflows and fresh production verification; recorded performance/accessibility limits and next OPT-005 design milestone | Owner-authorized foundation closeout |

@@ -1,6 +1,6 @@
 # Full MVP Review — BL-010
 
-**Prepared:** November 17, 2026. **State:** Planned; this is a review specification, not a passed release report.
+**Prepared:** November 17, 2026. **Executed and closed:** December 9, 2026. This file preserves the review specification and original starting point; [MVP_REVIEW_REPORT.md](MVP_REVIEW_REPORT.md) records the final passed gates, evidence, limits and verdict.
 
 ## What MVP means here
 
@@ -45,6 +45,6 @@ These are package requirements and evidence to inspect, not a claim that the ent
 
 The output is a concrete acceptance report listing passed checks, repaired issues, unresolved items and the release verdict. It records accessibility-test scope and learner-feedback limits explicitly. Dedicated screen-reader compatibility retains its separate AT-001 status until performed and recorded. OPT-005 follows the completed MVP package.
 
-## Current scope of this session
+## Execution and closeout
 
-The owner requested completing glossary/search and explaining this review. BL-009 is now verified and published. BL-010 has not been performed by creating this plan; its first execution is the next owner-directed task.
+The owner subsequently requested completing the full review and wrapping up the foundation release, then confirmed on December 9 that this task should be completed before the next lesson. The start guide and editorial route were implemented on November 17; candidate/main checks and deployment succeeded. The December closeout verified production behavior, reconciled the release records and accepted BL-010/M4 under the documented review boundary. See MVP_REVIEW_REPORT.md. OPT-005 instructional design is next and has not started.

@@ -1,5 +1,15 @@
 # Project Changelog
 
+## 2026-12-09 — Foundation MVP release closeout completed
+
+- Reconciled the incomplete November handoff with successful release candidate/main workflows and Pages deployment for `59e96934b7638097e32eeab6d9e020b869206226`.
+- Verified the current public beginner journey, four activity outcomes, search/glossary/correction paths, all 13 foundation routes, source-identical JavaScript/Python delivery and canonical/indexing metadata.
+- Fresh checks passed: 40 model/data/search tests, four deployed index/metadata checks, four executable Python examples and nine Python regressions.
+- Added an attached-link wait to the existing download acceptance test after an intermittent production-navigation assertion; preserved every assertion. Candidate `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` passes [Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197163) and [site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197195) workflows. Published lesson/model/UI content is unchanged.
+- Recorded the final BL-010/M4 GO verdict and November Lighthouse baselines; aligned project state, tasks, blueprint v1.6, working targets, review plan, decisions and validation.
+- Retained the AT-001 dedicated screen-reader compatibility follow-up. OPT-005 instructional design is next; no next-lesson content was created.
+
+
 ## 2026-11-17 — Glossary and local search released
 
 - Released `e557de698779f0c8afa219ec1a1bc1d5f2ae5b8d` after [candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44187684114) and [candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44187684170) passed. [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093671), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093583) and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188091799) succeeded.

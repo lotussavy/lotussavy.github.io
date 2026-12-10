@@ -1,19 +1,19 @@
 # Optimization Lab — Working Targets
 
-**Updated:** November 17, 2026.
+**Updated:** December 9, 2026 (America/Chicago).
 
-The owner requested completing glossary/search and explaining the full MVP review. BL-009 is published; the explanation/checklist is prepared in MVP_REVIEW_PLAN.md. BL-010 itself has not been executed.
+The owner requested completing the previous foundation-release task before beginning the next lesson. BL-010/M4 are now accepted in the recorded scope. This session completes the November release handoff; it does not begin OPT-005.
 
 | Target | State | Evidence |
 |---|---|---|
-| BL-009 glossary | Done | 30 terms, examples, aliases, related terms and lesson links |
-| BL-009 local search | Done | 38 published entries, filtering/ranking, fragment sharing and fallbacks |
-| BL-009 verification/release | Done | Candidate/main CI, deployment and public interaction verified |
-| Explain full MVP review | Done | Concrete review plan, package inventory and gates |
-| BL-010 full MVP review | Ready; not executed | Next owner-directed task |
+| Reconcile November release workflows | Done | Candidate/main validation and successful Pages deployment for `59e96934b7638097e32eeab6d9e020b869206226` |
+| Verify public learner journey | Done | Homepage/start → four lessons and activities → search/glossary → correction path |
+| Verify production delivery and mathematics | Done | 44 Node checks, four Python examples, nine Python regressions; 13 routes and 15 source-identical assets/downloads |
+| Stabilize download acceptance check | Done | Explicit attached-link wait, unchanged assertions; candidate workflows pass on `ccb06d3d50e4a11dbd4829aae82eb098e26fa992` |
+| Record final release verdict and continuity | Done | MVP_REVIEW_REPORT, PROJECT_STATE, TASKS, blueprint, validation, decisions and changelog reconciled |
+| OPT-005 instructional design | Ready; not started | Next owner-directed lesson |
+| AT-001 dedicated screen-reader compatibility | Ready; unexecuted | Existing review limitation remains explicit |
 
 ## Restart
 
-Read PROJECT_STATE.md and current GitHub state. Use MVP_REVIEW_PLAN.md to inspect and finish the beginner start-guide and editorial/corrections requirements, assess relationships and run the package acceptance review. M3 is complete in the stated scope; M4/MVP acceptance remains in progress. OPT-005 follows the completed MVP.
-
-A committed test is not a passed execution. Dedicated screen-reader compatibility remains unexecuted AT-001. No background work is implied.
+Read PROJECT_STATE.md and current GitHub state, then MASTER_BLUEPRINT.md's Level 2 curriculum and LESSON_AUTHORING.md. Begin the instructional design for **OPT-005: Variables and Domains**: prerequisites, learning objectives, a purposeful continuous/integer/binary comparison, independent expected results and knowledge checks. Preserve the accepted foundation release and its accessibility boundary. No background work is implied.

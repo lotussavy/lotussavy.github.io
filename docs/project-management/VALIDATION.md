@@ -1,4 +1,21 @@
-# Current Validation Checkpoint — BL-009 / November 17, 2026
+# Current Validation Checkpoint — BL-010 / December 9, 2026
+
+**Published website source:** `59e96934b7638097e32eeab6d9e020b869206226`. **Verified closeout test checkpoint:** `ccb06d3d50e4a11dbd4829aae82eb098e26fa992`, branch `bl010-closeout-2026-12-09`. BL-010/M4 are accepted within the recorded review scope. This supersedes earlier pending MVP statements; the dated checkpoints below are historical.
+
+- Fresh Node model/data/search execution: 40 passed, 0 failed. Four existing index/metadata checks also pass against production HTML, catalog and sitemap snapshots: 44 checks total.
+- All four downloadable Python examples execute. All nine Python regressions pass; OPT-001 source/download copies match. Independent model certificates and geometry tests remain unchanged.
+- HTTP 200 for all 13 public foundation routes. Eleven deployed optimization JavaScript files and four Python downloads match repository bytes. Public metadata, glossary/index consistency, aliases, stable anchors and preview/sitemap exclusions pass.
+- Direct managed-cloud-browser observation covers the complete beginner path, Enter/slider-arrow use, profit optimum/reset, budget infeasibility, empty/line/singleton feasibility, local/global/tied/infeasible comparator cases, incumbent lookup, glossary anchors and the correction template. No email sent. OPT-004 has 54 rendered passages and 54 assistive-MathML alternatives, zero renderer errors and no desktop overflow.
+- An automated production journey encountered an intermittent download-link count assertion. Direct inspection found the links and source-identical downloads. The existing test now explicitly waits for the attached link before its original assertions; nothing was removed. Initial local browser setup/proxy/TLS errors are environment failures, not a site-outage claim.
+- [Closeout candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197163) and [closeout candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48436197195): success. Seven browser suites, 39 WCAG-tagged axe/reflow checks, Python/model/index checks and the strict Jekyll/link checks remain enabled.
+- Original released source [main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192648807), [main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192648754) and [Pages deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44192649324): success.
+- Current candidate strict Jekyll build and same-site checker pass: 114 HTML pages and 4,833 link/asset references. Current mobile Lighthouse lab results: Start performance/accessibility/SEO 99/100/100, LCP 1.7 s, CLS 0, TBT 0 ms; OPT-004 92/100/100, LCP 2.0 s, CLS 0, TBT 300 ms. The original OPT-004 release baseline was 82/100/100, LCP 3.4 s and TBT 360 ms. Record variability without attributing it to a code change or claiming field-user performance.
+- Dedicated NVDA/VoiceOver/Orca compatibility remains unexecuted AT-001. No independent external peer review or student learning-outcome study is claimed. The final gate-by-gate scope is in MVP_REVIEW_REPORT.md.
+- Next owner-directed milestone: OPT-005 Variables and Domains instructional design; not started.
+
+---
+
+## Historical Validation Checkpoint — BL-009 / November 17, 2026
 
 **Released source:** `e557de698779f0c8afa219ec1a1bc1d5f2ae5b8d`. Supersedes pending glossary/search statements; older checkpoints below are historical.
 
@@ -11,7 +28,7 @@
 
 ---
 
-# Current Validation Checkpoint — OPT-004 / November 17, 2026
+## Historical Validation Checkpoint — OPT-004 / November 17, 2026
 
 **Released source:** `1a6a36102a71f65fbba7549b8fd6ba119e682fab`. Supersedes pending OPT-004 statements; older checkpoints below are historical.
 
@@ -25,7 +42,7 @@
 
 ---
 
-# Current Validation Checkpoint — OPT-003 / November 13, 2026
+## Historical Validation Checkpoint — OPT-003 / November 13, 2026
 
 **Released source:** `ba76696b3caa7279957acadc974ea54005550a68`. This checkpoint supersedes earlier pending OPT-003/LAB-B statements; older records below are historical.
 
@@ -39,7 +56,7 @@
 
 ---
 
-# Current Validation Checkpoint — OPT-002 / November 13, 2026
+## Historical Validation Checkpoint — OPT-002 / November 13, 2026
 
 **Released source:** `718c887e2cfa3a0eb48557c36a1c7c57b335f3a9`. This checkpoint supersedes earlier pending OPT-002 statements.
 
@@ -53,7 +70,7 @@
 
 ---
 
-# Current Validation Checkpoint — November 13, 2026
+## Historical Validation Checkpoint — November 13, 2026
 
 **Released source:** `f732ad071dfcdc0f9f02c3e35ab72492b494c775`. Earlier pending statements below describe historical checkpoints and are superseded for this release by the following evidence.
 
