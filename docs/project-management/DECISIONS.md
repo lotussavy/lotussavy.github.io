@@ -149,3 +149,9 @@ Record assisted editorial inspection, independent mathematical implementations, 
 **Accepted December 25, 2026.** The owner requested “Complete the next lab which is OPT 012 Branch and Cut after completing it. Let me know.” Complete the original teaching family, global and node-local cut proofs, exact LP reoptimization and tree, before/after plot, independent Python, assessments, standalone activity, discovery and continuity records. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-013.
 
 **ADR-044 completion — December 25, 2026:** Source a0bfea115c0ed227ec10b75601cb38205003a9ba passed candidate/main, Pages and direct public verification. OPT-012 is Done within the review scope. OPT_012_REVIEW.md records all evidence and explicit limits. M6 remains in progress; OPT-013 design is next when requested.
+
+## ADR-045 — Complete OPT-013 and publish the verified Heuristic vs Exact Explorer
+
+**Accepted December 25, 2026.** The owner requested “Let's work on our next task which is heuristic versus exact methods.” Complete the original six-project teaching family, greedy and strictly improving one-add/swap heuristics, exact subset prefixes and warm starts, LP bounds and certificates, independent Python, assessments, reusable/standalone activity, discovery and continuity records. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-014.
+
+**ADR-045 completion — December 25, 2026:** Source 89eb1986987b57f54d35450584284f47ad263f11 passed candidate/main, Pages and direct public verification. OPT-013 is Done within the review scope. OPT_013_REVIEW.md records all evidence and explicit limits. M6 remains in progress; OPT-014 design is next when requested.

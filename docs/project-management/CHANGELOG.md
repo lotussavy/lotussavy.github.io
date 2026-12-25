@@ -1,5 +1,18 @@
 # Project Changelog
 
+## 2026-12-25 — OPT-013 released and live verified
+
+Teaching source 89eb1986987b57f54d35450584284f47ad263f11; tested candidate e4fcea9b5f615e61d560251aa710c8e0ed84f704.
+
+- 102 Node checks (98 model/data/search and four generated catalog), thirteen teaching examples, 40 Python regression tests. New comparison engine checked over 13,020 preset/budget configurations, 340,380 subset checks, 548 local sweeps and 6,574 certified search prefixes plus 160 generated-instance DP cross-checks. Independent Python reproduces all 13,020 traces, combinations and HiGHS independently verify 155 LPs and 155 MILPs. Exact and heuristic feasibility, bound equality, local optimality, deterministic ties, zero objective and warm starts are tested.
+- 16 browser behavior suites and 93 axe-tagged accessibility/reflow audits for 31 routes at 1280/375/320px; populated explorer tested at all three widths on both routes. Strict site check: 132 HTML pages and 6,074 link/asset references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51822567065), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51822567012), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51823178773), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51823178859), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51823177794).
+- Direct production inspection: Both public routes canonical and indexable; chapter 37 MathJax containers, no math errors, overflow or site-script console errors. Default greedy trap 19, no improving feasible one-add/swap, bound 22, search achieves 22 with 8/64 inspected and loss 3. Local swap 23 to 25, certified by equality at 0/64 with warm start. Coincidental optimum 15 unproven with bound 23 at 0/64, then certified 15 after 64/64. Standalone zero benefit certified 0. Homepage and OPT-013 live search results verified (95-entry catalog).
+- Main mobile Lighthouse (simulated lab, not field performance): Performance 78, accessibility 100, SEO 100, LCP 3.7 s, CLS 0, TBT 400 ms; retry candidate performance 90, reflecting lab-run variability.
+- No external peer review, operational-data validation, general approximation factor, runtime guarantee or dedicated screen-reader compatibility claim; AT-001 remains open.
+
+OPT-013 done; M5 and LAB-D remain accepted and M6 continues. Next OPT-014 Optimality Gap and Solver Logs instructional design, not started. Earlier entries remain historical evidence.
+
 ## 2026-12-25 — OPT-012 released and live verified
 
 Teaching source a0bfea115c0ed227ec10b75601cb38205003a9ba; tested candidate 9dd755c1c54e25058069d656fb4d536b907b2e08.
