@@ -30,7 +30,7 @@ labs: [branch-and-bound-tree]
 reviewed_on: 2026-12-25
 last_modified_at: 2026-12-25
 math_reviewed: true
-accessibility_reviewed: false
+accessibility_reviewed: true
 code_verified: true
 license: "© 2026 Kamal Acharya. All rights reserved."
 robots: index,follow
