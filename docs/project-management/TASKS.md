@@ -28,7 +28,7 @@
 | BL-009 | P0 | Glossary/search | Done | 30 terms, 38-entry local index; [validation](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093671), [site checks](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188093583), [deployment](https://github.com/lotussavy/lotussavy.github.io/actions/runs/44188091799) and direct public verification |
 | BL-010 | P0 | Complete MVP review | Done | MVP_REVIEW_REPORT.md; successful release/candidate workflows, live learner journey, source-identical assets/downloads and current metadata verification |
 | BL-011 | P1 | LAB-C LP region explorer | Done | OPT_006_REVIEW.md; independent geometry/HiGHS checks, full browser/a11y gates and live verification |
-| BL-012 | P1 | Branch-and-bound explorer | Proposed | Verified tree trace after OPT-010 |
+| BL-012 | P1 | LAB-D Branch-and-bound explorer | Done | OPT_011_REVIEW.md; verified node, branch, pruning and terminal trace |
 | BL-013 | P2 | TSP lab | Proposed | Tiny-instance oracle and tour validator |
 | BL-014 | P2 | Prize-collecting lab | Proposed | Independent reward/cost checks |
 | BL-015 | P3 | eVTOL dispatch lab | Proposed | Resource and assumption audit |
@@ -39,8 +39,9 @@
 | OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
 | OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
-| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–010 released; four lessons and LAB-D remain |
+| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–011 and LAB-D released; three lessons remain |
 | OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Done | OPT_010_REVIEW.md; candidate/main/Pages/public verification |
-| OPT-011 | P1 | Branch-and-Bound — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-011 | P1 | Complete Branch-and-Bound, LAB-D and Python | Done | OPT_011_REVIEW.md; candidate/main/Pages/public verification |
+| OPT-012 | P1 | Branch-and-Cut — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** 2fdfcaa9e289f77962a638f1109d341615529789; see OPT_010_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-011 instructional design is next and not started. AT-001 remains unexecuted.
+**Published teaching source:** 06e26506bad9654e811bfd29c072bb0183b4aa94; see OPT_011_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-012 instructional design is next and not started. AT-001 remains unexecuted.

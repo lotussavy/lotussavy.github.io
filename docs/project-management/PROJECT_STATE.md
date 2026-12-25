@@ -2,35 +2,36 @@
 
 **Updated:** December 25, 2026 (America/Chicago).
 
-**Current checkpoint:** OPT-010 LP Relaxations and Bounds and reusable/standalone LP Relaxation Explorer are published and verified live. Foundation MVP and M5/Level 2 remain accepted; M6/Algorithms is in progress with two of six lessons released and LAB-D planned.
+**Current checkpoint:** OPT-011 Branch-and-Bound and reusable/standalone LAB-D Branch-and-Bound Tree are published and verified live. Foundation MVP and M5/Level 2 remain accepted; M6/Algorithms is in progress with three of six lessons released and LAB-D accepted.
 
-**Published teaching source:** 2fdfcaa9e289f77962a638f1109d341615529789, promoted from tested candidate e610501e43af9a8aeaae3cb0cb3756586a88db39, branch opt010-lp-relaxations-bounds-2026-12-25. The promotion changed only review metadata and review documentation after candidate checks; main workflows, Pages and live checks verified.
+**Published teaching source:** 06e26506bad9654e811bfd29c072bb0183b4aa94, promoted from tested candidate a2404e4d4dbc9c86f8d200568fbb406d7471f9b4, branch opt011-branch-and-bound-20261225. The promotion enabled reviewed accessibility metadata after candidate checks; main workflows, Pages and live checks verified.
 
 | Work item | State | Evidence / next action |
 |---|---|---|
 | Foundation MVP, OPT-005–008 and LAB-C / M5 | Done | Original release reports and retained regressions |
 | OPT-009 / lesson, explorer and Python | Done | OPT_009_REVIEW.md |
-| OPT-010 / lesson, LP Relaxation Explorer and Python | Done | OPT_010_REVIEW.md; six assessments, independent LP/IP oracles |
-| M6 / algorithms expansion | In progress | OPT-009–010 released; OPT-011–014 and LAB-D remain |
-| OPT-011 / Branch-and-Bound | Ready; not started | Next owner-directed instructional design; verified node/branch/pruning trace |
+| OPT-010 / lesson, LP Relaxation Explorer and Python | Done | OPT_010_REVIEW.md |
+| OPT-011 / lesson, LAB-D and Python | Done | OPT_011_REVIEW.md; seven assessments, independent node/terminal oracles |
+| M6 / algorithms expansion | In progress | OPT-009–011 and LAB-D released; OPT-012–014 remain |
+| OPT-012 / Branch-and-Cut | Ready; not started | Next owner-directed instructional design; valid inequalities and tightened node bounds |
 | AT-001 / dedicated screen-reader compatibility | Ready; unexecuted | ADR-029 boundary retained |
 
 ## Live learning path
 
-- [OPT-010: LP Relaxations and Bounds](https://lotussavy.github.io/optimization/learn/algorithms/lp-relaxations-and-bounds/)
-- [LP Relaxation Explorer](https://lotussavy.github.io/optimization/labs/relaxation/)
-- [Exact Python](https://lotussavy.github.io/assets/code/optimization/opt010_example.py)
-- Homepage, start guide and OPT-009 next link connect ten lessons and ten activities; 50 glossary terms and 70 catalog entries. All 25 public routes are canonical/indexable/on the sitemap in generated checks; previews remain excluded.
+- [OPT-011: Branch-and-Bound](https://lotussavy.github.io/optimization/learn/algorithms/branch-and-bound/)
+- [LAB-D: Branch-and-Bound Tree](https://lotussavy.github.io/optimization/labs/branch-and-bound/)
+- [Exact Python](https://lotussavy.github.io/assets/code/optimization/opt011_example.py)
+- Homepage, start guide and OPT-010 next link connect eleven lessons and eleven activities; 56 glossary terms and 78 catalog entries. All 27 public routes are canonical/indexable/on the sitemap in generated checks; previews remain excluded.
 
 ## Evidence
 
-- 88 Node checks: 84 model/data/search plus four generated-catalog checks; ten examples run; 31 Python regressions including 442 settings against exact independent oracles and 884 HiGHS LP/MILP comparisons.
-- 13 browser behavior suites and 75 axe-tagged accessibility/reflow audits for 25 routes at 1280/375/320px; strict site check 126 HTML pages and 5,628 local link/asset references.
-- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51784739999), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51784740024), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785212152), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785212056), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785211174).
-- Direct production inspection: published OPT-010 and standalone explorer loaded; canonical and indexable lesson; 51 math passages and zero renderer errors on the initial lesson view. Verified live max raw/tightened certificate, min bound reversal, LP-only and both-infeasible states, zero-denominator relative state, reset, review footer, desktop layout, homepage latest link and search OPT010 lesson/activity. Built-site Python source identity verified by CI. No manual dedicated screen-reader compatibility claim; AT-001 remains unexecuted.
-
-- Main simulated mobile Lighthouse OPT-010: performance 96, accessibility 100, SEO 100, LCP 2.0 s, CLS 0, TBT 170 ms. These are lab measurements, not field performance. The report exists in the main browser-audit artifact; the closeout updates the summary reporter to include OPT-010 and was tested against those actual reports.
+- 92 Node checks (88 model/data/search and 4 generated catalog), eleven teaching examples, 34 Python regression tests. The new exact tree was checked over 1,768 configurations and 3,964 processed nodes; the independent Python implementation was cross-checked using enumeration and HiGHS LP/MILP.
+- 14 browser behavior suites and 81 axe-tagged accessibility/reflow audits for 27 routes at 1280/375/320px. Strict site check: 128 HTML pages and 5,773 link/asset references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51788422959), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51788422997), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51788921283), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51788921287), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51788919796).
+- Direct production inspection: Lesson and standalone canonical/indexable routes loaded; 60 initially rendered math passages and zero renderer errors. Default root 35/3, incumbent 11, equality pruning and 3-node certificate; raw min lower bound to 9 with 9 nodes; LP-only and empty infeasibility, integral zero, integer-tightened bound 11, homepage latest link and live OPT011 search returned lesson and activity. Desktop layout inspected; code identity verified in CI.
+- Main mobile Lighthouse (simulated lab, not field performance): Performance 83, accessibility 100, SEO 100, LCP 3.5 s, CLS 0, TBT 340 ms.
+- No external peer review, operational-data validation, commercial solver speed claim or dedicated screen-reader compatibility claim; AT-001 remains open.
 
 ## Next exact action
 
-When the owner starts the next lesson, design **OPT-011: Branch-and-Bound**. Connect the relaxation bound and feasible candidate concepts to explicit branching, node bounds for either sense, incumbent updates, rigorous pruning/status and a reproducible small tree. Verify tree traces independently and retain all earlier release gates. LAB-D remains planned. OPT-011 is not started; no background work is implied.
+When the owner starts the next lesson, design **OPT-012: Branch-and-Cut**. Demonstrate validity of cuts for integer feasible points, improved LP bounds, how a cut combines with the branch tree, and compare exact optima using independent oracles. Retain all earlier release gates. OPT-012 is not started; no background work is implied.
