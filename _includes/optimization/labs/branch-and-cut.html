@@ -1,0 +1,44 @@
+<section class="ol-bc" data-bc aria-labelledby="bc-title">
+  <h3 id="bc-title">Branch-and-Cut Explorer</h3>
+  <p>Separate a violated valid inequality, re-solve the node LP, and branch only if needed. Compare against the identical model without cuts.</p>
+  <fieldset data-bc-controls disabled>
+    <legend>Model and search settings</legend>
+    <div class="ol-bc-inputs">
+      <div><label for="bc-preset">Scenario</label><select id="bc-preset" data-bc-preset><option value="default">Global cut closes root</option><option value="local">Local cuts and branching</option><option value="variable">Partial root improvement</option><option value="lp-only">LP feasible, integer infeasible</option><option value="empty">Both infeasible</option><option value="exact">Integral root</option><option value="zero">Zero objective</option><option value="custom" disabled>Custom</option></select></div>
+      <div><label for="bc-policy">Cut selection</label><select id="bc-policy" data-bc-policy><option value="none">No cuts (branch-and-bound)</option><option value="capacity" selected>Rounded capacity sum</option><option value="delivery">Rounded delivery sum</option><option value="variable">Rounded variable upper bounds</option><option value="local">Node-derived delivery bounds</option><option value="all">All available cuts</option></select></div>
+      <div><label for="bc-sense">Objective sense</label><select id="bc-sense" data-bc-sense><option value="max">Maximize score</option><option value="min">Minimize cost</option></select></div>
+      <div><label for="bc-order">Depth-first child order</label><select id="bc-order" data-bc-order><option value="right">Right first (≥ child)</option><option value="left">Left first (≤ child)</option></select></div>
+      <div><label for="bc-cap">Resource limit B: <output data-bc-b>7</output></label><input id="bc-cap" data-bc-cap type="range" min="0" max="12" step="1" value="7"></div>
+      <div><label for="bc-demand">Minimum delivery D: <output data-bc-d>3.5</output></label><input id="bc-demand" data-bc-demand type="range" min="0" max="8" step="0.5" value="3.5"></div>
+    </div>
+    <p class="ol-bc-note">Changing a setting restarts the trace. Each cut step shows the relaxation before and after reoptimization. Node decisions are separate steps.</p>
+    <div class="ol-bc-actions"><button type="button" data-bc-step>Next event</button><button type="button" data-bc-back>Previous event</button><button type="button" data-bc-finish>Finish search</button><button type="button" data-bc-reset>Reset trace</button></div>
+  </fieldset>
+  <p class="ol-bc-formula"><strong data-bc-formula>Maximize 3x + 2y</strong><span data-bc-rules>2x+y ≤ 7; x+2y ≤ 7; x+y ≥ 3.5; x,y ≥ 0, integer.</span></p>
+  <div class="ol-bc-metrics">
+    <div><span>Incumbent objective</span><strong data-bc-inc>None yet</strong><small data-bc-incpoint>No feasible integer point found</small></div>
+    <div><span data-bc-boundlabel>Global upper bound</span><strong data-bc-bound>Not available</strong><small data-bc-gap>Gap not available</small></div>
+    <div><span>Nodes processed / open</span><strong data-bc-nodes>0 / 1</strong><small data-bc-work>0 LP solves · 0 cuts</small></div>
+  </div>
+  <p class="ol-bc-result" role="status" aria-live="polite" aria-atomic="true" data-bc-summary>Ready. Step to solve and separate the root relaxation.</p>
+  <div class="ol-bc-panel">
+    <h4>Current node relaxation</h4>
+    <p data-bc-node>Root not yet solved.</p>
+    <div class="ol-bc-cut" data-bc-cut>At a cut event, the inequality, proof and bound change will appear here.</div>
+    <div class="ol-bc-plot-wrap">
+      <svg data-bc-plot viewBox="0 0 360 340" role="img" aria-labelledby="bc-plot-title bc-plot-desc"><title id="bc-plot-title">Before and after relaxation</title><desc id="bc-plot-desc" data-bc-desc>Not solved yet.</desc><g data-bc-drawing></g></svg>
+    </div>
+    <p data-bc-plottext>Run an event to view the relaxation and preserved integer points.</p>
+    <p class="ol-bc-note">Pale blue outline/area: before the current cut. Green area/edge: remaining relaxation. Orange dashed boundary: applied cut. Black dots: integer feasible points of the current node. Purple diamond: prior LP optimizer; green square: current LP optimizer. The point count is a teaching-only enumeration; it is not used in the search.</p>
+  </div>
+  <h4>Search tree</h4>
+  <div data-bc-tree><ul class="ol-bc-tree"><li>Node 1 · Root · Open</li></ul></div>
+  <h4>Event ledger</h4>
+  <div class="ol-bc-scroll" tabindex="0" role="region" aria-label="Event ledger; scroll horizontally on narrow screens"><table><caption>Cut and node decisions in visit order</caption><thead><tr><th scope="col">Node</th><th scope="col">Event</th><th scope="col">LP before</th><th scope="col">LP after</th><th scope="col">Best feasible</th><th scope="col">Open</th></tr></thead><tbody data-bc-ledger><tr><td colspan="6">No events yet.</td></tr></tbody></table></div>
+  <h4>Compare with no cuts</h4>
+  <p data-bc-comparison>Complete the search to reveal the exact comparison of nodes, LP solves and terminal objectives. A lower node count does not necessarily imply less computational work.</p>
+  <p class="ol-bc-note">Model: exact scaled-six boundary intersections, lexicographic tie-breaking, deterministic DFS, violated cuts inherited by descendants. Global-valid cuts are applied to the current subtree for this teaching implementation; local cuts never transfer to unrelated nodes. No heuristics, general separator, or objective-value rounding is used.</p>
+  <noscript><p>JavaScript is off; controls are disabled. Default: the LP optimum is 35/3 at (7/3,7/3). Adding the valid inequality x+y ≤ 4 (sum the two capacity rows then round down) leaves all integer points and reduces the LP maximum to 11 at (3,1). The integral root closes. Without cuts, the same optimum is proved with three LP solves at three nodes; with this cut there are two LP solves at one node.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/branch-and-cut-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/branch-and-cut-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

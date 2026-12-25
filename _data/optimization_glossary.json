@@ -83,6 +83,22 @@
     ]
   },
   {
+    "id": "branch-and-cut",
+    "title": "Branch-and-cut",
+    "aliases": [
+      "branch and cut",
+      "B&C"
+    ],
+    "definition": "An exact search algorithm combining branch-and-bound with separation and reoptimization using valid inequalities.",
+    "example": "OPT-012 compares a rounded capacity cut with an otherwise identical no-cut search.",
+    "lesson": "OPT-012",
+    "related": [
+      "branch-and-bound",
+      "cutting-plane",
+      "separation"
+    ]
+  },
+  {
     "id": "branching",
     "title": "Branching",
     "aliases": [
@@ -145,6 +161,22 @@
       "decision-domain",
       "integer-variable",
       "feasible-set"
+    ]
+  },
+  {
+    "id": "cutting-plane",
+    "title": "Cutting plane",
+    "aliases": [
+      "cut",
+      "cutting inequality"
+    ],
+    "definition": "A valid inequality added to a relaxation to remove a current fractional optimizer while preserving every intended integer-feasible decision.",
+    "example": "At B = 7, the fractional point (7/3,7/3) violates x+y ≤ 4, although all integer points satisfy it.",
+    "lesson": "OPT-012",
+    "related": [
+      "valid-inequality",
+      "separation",
+      "relaxation-strength"
     ]
   },
   {
@@ -295,6 +327,22 @@
       "feasible-set",
       "infeasible-candidate",
       "global-optimum"
+    ]
+  },
+  {
+    "id": "global-cut",
+    "title": "Global cut",
+    "aliases": [
+      "global inequality",
+      "globally valid cut"
+    ],
+    "definition": "A cut whose validity holds for every integer-feasible decision of the original model.",
+    "example": "Adding the two resource constraints and rounding their integer sum gives x+y ≤ floor(2B/3).",
+    "lesson": "OPT-012",
+    "related": [
+      "cutting-plane",
+      "local-cut",
+      "valid-inequality"
     ]
   },
   {
@@ -459,6 +507,22 @@
       "continuous-variable",
       "constraint",
       "objective-function"
+    ]
+  },
+  {
+    "id": "local-cut",
+    "title": "Local cut",
+    "aliases": [
+      "node-local inequality",
+      "local inequality"
+    ],
+    "definition": "A cut justified using the restrictions of a particular search node, guaranteed valid for that node and descendants.",
+    "example": "In a branch with y ≤ 2 and x+y ≥ 3.5, x ≥ 2 follows. Applying this at the root would erroneously exclude (1,3).",
+    "lesson": "OPT-012",
+    "related": [
+      "search-node",
+      "global-cut",
+      "valid-inequality"
     ]
   },
   {
@@ -773,6 +837,22 @@
     ]
   },
   {
+    "id": "relaxation-strength",
+    "title": "Relaxation strength",
+    "aliases": [
+      "strong relaxation",
+      "tight relaxation"
+    ],
+    "definition": "How closely a valid relaxation restricts the original integer problem. A smaller feasible relaxation can supply a stronger optimistic objective bound.",
+    "example": "For a maximizing relaxation, adding x+y ≤ 4 reduces the root bound from 35/3 to 11.",
+    "lesson": "OPT-012",
+    "related": [
+      "lp-relaxation",
+      "node-bound",
+      "valid-inequality"
+    ]
+  },
+  {
     "id": "search-frontier",
     "title": "Search frontier",
     "aliases": [
@@ -834,6 +914,22 @@
       "model-assumption",
       "parameter",
       "model-validation"
+    ]
+  },
+  {
+    "id": "separation",
+    "title": "Separation",
+    "aliases": [
+      "cut separation",
+      "separation procedure"
+    ],
+    "definition": "The task of finding a valid inequality violated by a given relaxation solution. Failure to find a cut from one family does not prove that no cut exists.",
+    "example": "The capacity rounding inequality is selected when the current fractional sum exceeds floor(2B/3).",
+    "lesson": "OPT-012",
+    "related": [
+      "cutting-plane",
+      "branch-and-cut",
+      "valid-inequality"
     ]
   },
   {
@@ -916,6 +1012,22 @@
       "lower-bound",
       "optimality-gap",
       "optimality-certificate"
+    ]
+  },
+  {
+    "id": "valid-inequality",
+    "title": "Valid inequality",
+    "aliases": [
+      "valid cut inequality",
+      "integer-valid inequality"
+    ],
+    "definition": "An inequality satisfied by every integer-feasible solution in its stated scope, even if some continuous relaxation points violate it.",
+    "example": "If x and y are integers and 3(x+y) ≤ 14, then x+y ≤ 4 is valid.",
+    "lesson": "OPT-012",
+    "related": [
+      "cutting-plane",
+      "global-cut",
+      "local-cut"
     ]
   }
 ]

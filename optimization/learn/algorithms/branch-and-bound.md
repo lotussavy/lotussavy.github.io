@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "LP Relaxations and Bounds"
   url: /optimization/learn/algorithms/lp-relaxations-and-bounds/
+next_lesson:
+  title: "Branch-and-Cut"
+  url: /optimization/learn/algorithms/branch-and-cut/
 concepts: [branch-and-bound, branching, search-node, node-bound, fathoming, search-frontier, best-known-solution, lp-relaxation, optimality-certificate]
 labs: [branch-and-bound-tree]
 reviewed_on: 2026-12-25
@@ -325,4 +328,4 @@ No. A valid exhaustive branch-and-bound search covers or correctly fathoms every
 
 Branch-and-bound solves integer optimization by partitioning the search space, using optimistic node bounds, updating incumbents from feasible solutions and pruning only with valid evidence. A completed tree establishes an exact optimum or integer infeasibility, whereas an unfinished tree provides only whatever bounds and feasible solutions have been obtained.
 
-The next chapter, **OPT-012: Branch-and-Cut**, will explain how valid inequalities tighten relaxations without deleting integer-feasible decisions. Until it is published, revisit [LAB-D]({{ '/optimization/labs/branch-and-bound/' | relative_url }}) and compare both objective senses and bound settings.
+Continue to [OPT-012: Branch-and-Cut]({{ '/optimization/learn/algorithms/branch-and-cut/' | relative_url }}), which explains how valid inequalities tighten relaxations without deleting integer-feasible decisions. Also revisit [LAB-D]({{ '/optimization/labs/branch-and-bound/' | relative_url }}) and compare both objective senses and bound settings.
