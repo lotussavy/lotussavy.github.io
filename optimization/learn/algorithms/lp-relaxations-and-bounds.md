@@ -103,20 +103,21 @@ F_I\subseteq F_R.
 The objective \\(f(x)=c^Tx\\) is the same on both sets. When both optima are finite and attained, the subset relationship gives:
 
 \\[
-\begin{aligned}
-\max_{x\in F_I} f(x)&\le\max_{x\in F_R}f(x)
-\\\\
-\min_{x\in F_R} f(x)&\le\min_{x\in F_I} f(x).
-\end{aligned}
+\max_{x\in F_I} f(x)\le\max_{x\in F_R}f(x)
 \\]
 
-For any feasible integer decision \\(\hat x\\), let its value be \\(z_c=f(\hat x)\\). Write \\(z_I^*\\) for the exact integer optimum and \\(z_R^*\\) for the relaxation optimum. Then:
+\\[
+\min_{x\in F_R} f(x)\le\min_{x\in F_I} f(x).
+\\]
+
+For any feasible integer decision \\(\hat x\\), let its value be \\(z_c=f(\hat x)\\). Write \\(z_I^{\star}\\) for the exact integer optimum and \\(z_R^{\star}\\) for the relaxation optimum. Then:
 
 \\[
-\begin{array}{ll}
-\text{Max:}&z_c\le z_I^*\le z_R^*\\\\
-\text{Min:}&z_R^*\le z_I^*\le z_c.
-\end{array}
+\text{Max:}\quad z_c\le z_I^{\star}\le z_R^{\star}
+\\]
+
+\\[
+\text{Min:}\quad z_R^{\star}\le z_I^{\star}\le z_c.
 \\]
 
 A **lower bound** \\(L\\) is no greater than the optimum. An **upper bound** \\(U\\) is no less than the optimum. This language does not change with objective sense; what supplies each bound changes. A candidate must be feasible to supply its bound, whereas a relaxation bound must follow from a valid set enlargement and exact/sufficiently certified optimization (not a sampled LP point).
@@ -126,13 +127,23 @@ A **lower bound** \\(L\\) is no greater than the optimum. An **upper bound** \\(
 The integer program is
 
 \\[
-\begin{aligned}
-\max\;\text{or}\;\min\quad &3x+2y\\\\
-\text{subject to}\quad &2x+y\le B,\\\\
-&x+2y\le B,\\\\
-&x+y\ge D,\\\\
-&x,y\in\mathbb Z_{\ge0}.
-\end{aligned}
+\max\;\text{or}\;\min\quad 3x+2y
+\\]
+
+subject to the resource constraints and delivery requirement:
+
+\\[
+2x+y\le B,\qquad x+2y\le B,
+\\]
+
+\\[
+x+y\ge D,
+\\]
+
+with domains
+
+\\[
+x,y\in\mathbb Z_{\ge0}.
 \\]
 
 The LP replaces the last line by \\(x,y\in\mathbb R_{\ge0}\\). All other rules and coefficients are unchanged. B is an integer between 0 and 12, and D is a half-integer between 0 and 8.
@@ -159,24 +170,24 @@ The point \\((0,3.5)\\) attains this lower bound while satisfying the resources.
 The **absolute integrality gap** compares the exact LP optimum to the exact integer optimum:
 
 \\[
-g_{\rm int}=|z_R^*-z_I^*|.
+g_{\rm int}=\lvert z_R^{\star}-z_I^{\star}\rvert.
 \\]
 
 It is \\(2/3\\) for our maximum and \\(2\\) for our minimum. It requires both exact finite optima. It describes this model's relaxation strength, not how close an arbitrary candidate is to the integer optimum.
 
 The **absolute candidate bound gap** is \\(U-L\\). For the default selected maximum, \\(35/3-10=5/3\\); the actual loss is only 1 because the exact integer optimum is 11. For minimizing the same candidate, the raw gap is \\(10-7=3\\), while the actual loss is 1. In real large models the exact loss is usually unknown while the bound gap is known.
 
-A useful relative convention is \\(g_{\rm rel}=(U-L)/|z_c|\\) when the candidate is nonzero. Our default raw maximum candidate gap is about 16.67%. This is not the same as dividing 2/3 by the LP value, and other denominators are possible. Gurobi's MIPGap attribute uses the absolute incumbent objective in its denominator. The explorer displays “undefined” at a zero candidate; solver-specific zero handling and termination rules must be checked in the solver's documentation.
+A useful relative convention is \\(g_{\rm rel}=(U-L)/\lvert z_c\rvert\\) when the candidate is nonzero. Our default raw maximum candidate gap is about 16.67%. This is not the same as dividing 2/3 by the LP value, and other denominators are possible. Gurobi's MIPGap attribute uses the absolute incumbent objective in its denominator. The explorer displays “undefined” at a zero candidate; solver-specific zero handling and termination rules must be checked in the solver's documentation.
 
 ### Tightening the bound
 
-Here all integer decisions have integer objective values (integer coefficients and no continuous contribution). For maximization, \\(z_I^*\le35/3\\) implies
+Here all integer decisions have integer objective values (integer coefficients and no continuous contribution). For maximization, \\(z_I^{\star}\le35/3\\) implies
 
 \\[
-z_I^*\le\lfloor35/3\rfloor=11.
+z_I^{\star}\le\lfloor35/3\rfloor=11.
 \\]
 
-The feasible candidate \\((3,1)\\) achieves 11, so 11 ≤ integer optimum ≤ 11. The candidate is certified optimal by the tightened bound, even though the raw integrality gap is positive. For minimization, round a valid lower bound **up**, using \\(\lceil z_R^*\rceil\\), because the integer optimum cannot be fractional. Here the minimum LP value is already 7; it does not certify cost 9.
+The feasible candidate \\((3,1)\\) achieves 11, so 11 ≤ integer optimum ≤ 11. The candidate is certified optimal by the tightened bound, even though the raw integrality gap is positive. For minimization, round a valid lower bound **up**, using \\(\lceil z_R^{\star}\rceil\\), because the integer optimum cannot be fractional. Here the minimum LP value is already 7; it does not certify cost 9.
 
 Never round a maximum bound up to strengthen it or a minimum bound down to strengthen it. More importantly, don't apply integer rounding to an objective that need not be integer-valued (for example, a MILP with a continuous cost term). Numerical solver tolerances also deserve care; this lesson's bounds use exact rational arithmetic.
 

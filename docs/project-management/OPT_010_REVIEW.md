@@ -13,3 +13,7 @@
 ## Release gates
 
 Candidate branch and workflows: pending. Main promotion and Pages: pending. Live routes, controls, navigation and asset identity: pending. The new teaching artifacts are original synthetic material, not empirical operational validation, field measurements or external peer review.
+
+## Candidate iteration
+
+First candidate 2d357260b1d1d3bf250b7a623716d2777e605fdf: Optimization workflow 51784167467 passed local model, Python, Jekyll, generated catalog, asset and all older behavior gates; OPT-010 no-JS assertion targeted the fieldset rather than its disabled inputs, and accessibility audit caught Kramdown interpreting asterisks, vertical bars and aligned breaks in TeX. Corrected notation to MathJax-safe separate equations and explicit absolute-value delimiters; added rendered-text regression and corrected disabled-control checks. Re-running complete candidate gates before promotion.
