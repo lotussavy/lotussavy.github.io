@@ -100,72 +100,75 @@ A node count that remains unchanged in a production log need not mean the solver
 
 ## Formal definition
 
-Let \(F\) denote the original feasible set, \(z(x)\) the objective, \(p=z(x_b)\) the best feasible objective and \(d\) a valid global search bound. Both must refer to the same model, objective units and objective direction.
+Let \\(F\\) denote the original feasible set, \\(z(x)\\) the objective, \\(p=z(x_b)\\) the best feasible objective and \\(d\\) a valid global search bound. Both must refer to the same model, objective units and objective direction.
 
 For maximization,
 
-\[
+\\[
 L=p\le z^\star\le d=U.
-\]
+\\]
 
 For minimization,
 
-\[
+\\[
 L=d\le z^\star\le p=U.
-\]
+\\]
 
-Here \(L\) and \(U\) are the numeric lower and upper bounds on the unknown optimal objective. A node relaxation bound is not automatically the global bound. When all unresolved nodes partition the remaining possibilities, a maximization bound can be computed from the largest upper bound on these nodes and the feasible incumbent. The minimization counterpart uses the smallest lower bound and the incumbent. Bounds on already eliminated nodes must be justified by valid pruning.
+Here \\(L\\) and \\(U\\) are the numeric lower and upper bounds on the unknown optimal objective. A node relaxation bound is not automatically the global bound. When all unresolved nodes partition the remaining possibilities, a maximization bound can be computed from the largest upper bound on these nodes and the feasible incumbent. The minimization counterpart uses the smallest lower bound and the incumbent. Bounds on already eliminated nodes must be justified by valid pruning.
 
 With finite valid bounds and a feasible incumbent,
 
-\[
+\\[
 g_{abs}=U-L=|p-d|.
-\]
+\\]
 
-For either direction, the actual nonnegative objective loss from using the feasible plan is bounded by \(g_{abs}\). This is a maximum possible loss, not necessarily the actual loss. If the bounds coincide, the feasible objective is optimal for the model; multiple feasible solutions may share that value.
+For either direction, the actual nonnegative objective loss from using the feasible plan is bounded by \\(g_{abs}\\). This is a maximum possible loss, not necessarily the actual loss. If the bounds coincide, the feasible objective is optimal for the model; multiple feasible solutions may share that value.
 
 ## Mathematical formulation
 
 A common incumbent-normalized relative gap convention, used by the Gurobi MIPGap stopping parameter, is
 
-\[
+\\[
 g_{rel}=\frac{|p-d|}{|p|}\quad (p\ne0).
-\]
+\\]
 
-Multiplying by 100 expresses it as a percentage. For the teaching convention, \(p=d=0\) gives zero. When \(p=0\) but \(d\ne0\), the formula is assigned infinity, not a finite percentage. Without a recorded feasible point or finite global bound, display the gap as unavailable. The Gurobi post-solve **MIPGap attribute** has a documented infinity sentinel for a zero incumbent or unavailable values; do not confuse that API behavior with the mathematical zero/zero convention of its stopping parameter. Always consult the solver/version.
+Multiplying by 100 expresses it as a percentage. For the teaching convention, \\(p=d=0\\) gives zero. When \\(p=0\\) but \\(d\ne0\\), the formula is assigned infinity, not a finite percentage. Without a recorded feasible point or finite global bound, display the gap as unavailable. The Gurobi post-solve **MIPGap attribute** has a documented infinity sentinel for a zero incumbent or unavailable values; do not confuse that API behavior with the mathematical zero/zero convention of its stopping parameter. Always consult the solver/version.
 
 For a minimizing operating-cost problem, suppose a feasible schedule costs 105 monetary units and the best bound is 100. Then the optimum belongs to [100,105],
 
-\[
+\\[
 g_{abs}=105-100=5,\qquad g_{rel}=5/105\approx4.76\%.
-\]
+\\]
 
 A 5% tolerance may be satisfied; a 1% tolerance is not. A reported decimal tolerance of 0.01 generally means 1% under this convention, not 0.01%. Other solvers may normalize differently.
 
 **Why relative gaps can behave unexpectedly.** Consider a hypothetical maximization state with feasible value −2 and upper bound 2. The absolute gap is 4 and the relative gap is 200%. Improving the feasible value to −1 shrinks the absolute gap to 3, yet increases the percentage to 300%. Adding a constant to an objective preserves the optimizer and absolute objective differences but can change relative gaps. Near zero, an absolute threshold in meaningful units is often more interpretable. Use the same objective normalization when comparing experiments.
 
-**The teaching model.** For project weights \(w_i\), benefits \(v_i\), capacity 10, shift \(c\) and direction factor \(s\) (1 for max, −1 for min), solve
+**The teaching model.** For project weights \\(w_i\\), benefits \\(v_i\\), capacity 10, shift \\(c\\) and direction factor \\(s\\) (1 for max, −1 for min), solve
 
-\[
-z=s\left(c+\sum_{i=1}^6v_ix_i\right),\qquad
-\sum_{i=1}^6w_ix_i\le10,\quad x_i\in\{0,1\}.
-\]
+\\[
+z=s\left(c+\sum_{i=1}^6v_ix_i\right).
+\\]
 
-Maximizing net benefit and minimizing its negative select the same decisions. At a search node, the first few variables are fixed; let fixed benefit be \(V\), remaining capacity \(R\), and unfixed project set \(J\). The valid integer upper bound on raw benefit is
+\\[
+\sum_{i=1}^6w_ix_i\le10,\quad x_i\in\lbrace 0,1\rbrace .
+\\]
 
-\[
+Maximizing net benefit and minimizing its negative select the same decisions. At a search node, the first few variables are fixed; let fixed benefit be \\(V\\), remaining capacity \\(R\\), and unfixed project set \\(J\\). The valid integer upper bound on raw benefit is
+
+\\[
 b=\left\lfloor V+
 \max_{0\le x_j\le1,\ \sum_{j\in J}w_jx_j\le R}
 \sum_{j\in J}v_jx_j\right\rfloor.
-\]
+\\]
 
-Fractional density packing solves the remaining one-capacity LP exactly. Rounding down is valid because every complete binary benefit is integer-valued. With frontier \(Q\) and a raw feasible benefit \(P\), the global raw upper bound is
+Fractional density packing solves the remaining one-capacity LP exactly. Rounding down is valid because every complete binary benefit is integer-valued. With frontier \\(Q\\) and a raw feasible benefit \\(P\\), the global raw upper bound is
 
-\[
-B=\max\big(\{b_q:q\in Q\}\cup\{P\}\big).
-\]
+\\[
+B=\max\big(\lbrace b_q:q\in Q\rbrace \cup\lbrace P\rbrace \big).
+\\]
 
-If no plan is recorded, use the frontier bounds alone, without inventing a primal value. Transform the raw global bound into the displayed objective using \(d=s(B+c)\). If a branch cannot improve the raw feasible benefit, it cannot improve either objective direction. The exhaustive partition, safe pruning and global bound invariant justify the certificate even if some open nodes remain at equality.
+If no plan is recorded, use the frontier bounds alone, without inventing a primal value. Transform the raw global bound into the displayed objective using \\(d=s(B+c)\\). If a branch cannot improve the raw feasible benefit, it cannot improve either objective direction. The exhaustive partition, safe pruning and global bound invariant justify the certificate even if some open nodes remain at equality.
 
 ## Solution approach
 
