@@ -155,3 +155,9 @@ Record assisted editorial inspection, independent mathematical implementations, 
 **Accepted December 25, 2026.** The owner requested “Let's work on our next task which is heuristic versus exact methods.” Complete the original six-project teaching family, greedy and strictly improving one-add/swap heuristics, exact subset prefixes and warm starts, LP bounds and certificates, independent Python, assessments, reusable/standalone activity, discovery and continuity records. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-014.
 
 **ADR-045 completion — December 25, 2026:** Source 89eb1986987b57f54d35450584284f47ad263f11 passed candidate/main, Pages and direct public verification. OPT-013 is Done within the review scope. OPT_013_REVIEW.md records all evidence and explicit limits. M6 remains in progress; OPT-014 design is next when requested.
+
+## ADR-046 — Complete OPT-014, verified solver log explorer and M6
+
+**Accepted December 25, 2026.** The owner requested “Let's complete this final chapter of level three.” Complete the original deterministic log replay, feasible/global-bound interpretation, absolute and relative gaps, solver status and stopping examples, independent Python, reusable/standalone activity, knowledge checks, discovery and continuity records. Clearly distinguish teaching logs from actual commercial solver output and mathematical gap conventions from vendor attributes. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-015.
+
+**ADR-046 completion — December 25, 2026:** Source de2650355687f137db7598e77ed27a4b455e7908 passed candidate/main, Pages and direct public verification. OPT-014 and M6 are Done within the review scope. OPT_014_REVIEW.md records all evidence and explicit limits. M7/OPT-015 design is next when requested.

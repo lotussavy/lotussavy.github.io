@@ -1,5 +1,18 @@
 # Project Changelog
 
+## 2026-12-25 — OPT-014 released and Level 3 complete
+
+Teaching source de2650355687f137db7598e77ed27a4b455e7908; tested candidate 4cb96ed2c8d13ccd3cd74a4ef383d367e569d4f6.
+
+- 107 Node checks (103 model/data/search and four generated catalog), fourteen teaching examples, 43 Python regression tests. New model: 1,488 preset configurations, 21,760 trace rows, 160,704 termination combinations and 200 generated-instance exhaustive references; all cross-language traces matched, 186 independent HiGHS LP and 186 MILP solves. Feasible plan, objective transforms, interval monotonicity, exact proof, zero/missing/negative gaps and stop precedence verified.
+- 17 browser behavior suites and 99 axe-tagged accessibility/reflow audits for 33 routes at 1280/375/320px; populated explorer tested at all three widths on both routes. Strict site check: 134 HTML pages and 6,225 link/asset references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51825691901), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51825691889), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51826312197), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51826312242), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51826310964).
+- Direct production inspection: Both public pages canonical and indexable; chapter 29 MathJax containers, zero math errors, no overflow or site-script console errors (unrelated browser extension messages excluded). On chapter: default 19/22 (15.79%), exact 22/22 after nine nodes, node-limit 4 with feasible 19/bound 22 and 20% target at row zero; cold run missing incumbent and gap (not infeasibility); opposite signs max −1/2 and min 1/−2 with 300%; bound-only scenario certified 15 after 11 nodes. Standalone: zero incumbent/positive bound yields infinite relative gap; zero benefits certified 0; default exact screenshot inspected. Public homepage marks Level 3 complete and 14 lessons/14 activities; live search loaded 102 entries and found OPT-014.
+- Main simulated mobile Lighthouse (lab, not field measurements): Performance 85, accessibility 100, SEO 100, LCP 3.5 s, CLS 0, TBT 260 ms; corrected candidate performance 82.
+- No external peer review, operational-data validation, commercial solver execution, general runtime guarantee or dedicated screen-reader compatibility claim; AT-001 remains open.
+
+OPT-014 Done. M5 and LAB-D remain accepted; M6/Level 3 is complete (six of six chapters). Fourteen of thirty curriculum lessons are published. Next owner-directed chapter OPT-015 Graphs and Shortest Paths, Level 4 Routing & Scheduling, not started. Earlier entries remain historical evidence.
+
 ## 2026-12-25 — OPT-013 released and live verified
 
 Teaching source 89eb1986987b57f54d35450584284f47ad263f11; tested candidate e4fcea9b5f615e61d560251aa710c8e0ed84f704.

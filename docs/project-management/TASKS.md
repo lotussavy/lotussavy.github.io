@@ -39,11 +39,13 @@
 | OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
 | OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
-| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–013 and LAB-D released; one lesson remains |
+| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | Done | All six Level 3 lessons, verified bounds, pruning, status, CI and live evidence |
 | OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Done | OPT_010_REVIEW.md; candidate/main/Pages/public verification |
 | OPT-011 | P1 | Complete Branch-and-Bound, LAB-D and Python | Done | OPT_011_REVIEW.md; candidate/main/Pages/public verification |
 | OPT-012 | P1 | Complete Branch-and-Cut, explorer and Python | Done | OPT_012_REVIEW.md; candidate/main/Pages/public verification |
 | OPT-013 | P1 | Complete Heuristics vs Exact Methods, explorer and Python | Done | OPT_013_REVIEW.md; candidate/main/Pages/public verification |
-| OPT-014 | P1 | Optimality Gap and Solver Logs — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-014 | P1 | Complete Optimality Gap and Solver Logs, explorer and Python | Done | OPT_014_REVIEW.md; candidate/main/Pages/public verification |
+| M7 | P1 | Routing expansion: OPT-015–020 and LAB-E–G | Ready | Next owner-directed milestone; not started |
+| OPT-015 | P1 | Graphs and Shortest Paths — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** 89eb1986987b57f54d35450584284f47ad263f11; see OPT_013_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-014 instructional design is next and not started. AT-001 remains unexecuted.
+**Published teaching source:** de2650355687f137db7598e77ed27a4b455e7908; see OPT_014_REVIEW.md. M5 and M6 are accepted. M7/OPT-015 instructional design is next and not started. AT-001 remains unexecuted.
