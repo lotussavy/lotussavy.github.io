@@ -39,9 +39,10 @@
 | OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
 | OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
-| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–011 and LAB-D released; three lessons remain |
+| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–012 and LAB-D released; two lessons remain |
 | OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Done | OPT_010_REVIEW.md; candidate/main/Pages/public verification |
 | OPT-011 | P1 | Complete Branch-and-Bound, LAB-D and Python | Done | OPT_011_REVIEW.md; candidate/main/Pages/public verification |
-| OPT-012 | P1 | Branch-and-Cut — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-012 | P1 | Complete Branch-and-Cut, explorer and Python | Done | OPT_012_REVIEW.md; candidate/main/Pages/public verification |
+| OPT-013 | P1 | Heuristics vs Exact Methods — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** 06e26506bad9654e811bfd29c072bb0183b4aa94; see OPT_011_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-012 instructional design is next and not started. AT-001 remains unexecuted.
+**Published teaching source:** a0bfea115c0ed227ec10b75601cb38205003a9ba; see OPT_012_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-013 instructional design is next and not started. AT-001 remains unexecuted.

@@ -1,21 +1,21 @@
 # Optimization Lab — Project Blueprint
 
-**Version:** 2.3
+**Version:** 2.4
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M6 algorithms expansion in progress — OPT-009–011 and LAB-D released; next milestone is OPT-012 instructional design. M5 remains accepted.
+**Status:** M6 algorithms expansion in progress — OPT-009–012 and LAB-D released; next milestone is OPT-013 instructional design. M5 remains accepted.
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
 
 ## Current implementation checkpoint — December 25, 2026
 
-Foundation MVP and M5 modeling expansion remain accepted. OPT-009–011 and LAB-D are published. OPT-011 demonstrates exact node LP bounds in either direction, branching, incumbent updates, fathoming, and terminal optimality/infeasibility. Source 06e26506bad9654e811bfd29c072bb0183b4aa94 passed main workflows and Pages; candidate and live verification recorded in OPT_011_REVIEW.md.
+Foundation MVP and M5 modeling expansion remain accepted. OPT-009–012 and LAB-D are published. OPT-012 demonstrates exact global and node-local valid inequalities, separation, reoptimization, branch tree integration and comparison of cut/no-cut results. Source a0bfea115c0ed227ec10b75601cb38205003a9ba passed main workflows and Pages; candidate and live verification recorded in OPT_012_REVIEW.md.
 
-The package has eleven lessons, eleven activities, 56 glossary terms and 78 catalog entries. All prior gates retained; 92 Node checks, 34 Python regressions, 14 behavior suites and 81 accessibility/reflow audits pass. Strict build checks 128 HTML pages and 5,773 link/asset references. Public lesson/activity, controls and discovery verified.
+The package has twelve lessons, twelve activities, 63 glossary terms and 87 catalog entries. All prior gates retained; 97 Node checks, 37 Python regressions, 15 behavior suites and 87 accessibility/reflow audits pass. Strict build checks 130 HTML pages and 5,923 link/asset references. Public lesson/activity, controls and discovery verified.
 
-**M6 is in progress:** OPT-009–011 and LAB-D complete; OPT-012–014 remain. AT-001 remains unexecuted under ADR-029. Next is **OPT-012: Branch-and-Cut — instructional design**, not started.
+**M6 is in progress:** OPT-009–012 and LAB-D complete; OPT-013–014 remain. AT-001 remains unexecuted under ADR-029. Next is **OPT-013: Heuristics vs Exact Methods — instructional design**, not started.
 
 ## 1. Executive charter
 
@@ -525,7 +525,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: OPT-012 — Branch-and-Cut, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Establish cut validity, exact LP tightening, integer-optimum preservation and aligned assessments before implementation. OPT-012 is not started. Retain all prior regression gates and AT-001.
+**Next: OPT-013 — Heuristics vs Exact Methods, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Compare valid heuristic feasible solutions with exact search and explain evidence, quality, effort and limits before implementation. OPT-013 is not started. Retain all prior regression gates and AT-001.
 
 ### Verification record required for each subsequent task
 
@@ -577,3 +577,5 @@ Optimization; decision variable; parameter; objective function; constraint; feas
 | 2.2 | 2026-12-25 | Released OPT-010/LP Relaxation Explorer/Python with exact scaled lattice, independent HiGHS checks, both bound directions and reviewed candidate/main/Pages/live evidence; next OPT-011 design | Owner-authorized live release |
 
 | 2.3 | 2026-12-25 | Released OPT-011/LAB-D/Python with exact tree, independent node and integer oracles, candidate/main/Pages/live evidence; next OPT-012 design | Owner-authorized live release |
+
+| 2.4 | 2026-12-25 | Released OPT-012/Branch-and-Cut Explorer/Python with exact global/local cut and node trace, independent point preservation, solver cross-checks and candidate/main/Pages/live evidence; next OPT-013 design | Owner-authorized live release |

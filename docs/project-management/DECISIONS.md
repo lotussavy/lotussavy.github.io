@@ -143,3 +143,9 @@ Record assisted editorial inspection, independent mathematical implementations, 
 **Accepted December 25, 2026.** The owner requested “Complete this branch and bound chapter and let me know once it is completed.” Complete the original teaching family, exact node LP solver and validated tree, Python, assessments, standalone LAB-D, discovery and continuity records. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-012.
 
 **ADR-043 completion — December 25, 2026:** Source 06e26506bad9654e811bfd29c072bb0183b4aa94 passed candidate/main, Pages and direct public verification. OPT-011 and LAB-D are Done within the review scope. OPT_011_REVIEW.md records all evidence and explicit limits. M6 remains in progress; OPT-012 design is next when requested.
+
+## ADR-044 — Complete OPT-012 and publish the verified Branch-and-Cut Explorer
+
+**Accepted December 25, 2026.** The owner requested “Complete the next lab which is OPT 012 Branch and Cut after completing it. Let me know.” Complete the original teaching family, global and node-local cut proofs, exact LP reoptimization and tree, before/after plot, independent Python, assessments, standalone activity, discovery and continuity records. Preserve all earlier gates and AT-001. Close only after successful candidate/main/Pages/public verification. Do not begin OPT-013.
+
+**ADR-044 completion — December 25, 2026:** Source a0bfea115c0ed227ec10b75601cb38205003a9ba passed candidate/main, Pages and direct public verification. OPT-012 is Done within the review scope. OPT_012_REVIEW.md records all evidence and explicit limits. M6 remains in progress; OPT-013 design is next when requested.

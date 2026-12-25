@@ -1,4 +1,17 @@
-# Current Validation Checkpoint — OPT-011 / December 25, 2026
+# Current Validation Checkpoint — OPT-012 / December 25, 2026
+
+## 2026-12-25 — OPT-012 released and live verified
+
+Teaching source a0bfea115c0ed227ec10b75601cb38205003a9ba; tested candidate 9dd755c1c54e25058069d656fb4d536b907b2e08.
+
+- 97 Node checks (93 model/data/search and 4 generated catalog), twelve teaching examples, 37 Python regression tests. The new exact cut/search engine was checked over 5,304 configurations and 10,084 events, including 732 violated cuts (208 local), integer point preservation and exact terminal results. Independent Python reproduces all traces; 1,698 HiGHS LPs and 442 MILPs independently cross-check the results.
+- 15 browser behavior suites and 87 axe-tagged accessibility/reflow audits for 29 routes at 1280/375/320px. Strict site check: 130 HTML pages and 5,923 link/asset references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51791993898), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51791993954), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51792622500), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51792622443), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51792620585).
+- Direct production inspection: Chapter and standalone route canonical and indexable; chapter 75 MathJax containers, no math errors or horizontal overflow. Root global cut 35/3 to 11, 3 to 3 integer points, terminal 11 (1 node, 2 LP solves); local cut 15/2 to 8, certified cost 9 (5 nodes, 7 LP solves, 2 cuts); LP-only case certified integer infeasible; standalone zero scenario certified optimum 0. Lab home links and OPT-012 search results (87-entry catalog) verified. No site-script console errors observed; unrelated browser extension logged errors.
+- Main mobile Lighthouse (simulated lab, not field performance): Performance 82, accessibility 100, SEO 100, LCP 3.5 s, CLS 0, TBT 340 ms.
+- No external peer review, operational-data validation, commercial solver speed claim or dedicated screen-reader compatibility claim; AT-001 remains open.
+
+OPT-012 done; M5 remains accepted, LAB-D remains accepted and M6 continues. Next OPT-013 Heuristics vs Exact Methods instructional design, not started. Earlier entries remain historical evidence.
 
 ## 2026-12-25 — OPT-011 and LAB-D released and live verified
 
