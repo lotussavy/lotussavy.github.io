@@ -10,3 +10,5 @@ December 25, 2026 — candidate implementation.
 ## Candidate iteration
 
 Initial candidate 49e0216a935f11ff2ae555384e105c187b284ef6 passed the model, Python, catalog, strict site build and full learner journey; the new browser suite reached its final no-JavaScript assertion after both interactive routes, populated accessibility at all widths, math and source-identity checks passed. Playwright's isDisabled() on the fieldset itself returned false (not a form control); the no-JavaScript test now checks disabled attributes on both fieldsets and the actual disabled state of every select, input and button, plus the static fallback. No teaching source or computational change was needed. The 93 route accessibility/reflow audits also passed on the original candidate.
+
+The corrected candidate's Optimization workflow 51822061800 stalled at repository checkout before executing tests. A retry branch was created at identical source; because the path-filtered workflow did not start for a ref-only push, the fallback test was extended to both released routes there. The teaching assets remain identical; the retry verifies both no-JavaScript surfaces.

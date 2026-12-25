@@ -71,7 +71,14 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');await page.close();
   }
   const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();
-  await page.goto(base+routes[1]);assert.notEqual(await page.locator('[data-he-controls]').getAttribute('disabled'),null);assert.notEqual(await page.locator('[data-he-search-controls]').getAttribute('disabled'),null);for(const control of await page.locator('[data-he] select,[data-he] input,[data-he] button').all())assert.ok(await control.isDisabled());assert.match(await page.locator('noscript').innerText(),/B and C gives 22/);
+  for(const route of routes){
+   await page.goto(base+route);
+   const lab=page.locator('[data-he]');
+   assert.notEqual(await lab.locator('[data-he-controls]').getAttribute('disabled'),null);
+   assert.notEqual(await lab.locator('[data-he-search-controls]').getAttribute('disabled'),null);
+   for(const control of await lab.locator('select,input,button').all())assert.ok(await control.isDisabled());
+   assert.match(await lab.locator('noscript').innerText(),/B and C gives 22/);
+  }
   await context.close();assert.deepEqual(errors,[]);
   console.log('PASS: OPT-013 feasible greedy/local search, bound equality and complete proof, warm start, ties, zero, budget controls, keyboard, populated accessibility/reflow, math, code identity and fallback.');
  }finally{await browser.close();}
