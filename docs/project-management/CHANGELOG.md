@@ -1,5 +1,10 @@
 # Project Changelog
 
+## 2026-12-25 — OPT-010 candidate implemented
+
+Original bounded model for both objective senses; exact relaxation and integer outcomes, integer-valued bound tightening and honest infeasibility/gap states. Lesson/activity/Python, discovery and added regression gates; local oracle comparisons pass. Release remains pending candidate/main/Pages/live evidence.
+
+
 ## 2026-12-10 — OPT-009 released; algorithms expansion started
 
 Teaching source 333a19d6efa23dfb37e123dd0deb69cf36b587ce passed [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125820), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48585125793), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061459), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061602), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/48586061402). OPT_009_REVIEW.md records exact release evidence and review limits.

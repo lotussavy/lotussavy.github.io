@@ -1,0 +1,60 @@
+<section class="ol-rb" data-rb aria-labelledby="ol-rb-title">
+  <h3 id="ol-rb-title">LP Relaxation Explorer</h3>
+  <p>Compare two versions of the same synthetic resource model: whole blocks (integer) versus fractional blocks (LP). Switch objective sense without changing the constraints.</p>
+  <fieldset data-rb-controls disabled>
+    <legend>Model and candidate</legend>
+    <div class="ol-rb-inputs">
+      <div><label for="rb-sense">Objective sense</label><select id="rb-sense" data-rb-sense><option value="max">Maximize score</option><option value="min">Minimize score</option></select></div>
+      <div><label for="rb-preset">Scenario</label><select id="rb-preset" data-rb-preset><option value="default">Fractional bound (default)</option><option value="min">Minimization</option><option value="exact">Coincident bounds</option><option value="lp-only">LP feasible, integer infeasible</option><option value="empty">Both infeasible</option><option value="zero">Zero objective</option><option value="custom" disabled>Custom</option></select></div>
+      <div><label for="rb-cap">Resource limit B: <output data-rb-label="B">7</output> units</label><input data-rb-input="B" id="rb-cap" type="range" min="0" max="12" step="1" value="7"></div>
+      <div><label for="rb-demand">Minimum delivery D: <output data-rb-label="D2">3.5</output> blocks</label><input data-rb-input="D2" id="rb-demand" type="range" min="0" max="8" step="0.5" value="3.5"></div>
+      <div><label for="rb-x">Candidate x: <output data-rb-label="x">2</output> blocks</label><input data-rb-input="x" id="rb-x" type="range" min="0" max="12" step="1" value="2"></div>
+      <div><label for="rb-y">Candidate y: <output data-rb-label="y">2</output> blocks</label><input data-rb-input="y" id="rb-y" type="range" min="0" max="12" step="1" value="2"></div>
+    </div>
+    <div class="ol-rb-actions"><button type="button" data-rb-best>Use an optimal integer candidate</button><button type="button" data-rb-reset>Reset comparison</button></div>
+    <p class="ol-rb-note">Arrow keys change sliders. The optimal-candidate button uses the independently enumerated teaching reference, not a heuristic.</p>
+  </fieldset>
+  <p data-rb-error role="alert" hidden>Invalid settings. Reset the comparison; the last valid output remains visible.</p>
+  <p class="ol-rb-formula"><strong data-rb-formula>Maximize 3x + 2y</strong><span data-rb-rules>2x+y ≤ 7; x+2y ≤ 7; x+y ≥ 3.5; x,y ≥ 0.</span></p>
+  <div class="ol-rb-metrics">
+    <div><span data-rb-lp-label>LP upper bound</span><strong data-rb-lp>35/3 ≈ 11.6667 points</strong><small data-rb-lp-point>(7/3, 7/3) blocks</small></div>
+    <div><span data-rb-candidate-label>Selected feasible lower bound</span><strong data-rb-candidate>10 points</strong><small data-rb-check>(2,2) satisfies all rules.</small></div>
+    <div><span>Exact integer reference</span><strong data-rb-ip>11 points</strong><small data-rb-ip-point>(3,1) blocks</small></div>
+  </div>
+  <div class="ol-rb-result" data-rb-summary role="status" aria-live="polite" aria-atomic="true">Raw interval [10, 35/3]; integer-tightened interval [10, 11]. Not certified by the selected candidate and LP bound.</div>
+  <figure class="ol-rb-figure">
+    <div class="ol-rb-scroll" tabindex="0" role="region" aria-label="Feasible region graph; scroll horizontally on narrow screens">
+      <svg viewBox="0 0 440 410" role="img" aria-labelledby="rb-chart-title rb-chart-desc">
+        <title id="rb-chart-title">Feasible region and selected decision</title>
+        <desc id="rb-chart-desc">Default triangle has vertices (3.5,0), (7/3,7/3), (0,3.5). Integer points are (1,3), (2,2), (3,1). LP optimum is (7/3,7/3); integer optimum is (3,1); candidate is (2,2).</desc>
+        <rect x="50" y="20" width="348" height="348" fill="#fff" stroke="#657e88"/>
+        <g data-rb-grid fill="#173b52" font-size="12"><text x="50" y="383">0</text><text x="398" y="383" text-anchor="end">4</text><text x="35" y="25">4</text></g>
+        <g data-rb-region><polygon points="354.5,368 253,165 50,63.5" fill="#d8f0e8" stroke="#17654e" stroke-width="2"/></g>
+        <g data-rb-points fill="#245a93"><circle cx="137" cy="107" r="4"/><circle cx="224" cy="194" r="4"/><circle cx="311" cy="281" r="4"/></g>
+        <g data-rb-optima><circle cx="253" cy="165" r="7" fill="#fff" stroke="#196b56" stroke-width="3"/><rect x="305" y="275" width="12" height="12" fill="#245a93"/></g>
+        <g data-rb-selected><path d="M224 185 L233 194 L224 203 L215 194 Z" fill="none" stroke="#9a4a05" stroke-width="3"/></g>
+        <g font-size="13" fill="#173b52"><text x="224" y="405" text-anchor="middle">x (blocks)</text><text transform="translate(13 194) rotate(-90)" text-anchor="middle">y (blocks)</text></g>
+      </svg>
+    </div>
+    <figcaption>Green shaded polygon: LP feasible set. Blue dots: integer feasible points. Green ring: LP-optimal vertex; blue square: integer optimizer; orange diamond: selected candidate (may be infeasible). All listed values are computed, not estimated from the drawing.</figcaption>
+  </figure>
+  <div class="ol-rb-scroll" tabindex="0" role="region" aria-label="Bound comparison table; scroll horizontally on narrow screens">
+    <table><caption>Bound ledger (points)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
+      <tr><th scope="row">Raw lower bound</th><td data-rb-value="lower">10</td></tr>
+      <tr><th scope="row">Raw upper bound</th><td data-rb-value="upper">35/3 ≈ 11.6667</td></tr>
+      <tr><th scope="row">Integer-tightened interval</th><td data-rb-value="tight">[10, 11]</td></tr>
+      <tr><th scope="row">Absolute raw candidate gap</th><td data-rb-value="raw">5/3 ≈ 1.6667</td></tr>
+      <tr><th scope="row">Absolute tightened candidate gap</th><td data-rb-value="tightGap">1</td></tr>
+      <tr><th scope="row">Relative raw candidate gap (divide by |candidate|)</th><td data-rb-value="relative">16.67%</td></tr>
+      <tr><th scope="row">Absolute integrality gap (LP vs exact integer optimum)</th><td data-rb-value="integrality">2/3 ≈ 0.6667</td></tr>
+    </tbody></table>
+  </div>
+  <details><summary>Inspect vertices, integer points and feasibility checks</summary>
+    <p data-rb-vertices>LP vertices: (3.5,0); (7/3,7/3); (0,3.5).</p><p data-rb-points-text>Integer feasible points: (1,3); (2,2); (3,1).</p>
+    <p data-rb-candidate-check>Candidate (2,2): 2x+y=6 ≤ 7; x+2y=6 ≤ 7; x+y=4 ≥ 3.5.</p>
+  </details>
+  <p class="ol-rb-note">Method: exact scaled-six boundary intersections for the bounded LP, and exhaustive enumeration for integer blocks. Optimal LP vertices are listed; their convex hull is the complete optimal LP face. An empty relaxation proves integer infeasibility; a feasible relaxation alone does not prove an integer solution exists. Missing bounds and undefined gaps are never treated as zero.</p>
+  <noscript><p>JavaScript is off; controls are disabled. The default maximum LP is 35/3 at (7/3,7/3), integer optimum 11 at (3,1), candidate score 10. Switching to minimizing gives LP 7 and integer optimum 9. The worked results remain readable.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/relaxation-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/relaxation-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

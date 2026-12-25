@@ -1,5 +1,10 @@
 # Architecture & Project Decision Register
 
+## ADR-042 — LP Relaxations and Bounds
+
+Accepted December 25, 2026. Use one fixed feasible-region family with objective sense control, scaled-six exact LP vertices, exhaustive integer reference and independent Python interval scan/HiGHS oracle. Explicitly separate selected candidate gap, integrality gap and integer-tightened certificate. Preserve all earlier checks and AT-001; promotion requires verified candidate gates.
+
+
 ## ADR-037 — complete and publish OPT-005 with an independent domain comparison
 
 **Accepted December 9, 2026 (America/Chicago).** The owner requested “Complete OPT-005 and push it and make it live.” Complete the full lesson, reusable standalone Domain Explorer, independent rational Python example and publication checks in this session. This supersedes the earlier design-only allocation. Keep the same original quadratic score and allowance when comparing continuous, integer and binary feasible sets; state the changed scheduling meaning, preserve ties, and verify the real optimum analytically rather than by sampling. This is a one-variable nonlinear teaching activity, not LAB-C or an LP solver. Extend existing navigation, search/index assertions and browser/accessibility coverage without removing earlier checks. Preserve ADR-029/AT-001. OPT-006 follows only after the OPT-005 release is verified.

@@ -79,7 +79,7 @@ const {chromium}=require('playwright');
         const response=await page.request.get(base+'/assets/code/optimization/opt009_example.py');assert.equal(response.status(),200);
         const source=fs.readFileSync('assets/code/optimization/opt009_example.py','utf8');assert.equal(await response.text(),source);
         assert.equal(await page.locator('.language-python code').textContent(),source);
-        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),0);
+        assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),1);
       }
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');
       for(const width of [375,320]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),route+'/'+width);for(const scroller of await lab.locator('.ol-en-scroll').all())assert.equal(await scroller.getAttribute('tabindex'),'0');}

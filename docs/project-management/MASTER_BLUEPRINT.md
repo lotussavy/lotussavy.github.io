@@ -4,7 +4,7 @@
 **Baseline date:** November 11, 2026  
 **Project type:** Interactive educational publishing platform  
 **Primary home:** Existing academic website (`lotussavy.github.io`), under a dedicated `/optimization/` section (confirmed repository route)
-**Status:** M6 algorithms expansion in progress — OPT-009 released; next milestone is OPT-010 instructional design. M5 remains accepted.
+**Status:** M6 algorithms expansion in progress — OPT-009 released; OPT-010 candidate implemented, release review pending. M5 remains accepted.
 **Working motto:** *Learn → Visualize → Experiment → Understand → Implement → Research.*
 
 > **Document purpose.** This is the single reference for product scope, curriculum, interfaces, technology, quality requirements, milestones, and decisions. Update the version and decision log whenever a material change is approved. An item is not “done” merely because code or prose exists: the defined acceptance criteria must pass.
@@ -15,7 +15,7 @@ The foundation MVP and M5 modeling expansion remain accepted. OPT-009 Enumeratio
 
 The package has nine lessons, nine activities, 48 glossary terms and 66 catalog entries. Retained gates pass: 84 Node checks, 28 Python regressions, twelve behavior suites and 69 accessibility/reflow audits. New coverage includes 549 count settings, all 720 supported project models against independent DP and HiGHS, and 8,288 checked prefixes. Strict build checks 124 pages and 5,503 local references. Public checks confirm 23 routes and 30 source-identical JS/Python files.
 
-**M6 is in progress:** OPT-009 is complete; OPT-010–014 and LAB-D remain. AT-001 remains unexecuted under ADR-029. Main simulated mobile Lighthouse records 85 performance, 100 accessibility and 100 SEO, LCP 3.4 s, CLS 0, TBT 270 ms; these are variable lab measurements, not field performance. Next is **OPT-010: LP Relaxations and Bounds — instructional design**, not started.
+**M6 is in progress:** OPT-009 is complete; OPT-010–014 and LAB-D remain. AT-001 remains unexecuted under ADR-029. Main simulated mobile Lighthouse records 85 performance, 100 accessibility and 100 SEO, LCP 3.4 s, CLS 0, TBT 270 ms; these are variable lab measurements, not field performance. OPT-010 candidate is implemented; candidate/main/Pages/live evidence remains pending.
 
 ## 1. Executive charter
 
@@ -525,7 +525,7 @@ Maintain a central tracker with: `ID | Workstream | Description | Priority | Own
 
 ## 18. Immediate next action and handoff contract
 
-**Next: OPT-010 — LP Relaxations and Bounds, instructional design.** Resume from PROJECT_STATE.md and current GitHub state. Define explicit maximization/minimization bound directions, small independently verified examples and aligned assessments before implementation. M5 and prior releases remain accepted; M6 continues. Retain all regression gates and AT-001. OPT-010 is not started until the next owner-directed lesson session.
+**Next: validate and publish OPT-010 — LP Relaxations and Bounds.** See OPT_010_REVIEW.md. Run candidate checks before main promotion; verify production before declaring the release complete. OPT-011 Branch-and-Bound is subsequent. Retain all regression gates and AT-001.
 
 ### Verification record required for each subsequent task
 

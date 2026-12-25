@@ -22,7 +22,8 @@ const { chromium } = require('playwright');
     '/optimization/learn/modeling/linear-programs-and-geometry/', '/optimization/labs/linear-programming/',
     '/optimization/learn/modeling/integer-and-mixed-integer-models/', '/optimization/labs/integrality/',
     '/optimization/learn/modeling/model-assumptions-and-validation/', '/optimization/labs/model-audit/',
-    '/optimization/learn/algorithms/enumeration-search-and-complexity/', '/optimization/labs/enumeration/'];
+    '/optimization/learn/algorithms/enumeration-search-and-complexity/', '/optimization/labs/enumeration/',
+    '/optimization/learn/algorithms/lp-relaxations-and-bounds/', '/optimization/labs/relaxation/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {

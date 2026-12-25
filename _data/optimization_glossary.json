@@ -349,13 +349,29 @@
     ]
   },
   {
+    "id": "integer-objective-bound",
+    "title": "Integer-valued objective bound",
+    "aliases": [
+      "integer-tightened bound",
+      "objective bound rounding"
+    ],
+    "definition": "When all feasible objective values are integers, floor a valid upper bound or ceil a valid lower bound to tighten it without excluding any possible optimum.",
+    "example": "An LP upper bound of 35/3 implies an integer maximum at most 11 in OPT-010.",
+    "lesson": "OPT-010",
+    "related": [
+      "upper-bound",
+      "lower-bound",
+      "optimality-certificate"
+    ]
+  },
+  {
     "id": "integrality-gap",
     "title": "Integrality gap",
     "aliases": [
       "absolute integrality gap",
       "LP relaxation gap"
     ],
-    "definition": "A comparison between the optimal value of an integer or mixed-integer model and its LP relaxation. Here the absolute maximization gap is zLP−zrestricted, with both finite optima known; this differs from a solver termination gap.",
+    "definition": "A comparison between the exact optimal value of an integer or mixed-integer model and its LP relaxation. The absolute gap is the absolute difference of both finite optima; it differs from a candidate-based optimality gap.",
     "example": "OPT-007 has an LP bound18 and integer optimum17, so its absolute gap is1 point. If the integer model is infeasible, this finite difference is undefined.",
     "lesson": "OPT-007",
     "related": [
@@ -436,7 +452,7 @@
       "linear programming relaxation",
       "linear relaxation"
     ],
-    "definition": "The linear program obtained by removing integrality requirements while keeping the objective, bounds and other constraints. For maximization its optimum bounds the restricted optimum from above when both exist.",
+    "definition": "The linear program obtained by removing integrality requirements while keeping the objective, bounds and other constraints. Its finite optimum bounds the restricted optimum from above for maximization and below for minimization when both exist.",
     "example": "Relaxing x,y to real values gives18, versus mixed17.5 and integer17. LP feasibility alone does not guarantee integer feasibility.",
     "lesson": "OPT-007",
     "related": [
@@ -673,6 +689,22 @@
       "decision-variable",
       "constraint",
       "decision-domain"
+    ]
+  },
+  {
+    "id": "relative-optimality-gap",
+    "title": "Relative optimality gap",
+    "aliases": [
+      "relative gap",
+      "percentage bound gap"
+    ],
+    "definition": "A bound difference scaled by an explicitly specified nonzero reference magnitude. A common convention divides the absolute upper–lower bound gap by the absolute feasible candidate value.",
+    "example": "For bounds 10 and 35/3, dividing their difference by 10 gives about 16.67%. A zero denominator is undefined under this definition.",
+    "lesson": "OPT-010",
+    "related": [
+      "optimality-gap",
+      "integrality-gap",
+      "integer-objective-bound"
     ]
   },
   {

@@ -1,8 +1,10 @@
 # Project State — Optimization Learning Lab
 
-**Updated:** December 10, 2026 (America/Chicago).
+**Updated:** December 25, 2026 (America/Chicago).
 
-**Current checkpoint:** OPT-009 Enumeration, Search, and Complexity and reusable/standalone Enumeration Explorer are published and verified live. The foundation MVP and M5/Level 2 remain accepted. M6/Algorithms is in progress, with one of six lessons released; LAB-D remains planned.
+**Active candidate:** OPT-010 implemented and local mathematical/model tests passed; candidate validation is pending. Last verified production checkpoint is still OPT-009.
+
+**Previous checkpoint:** OPT-009 Enumeration, Search, and Complexity and reusable/standalone Enumeration Explorer are published and verified live. The foundation MVP and M5/Level 2 remain accepted. M6/Algorithms is in progress, with one of six lessons released; LAB-D remains planned.
 
 **Published teaching source:** 333a19d6efa23dfb37e123dd0deb69cf36b587ce, branch opt009-enumeration-search-complexity-2026-12-10. Final candidate/main workflows, Pages and direct production verification passed. Documentation-only closeout preserves the tested teaching code.
 
@@ -11,7 +13,7 @@
 | Foundation MVP, OPT-005–008 and LAB-C / M5 | Done | Original release reports and retained regressions |
 | OPT-009 / lesson, explorer and Python | Done | OPT_009_REVIEW.md; five assessments and independent exact checks |
 | M6 / algorithms expansion | In progress | OPT-009 released; OPT-010–014 and LAB-D remain |
-| OPT-010 / LP Relaxations and Bounds | Ready; not started | Next owner-directed instructional design |
+| OPT-010 / LP Relaxations and Bounds | Candidate | OPT_010_REVIEW.md; candidate CI, main release and live verification pending |
 | AT-001 / dedicated screen-reader compatibility | Ready; unexecuted | ADR-029 boundary retained |
 
 ## Live learning path
@@ -32,4 +34,4 @@
 
 ## Next exact action
 
-When the owner starts the next lesson, design **OPT-010: LP Relaxations and Bounds** in Level 3/Algorithms. Define original small examples with explicit maximization/minimization bound directions, an independent certificate/oracle and aligned assessments before implementation. Preserve the accepted foundation/modeling packages, OPT-009 and every regression gate. OPT-010 is not started; no background work is implied.
+Validate the OPT-010 candidate (all earlier regression gates, new browser tests and site-wide checks). Promote only after green candidate gates; check main workflows, Pages and live lesson/activity. Update review flags and release records using actual evidence. Subsequent milestone after OPT-010 is OPT-011 Branch-and-Bound.

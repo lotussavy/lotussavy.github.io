@@ -1,6 +1,6 @@
 # Task Register — Optimization Learning Lab
 
-**Updated:** December 9, 2026. Completion requires the recorded evidence and review scope.
+**Updated:** December 25, 2026. Completion requires the recorded evidence and review scope.
 
 | ID | Priority | Work item | State | Acceptance evidence / next action |
 |---|---|---|---|---|
@@ -40,6 +40,6 @@
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
 | OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
 | M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009 released; five lessons and LAB-D remain |
-| OPT-010 | P1 | LP Relaxations and Bounds — instructional design | Ready | Next owner-directed lesson; not started |
+| OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Candidate | Local exact and HiGHS tests pass; candidate/main/Pages/live verification pending |
 
-**Published teaching source:** 333a19d6efa23dfb37e123dd0deb69cf36b587ce; see OPT_009_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-010 instructional design is next and not started. AT-001 remains unexecuted.
+**Published teaching source:** 333a19d6efa23dfb37e123dd0deb69cf36b587ce; see OPT_009_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-010 candidate implemented; release verification pending. AT-001 remains unexecuted.

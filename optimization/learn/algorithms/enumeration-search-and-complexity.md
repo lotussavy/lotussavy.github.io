@@ -27,6 +27,9 @@ prerequisites:
 previous_lesson:
   title: "Model Assumptions and Validation"
   url: /optimization/learn/modeling/model-assumptions-and-validation/
+next_lesson:
+  title: "LP Relaxations and Bounds"
+  url: /optimization/learn/algorithms/lp-relaxations-and-bounds/
 concepts: [enumeration, search-space, combinatorial-growth, time-complexity, big-o-notation, best-known-solution, optimality-certificate]
 labs: [enumeration-explorer]
 reviewed_on: 2026-12-10
@@ -297,7 +300,7 @@ It inspects all n coordinates for each of \\(2^n\\) candidates under the stated 
 
 Count the space from the representation, distinguish candidates from feasible decisions, and read a search result together with its coverage. A best-known feasible score can improve before a certificate exists. Complete enumeration supplies a transparent proof for a small finite model and a useful verification baseline.
 
-Return to the [standalone Enumeration Explorer]({{ '/optimization/labs/enumeration/' | relative_url }}) or review [model assumptions and validation]({{ '/optimization/learn/modeling/model-assumptions-and-validation/' | relative_url }}). The next planned lesson is **OPT-010: LP Relaxations and Bounds**; it will connect feasible solutions with bounds that can certify progress. That lesson is not released yet.
+Return to the [standalone Enumeration Explorer]({{ '/optimization/labs/enumeration/' | relative_url }}) or review [model assumptions and validation]({{ '/optimization/learn/modeling/model-assumptions-and-validation/' | relative_url }}). Continue with [OPT-010: LP Relaxations and Bounds]({{ '/optimization/learn/algorithms/lp-relaxations-and-bounds/' | relative_url }}) to connect feasible solutions with bounds that can certify progress.
 
 **Primary references checked December 10, 2026:**
 

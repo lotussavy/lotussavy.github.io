@@ -10,10 +10,10 @@ const data = JSON.parse(fs.readFileSync(path.join(site, 'optimization/search-ind
 const index = m.prepareEntries(data.entries);
 
 test('generated catalog contains exactly the current glossary and every released lesson/activity', () => {
-  assert.equal(data.version, 1); assert.equal(index.length, 66);
-  assert.equal(index.filter(e => e.kind === 'term').length, 48);
-  assert.equal(index.filter(e => e.kind === 'lesson').length, 9);
-  assert.equal(index.filter(e => e.kind === 'lab').length, 9);
+  assert.equal(data.version, 1); assert.equal(index.length, 70);
+  assert.equal(index.filter(e => e.kind === 'term').length, 50);
+  assert.equal(index.filter(e => e.kind === 'lesson').length, 10);
+  assert.equal(index.filter(e => e.kind === 'lab').length, 10);
   for (const entry of index) {
     assert.ok(!entry.url.includes('template-preview') && !entry.url.includes('profit-preview'));
     const [route, anchor] = entry.url.split('#');
@@ -50,6 +50,9 @@ test('published index provides expected aliases, lesson IDs and scoped results',
   assert.equal(m.search(index, 'units check', 'term')[0].entry.id, 'term:dimensional-consistency');
   assert.equal(m.search(index, 'OPT009', 'lesson')[0].entry.id, 'page:OPT-009');
   assert.equal(m.search(index, 'Enumeration Explorer', 'lab')[0].entry.id, 'page:OPT-009-ACTIVITY');
+  assert.equal(m.search(index, 'OPT010', 'lesson')[0].entry.id, 'page:OPT-010');
+  assert.equal(m.search(index, 'LP Relaxation Explorer', 'lab')[0].entry.id, 'page:OPT-010-ACTIVITY');
+  assert.equal(m.search(index, 'integer-tightened bound', 'term')[0].entry.id, 'term:integer-objective-bound');
   assert.equal(m.search(index, 'big O', 'term')[0].entry.id, 'term:big-o-notation');
   assert.ok(m.search(index, 'budget', 'lab').some(hit => hit.entry.id === 'page:OPT-002-ACTIVITY'));
   assert.equal(m.search(index, 'unreleasedquizzicalterm', 'all').length, 0);
@@ -60,7 +63,7 @@ test('every MVP route is indexable at one canonical URL; previews stay off the s
     '/optimization/concepts/', '/optimization/search/',
     ...data.entries.filter(e => e.kind !== 'term').map(e => e.url)];
   const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
-  assert.equal(routes.length, 23);
+  assert.equal(routes.length, 25);
   for (const route of routes) {
     const html = fs.readFileSync(path.join(site, route, 'index.html'), 'utf8');
     assert.equal((html.match(/<meta name="robots"/g) || []).length, 1, route);

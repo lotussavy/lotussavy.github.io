@@ -1,6 +1,6 @@
 # Optimization Lab — Working Targets
 
-**Updated:** December 10, 2026 (America/Chicago).
+**Updated:** December 25, 2026 (America/Chicago).
 
 The owner requested complete OPT-009 and live publication. That release is complete under ADR-041. M5 remains accepted; M6 is in progress.
 
@@ -13,9 +13,9 @@ The owner requested complete OPT-009 and live publication. That release is compl
 | Candidate/main verification | Done | 84 Node checks, 28 Python regressions, twelve suites and 69 accessibility/reflow audits |
 | Deployment/public verification | Done | Source 333a19d6efa23dfb37e123dd0deb69cf36b587ce; successful Pages, live controls/math, 23 HTTP200 routes and 30 source-identical JS/Python files |
 | Release records | Done | OPT_009_REVIEW.md; blueprint v2.1 and current continuity records |
-| OPT-010 instructional design | Ready; not started | LP Relaxations and Bounds, next owner-directed lesson |
+| OPT-010 instructional design and implementation | Candidate | Exact model, lesson, activity, Python, navigation and local checks; candidate CI pending |
 | AT-001 screen-reader compatibility | Ready; unexecuted | ADR-029 retained |
 
 ## Restart
 
-Read PROJECT_STATE.md, MASTER_BLUEPRINT.md and LESSON_AUTHORING.md. Next is **OPT-010: LP Relaxations and Bounds**. Define explicit bound directions, independent certificates and assessment alignment before implementation. Preserve all earlier gates. No OPT-010 or background work is implied.
+Read PROJECT_STATE.md, MASTER_BLUEPRINT.md and OPT_010_REVIEW.md. Verify candidate CI, then main workflows, Pages and production before marking OPT-010 done. The next planned lesson after release is OPT-011 Branch-and-Bound. Preserve earlier release gates and AT-001.

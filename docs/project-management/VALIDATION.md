@@ -1,4 +1,9 @@
-# Current Validation Checkpoint — OPT-009 / December 10, 2026
+# Current Validation Checkpoint — OPT-010 candidate / December 25, 2026
+
+## 2026-12-25 — OPT-010 candidate
+
+84 local Node checks and 3 new Python regressions pass, including 442 exact sixth-lattice settings and 884 HiGHS comparisons. Candidate/main build/browser/accessibility/Pages/public checks pending. See OPT_010_REVIEW.md.
+
 
 ## 2026-12-10 — OPT-009 released; algorithms expansion started
 
