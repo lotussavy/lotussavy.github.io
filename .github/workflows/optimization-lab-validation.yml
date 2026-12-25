@@ -66,7 +66,7 @@ jobs:
           python3 assets/code/optimization/opt005_example.py
           python3 scripts/optimization/opt005_example.test.py
 
-      - name: Verify OPT-006–010 against HiGHS
+      - name: Verify OPT-006–011 against HiGHS
         run: |
           python3 assets/code/optimization/opt006_example.py
           python3 -m venv /tmp/optimization-lp-oracle

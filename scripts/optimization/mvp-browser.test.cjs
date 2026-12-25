@@ -62,6 +62,6 @@ const { chromium } = require('playwright');
     await nojs.locator('.ol-review').getByRole('link', { name: 'Report a correction', exact: true }).click();
     assert.equal(await nojs.getByRole('link', { name: 'Email a correction', exact: true }).isVisible(), true);
     await plain.close(); assert.deepEqual(errors, []);
-    console.log('PASS: full beginner-to-algorithms journey, ten source-identical downloads, concept lookup, correction template, mobile, reduced motion and static navigation');
+    console.log('PASS: full beginner-to-algorithms journey, eleven source-identical downloads, concept lookup, correction template, mobile, reduced motion and static navigation');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -116,11 +116,11 @@ Let \\(F\\) be the integer-feasible set, and let \\(F_N\\subseteq F\\) denote th
 When a relaxation optimizer has a fractional integer-constrained variable \\(x_j=\hat{x}_j\\), we construct
 
 \\[
-F_L=\{x\in F_N:x_j\le\lfloor\hat{x}_j\rfloor\},
+F_L=\lbrace x\in F_N:x_j\le\lfloor\hat{x}_j\rfloor\rbrace ,
 \\]
 
 \\[
-F_R=\{x\in F_N:x_j\ge\lceil\hat{x}_j\rceil\}.
+F_R=\lbrace x\in F_N:x_j\ge\lceil\hat{x}_j\rceil\rbrace .
 \\]
 
 Because \\(x_j\\) must be integer, \\(F_N=F_L\cup F_R\\) and \\(F_L\cap F_R=\varnothing\\). The fractional LP point is excluded from both children, but no feasible integer point is lost. For a mixed-integer problem, branch only on a variable required to be integer (or use another valid integer disjunction).
@@ -152,16 +152,16 @@ Since the teaching objective is integer-valued, we may replace a maximizing LP u
 For a nonempty frontier \\(\mathcal{O}\\) and an existing incumbent, the global upper bound for maximization is
 
 \\[
-U=\max\bigl(\{I\}\cup\{b_N:N\in\mathcal O\}\bigr).
+U=\max\bigl(\lbrace I\rbrace \cup\lbrace b_N:N\in\mathcal O\rbrace \bigr).
 \\]
 
 For minimization the global lower bound is
 
 \\[
-L=\min\bigl(\{I\}\cup\{b_N:N\in\mathcal O\}\bigr).
+L=\min\bigl(\lbrace I\rbrace \cup\lbrace b_N:N\in\mathcal O\rbrace \bigr).
 \\]
 
-An unsolved child can inherit its parent's valid bound. Once solved, its own LP can strengthen that bound. If no incumbent exists, omit \\(I\\) from the formula; the opposite bound and the incumbent-based gap are unavailable. Before solving the root, neither a root LP bound nor an incumbent is known. When the frontier is empty and an incumbent exists, its objective is both a valid lower and upper bound. When the frontier is empty and no incumbent exists, the integer model is infeasible.
+An unsolved child can inherit its parent's valid bound. Once solved, its own LP can strengthen that bound. If no incumbent exists, omit \\(I\\) from the formula; the opposite bound and the incumbent-based gap are unavailable. Before solving the root, neither a root LP bound nor an incumbent is known. When the global optimistic bound equals the feasible score, optimality is already certified; the explorer may still solve open nodes to show each explicit closure. When the frontier is empty and an incumbent exists, its objective is both a valid lower and upper bound. When the frontier is empty and no incumbent exists, the integer model is infeasible.
 
 ## Solution approach
 
@@ -275,7 +275,7 @@ The default result is scaled \\((18,6,66)\\): divide by six to obtain \\((3,1,11
 - **Premature stop:** A time limit with a nonempty frontier may leave an incumbent and a gap, not necessarily a proof of optimality. B&B has exponential worst-case search growth.
 - **Rounding and ties:** Tighten bounds only on a known objective lattice. Equality pruning certifies one optimum; it does not list all optimal solutions.
 
-For further reading, see [OPT-010 — LP Relaxations and Bounds]({{ '/optimization/learn/algorithms/lp-relaxations-and-bounds/' | relative_url }}) for the bound proof and solver gap conventions, and [OPT-009 — Enumeration, Search, and Complexity]({{ '/optimization/learn/algorithms/enumeration-search-and-complexity/' | relative_url }}) for the exhaustive reference.
+For further reading, see [OPT-010 — LP Relaxations and Bounds]({{ '/optimization/learn/algorithms/lp-relaxations-and-bounds/' | relative_url }}) for the bound proof and solver gap conventions, and [OPT-009 — Enumeration, Search, and Complexity]({{ '/optimization/learn/algorithms/enumeration-search-and-complexity/' | relative_url }}) for the exhaustive reference. For an additional textbook treatment of the algorithm, see [Mathematical Optimization: Solving Problems using Gurobi and Python — Branch-and-bound](https://scipbook.readthedocs.io/en/latest/intro.html#branch-and-bound) (checked December 25, 2026).
 
 ## Knowledge check
 
