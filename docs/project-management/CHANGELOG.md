@@ -1,5 +1,19 @@
 # Project Changelog
 
+## 2026-12-25 — OPT-010 released and live verified
+
+Teaching source 2fdfcaa9e289f77962a638f1109d341615529789; corrected candidate e610501e43af9a8aeaae3cb0cb3756586a88db39.
+
+- 88 Node checks: 84 model/data/search plus four generated-catalog checks; ten examples run; 31 Python regressions including 442 settings against exact independent oracles and 884 HiGHS LP/MILP comparisons.
+- 13 browser behavior suites and 75 axe-tagged accessibility/reflow audits for 25 routes at 1280/375/320px; strict site check 126 HTML pages and 5,628 local link/asset references.
+- Successful release gates: [Candidate Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51784739999), [Candidate site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51784740024), [Main Optimization](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785212152), [Main site-wide](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785212056), [Pages](https://github.com/lotussavy/lotussavy.github.io/actions/runs/51785211174).
+- Direct production inspection: published OPT-010 and standalone explorer loaded; canonical and indexable lesson; 51 math passages and zero renderer errors on the initial lesson view. Verified live max raw/tightened certificate, min bound reversal, LP-only and both-infeasible states, zero-denominator relative state, reset, review footer, desktop layout, homepage latest link and search OPT010 lesson/activity. Built-site Python source identity verified by CI. No manual dedicated screen-reader compatibility claim; AT-001 remains unexecuted.
+
+- Main simulated mobile Lighthouse OPT-010: performance 96, accessibility 100, SEO 100, LCP 2.0 s, CLS 0, TBT 170 ms. These are lab measurements, not field performance. The report exists in the main browser-audit artifact; the closeout updates the summary reporter to include OPT-010 and was tested against those actual reports.
+
+OPT-010 done; M5 remains accepted and M6 continues. Next OPT-011 Branch-and-Bound instructional design, not started. Earlier entries remain historical evidence.
+
+
 ## 2026-12-25 — OPT-010 candidate implemented
 
 Original bounded model for both objective senses; exact relaxation and integer outcomes, integer-valued bound tightening and honest infeasibility/gap states. Lesson/activity/Python, discovery and added regression gates; local oracle comparisons pass. Release remains pending candidate/main/Pages/live evidence.

@@ -39,7 +39,8 @@
 | OPT-008 | P1 | Complete Model Assumptions and Validation lesson, audit and Python | Done | OPT_008_REVIEW.md; candidate/main/Pages/public checks |
 | M5 | P1 | Modeling expansion: OPT-005–008 and LAB-C | Done | All required lessons/activities live; independent model/solver checks and full regressions |
 | OPT-009 | P1 | Complete Enumeration, Search, and Complexity, explorer and Python | Done | OPT_009_REVIEW.md; candidate/main/Pages/public verification |
-| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009 released; five lessons and LAB-D remain |
-| OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Candidate | Local exact and HiGHS tests pass; candidate/main/Pages/live verification pending |
+| M6 | P1 | Algorithms expansion: OPT-009–014 and LAB-D | In progress | OPT-009–010 released; four lessons and LAB-D remain |
+| OPT-010 | P1 | Complete LP Relaxations and Bounds, explorer and Python | Done | OPT_010_REVIEW.md; candidate/main/Pages/public verification |
+| OPT-011 | P1 | Branch-and-Bound — instructional design | Ready | Next owner-directed lesson; not started |
 
-**Published teaching source:** 333a19d6efa23dfb37e123dd0deb69cf36b587ce; see OPT_009_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-010 candidate implemented; release verification pending. AT-001 remains unexecuted.
+**Published teaching source:** 2fdfcaa9e289f77962a638f1109d341615529789; see OPT_010_REVIEW.md. M5 remains accepted; M6 is in progress. OPT-011 instructional design is next and not started. AT-001 remains unexecuted.
