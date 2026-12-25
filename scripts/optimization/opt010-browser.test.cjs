@@ -45,7 +45,7 @@ const {chromium}=require('playwright');
     const response=await page.request.get(base+'/assets/code/optimization/opt010_example.py');
     const source=fs.readFileSync('assets/code/optimization/opt010_example.py','utf8');
     assert.equal(response.status(),200);assert.equal(await response.text(),source);assert.equal(await page.locator('.language-python code').textContent(),source);
-    assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),0);
+    assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({hasText:'Next lesson'}).count(),1);
    }
    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');
    await page.close();

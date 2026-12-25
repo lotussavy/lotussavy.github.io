@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
     assert.equal(await steps.count(), 4);
     assert.equal(await page.locator('.or-path a[href*="/labs/"]').count(), 4);
     await page.getByRole('link', { name: 'Begin with OPT-001', exact: true }).press('Enter');
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 11; i++) {
       assert.equal(await page.locator('.ol-lesson-id').innerText(), 'OPT-' + String(i).padStart(3, '0'));
       const download = '/assets/code/optimization/opt' + String(i).padStart(3, '0') + '_example.py';
       // Live navigation can expose the heading before the download link is parsed.
@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
       const response = await page.request.get(base + download);
       assert.equal(response.status(), 200);
       assert.equal(await response.text(), fs.readFileSync('assets/code/optimization/opt' + String(i).padStart(3, '0') + '_example.py', 'utf8'));
-      if (i < 10) await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).click();
+      if (i < 11) await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).click();
       else assert.equal(await page.locator('.ol-lesson-footer .ol-lesson-link').filter({ hasText: 'Next lesson' }).count(), 0);
     }
     await page.locator('.ol-resource-nav').getByRole('link', { name: 'Search the Optimization Lab', exact: true }).click();

@@ -67,6 +67,38 @@
     ]
   },
   {
+    "id": "branch-and-bound",
+    "title": "Branch-and-bound",
+    "aliases": [
+      "B&B",
+      "branch and bound"
+    ],
+    "definition": "An exact search method that partitions discrete subproblems, computes valid objective bounds, and closes subproblems that cannot improve the best feasible answer.",
+    "example": "In OPT-011 the root branches on x; the right child finds score 11 and the left child cannot exceed it.",
+    "lesson": "OPT-011",
+    "related": [
+      "branching",
+      "node-bound",
+      "fathoming"
+    ]
+  },
+  {
+    "id": "branching",
+    "title": "Branching",
+    "aliases": [
+      "branch",
+      "integer disjunction"
+    ],
+    "definition": "Splitting a search node into alternatives whose union covers every integer-feasible decision at that node.",
+    "example": "A fractional x = 7/3 produces x ≤ 2 and x ≥ 3.",
+    "lesson": "OPT-011",
+    "related": [
+      "branch-and-bound",
+      "search-node",
+      "decision-domain"
+    ]
+  },
+  {
     "id": "combinatorial-growth",
     "title": "Combinatorial growth",
     "aliases": [
@@ -212,6 +244,23 @@
       "feasible-set",
       "linear-program",
       "optimal-face"
+    ]
+  },
+  {
+    "id": "fathoming",
+    "title": "Fathoming",
+    "aliases": [
+      "pruning",
+      "close node",
+      "bound pruning"
+    ],
+    "definition": "Closing a search node because its relaxation is infeasible, an integral relaxed optimizer solves it, or its bound cannot improve the best feasible answer.",
+    "example": "A maximizing node bounded above by 11 can close after finding a feasible score of 11.",
+    "lesson": "OPT-011",
+    "related": [
+      "node-bound",
+      "branch-and-bound",
+      "optimality-certificate"
     ]
   },
   {
@@ -561,6 +610,22 @@
     ]
   },
   {
+    "id": "node-bound",
+    "title": "Node bound",
+    "aliases": [
+      "subproblem bound",
+      "relaxation bound"
+    ],
+    "definition": "A valid optimistic objective bound for the integer solutions represented by a search node; upper for maximization, lower for minimization.",
+    "example": "At x ≤ 2 the maximizing relaxation has upper bound 11.",
+    "lesson": "OPT-011",
+    "related": [
+      "upper-bound",
+      "lower-bound",
+      "search-node"
+    ]
+  },
+  {
     "id": "objective-function",
     "title": "Objective function",
     "aliases": [
@@ -705,6 +770,38 @@
       "optimality-gap",
       "integrality-gap",
       "integer-objective-bound"
+    ]
+  },
+  {
+    "id": "search-frontier",
+    "title": "Search frontier",
+    "aliases": [
+      "open nodes",
+      "active nodes"
+    ],
+    "definition": "Generated search nodes that still have unresolved subproblems. Their valid bounds and the best feasible score bound the overall optimum.",
+    "example": "After visiting the root, nodes x ≤ 2 and x ≥ 3 are both open.",
+    "lesson": "OPT-011",
+    "related": [
+      "search-node",
+      "node-bound",
+      "branch-and-bound"
+    ]
+  },
+  {
+    "id": "search-node",
+    "title": "Search node",
+    "aliases": [
+      "subproblem",
+      "tree node"
+    ],
+    "definition": "A subproblem formed by imposing a path of branch restrictions on the original model.",
+    "example": "A child with x ≥ 3 retains the original two resource constraints.",
+    "lesson": "OPT-011",
+    "related": [
+      "branching",
+      "search-frontier",
+      "node-bound"
     ]
   },
   {

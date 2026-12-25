@@ -51,7 +51,7 @@ jobs:
 
       - name: Test verified mathematical engine and UI
         run: |
-          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/lp-model.test.cjs scripts/optimization/integrality-model.test.cjs scripts/optimization/validation-model.test.cjs scripts/optimization/enumeration-model.test.cjs scripts/optimization/relaxation-model.test.cjs scripts/optimization/reference-search.test.cjs
+          node --test scripts/optimization/profit-model.test.cjs scripts/optimization/profit-ui.test.cjs scripts/optimization/model-builder-model.test.cjs scripts/optimization/feasibility-model.test.cjs scripts/optimization/optimality-model.test.cjs scripts/optimization/domains-model.test.cjs scripts/optimization/lp-model.test.cjs scripts/optimization/integrality-model.test.cjs scripts/optimization/validation-model.test.cjs scripts/optimization/enumeration-model.test.cjs scripts/optimization/relaxation-model.test.cjs scripts/optimization/branch-and-bound-model.test.cjs scripts/optimization/reference-search.test.cjs
 
       - name: Verify Python teaching examples
         run: |
@@ -80,6 +80,8 @@ jobs:
           /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt009_example.test.py
           python3 assets/code/optimization/opt010_example.py
           /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt010_example.test.py
+          python3 assets/code/optimization/opt011_example.py
+          /tmp/optimization-lp-oracle/bin/python scripts/optimization/opt011_example.test.py
 
       - name: Set up Ruby and Bundler
         uses: ruby/setup-ruby@v1
@@ -165,6 +167,12 @@ jobs:
           test -f _site/assets/js/optimization/relaxation-model.js
           test -f _site/assets/js/optimization/relaxation-ui.js
           test -f _site/assets/code/optimization/opt010_example.py
+          test -f _site/optimization/learn/algorithms/branch-and-bound/index.html
+          test -f _site/optimization/labs/branch-and-bound/index.html
+          test -f _site/assets/css/optimization-branch-and-bound.css
+          test -f _site/assets/js/optimization/branch-and-bound-model.js
+          test -f _site/assets/js/optimization/branch-and-bound-ui.js
+          test -f _site/assets/code/optimization/opt011_example.py
           test -f _site/assets/css/optimization-reference.css
           ! test -d _site/docs/project-management
           echo "Optimization Lab build smoke checks passed"
@@ -258,6 +266,13 @@ jobs:
           set -o pipefail
           node scripts/optimization/opt010-browser.test.cjs 2>&1 | tee /tmp/optimization-opt010-browser.log
 
+      - name: Browser-test OPT-011 and LAB-D branch-and-bound
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/optimization/opt011-browser.test.cjs 2>&1 | tee /tmp/optimization-opt011-browser.log
+
       - name: Browser-test glossary and local search
         if: success() || failure()
         shell: bash
@@ -307,6 +322,7 @@ jobs:
             /tmp/optimization-opt009-browser.log
             /tmp/optimization-opt009-browser.json
             /tmp/optimization-opt010-browser.log
+            /tmp/optimization-opt011-browser.log
             /tmp/optimization-reference-browser.log
             /tmp/optimization-reference-browser.json
             /tmp/optimization-mvp-browser.log
@@ -333,6 +349,8 @@ jobs:
             _site/optimization/labs/enumeration/index.html
             _site/optimization/learn/algorithms/lp-relaxations-and-bounds/index.html
             _site/optimization/labs/relaxation/index.html
+            _site/optimization/learn/algorithms/branch-and-bound/index.html
+            _site/optimization/labs/branch-and-bound/index.html
             _site/optimization/about/index.html
             _site/optimization/search-index.json
             _site/optimization/learn/foundations/what-does-optimal-mean/index.html

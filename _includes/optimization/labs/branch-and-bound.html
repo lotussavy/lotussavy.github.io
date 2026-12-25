@@ -1,0 +1,40 @@
+<section class="ol-bb" data-bb aria-labelledby="bb-title">
+  <h3 id="bb-title">LAB-D: Branch-and-Bound Tree</h3>
+  <p>Follow a real node-by-node search. Each step solves one continuous relaxation, then branches or closes that node. Nothing is assumed about the integer optimum in advance.</p>
+  <fieldset data-bb-controls disabled>
+    <legend>Search settings</legend>
+    <div class="ol-bb-inputs">
+      <div><label for="bb-preset">Scenario</label><select id="bb-preset" data-bb-preset><option value="default">Fractional bound (default)</option><option value="min">Minimization</option><option value="exact">Integral root</option><option value="lp-only">LP feasible, integer infeasible</option><option value="empty">Both infeasible</option><option value="zero">Zero objective</option><option value="custom" disabled>Custom</option></select></div>
+      <div><label for="bb-sense">Objective sense</label><select id="bb-sense" data-bb-sense><option value="max">Maximize score</option><option value="min">Minimize cost</option></select></div>
+      <div><label for="bb-cap">Resource limit B: <output data-bb-b>7</output></label><input id="bb-cap" data-bb-cap type="range" min="0" max="12" step="1" value="7"></div>
+      <div><label for="bb-demand">Minimum delivery D: <output data-bb-d>3.5</output></label><input id="bb-demand" data-bb-demand type="range" min="0" max="8" step="0.5" value="3.5"></div>
+      <div><label for="bb-order">Depth-first child order</label><select id="bb-order" data-bb-order><option value="right">Right first (≥ branch)</option><option value="left">Left first (≤ branch)</option></select></div>
+      <div class="ol-bb-check"><label for="bb-tighten"><input id="bb-tighten" data-bb-tighten type="checkbox"> Tighten integer-valued bounds</label></div>
+    </div>
+    <p class="ol-bb-note">Changing settings restarts the search. Use arrow keys to adjust sliders. The lower branch is always the ≤ child; order changes which child is visited first.</p>
+    <div class="ol-bb-actions">
+      <button type="button" data-bb-step>Solve next node</button>
+      <button type="button" data-bb-back>Previous step</button>
+      <button type="button" data-bb-finish>Finish tree</button>
+      <button type="button" data-bb-reset>Reset search</button>
+    </div>
+  </fieldset>
+  <p class="ol-bb-formula"><strong data-bb-formula>Maximize 3x + 2y</strong><span data-bb-rules>2x+y ≤ 7; x+2y ≤ 7; x+y ≥ 3.5; x,y ≥ 0 and integer.</span></p>
+  <div class="ol-bb-metrics">
+    <div><span>Best feasible objective</span><strong data-bb-incumbent>None yet</strong><small data-bb-incpoint>No integer solution found</small></div>
+    <div><span data-bb-boundlabel>Global upper bound</span><strong data-bb-bound>Not available</strong><small>From open nodes and best feasible score</small></div>
+    <div><span>Nodes solved / open</span><strong data-bb-count>0 / 1</strong><small data-bb-gap>Absolute gap not available</small></div>
+  </div>
+  <p class="ol-bb-result" role="status" aria-live="polite" aria-atomic="true" data-bb-summary>Ready. Solve the root LP to get the first bound.</p>
+  <h4>Search tree</h4>
+  <p class="ol-bb-note">Each nested branch inherits all restrictions above it. Open nodes show inherited bounds, not solved LPs. The next node is identified in text.</p>
+  <div data-bb-tree><ul class="ol-bb-tree"><li><div class="ol-bb-node"><strong>Node 1 · Root</strong><p>Open — next to solve. No bound yet.</p></div></li></ul></div>
+  <h4>Node visit ledger</h4>
+  <div class="ol-bb-scroll" tabindex="0" role="region" aria-label="Node visit ledger; scroll horizontally on narrow screens">
+    <table><caption>Processed nodes, in visit order</caption><thead><tr><th scope="col">Node</th><th scope="col">LP optimizer</th><th scope="col">Raw LP value</th><th scope="col">Used bound</th><th scope="col">Decision</th><th scope="col">Best feasible</th><th scope="col">Open</th></tr></thead><tbody data-bb-ledger><tr><td colspan="7">No nodes solved yet.</td></tr></tbody></table>
+  </div>
+  <p class="ol-bb-note">Exact scaled-six boundary intersections solve each bounded two-variable LP. Branch on fractional x first, otherwise y; ties in LP value select the lexicographically first vertex. Equality pruning seeks one optimal solution, not every tied optimizer. There is no use of an integer enumeration oracle inside this search.</p>
+  <noscript><p>JavaScript is off; the controls are disabled. Default worked trace: node 1 has LP value 35/3 at (7/3, 7/3), so branch x ≤ 2 or x ≥ 3. Node 3 (x ≥ 3) has integral LP optimizer (3, 1), score 11. Node 2 (x ≤ 2) has LP value 11, so cannot improve the best feasible score. Both branches are closed and 11 is proved optimal.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/branch-and-bound-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/branch-and-bound-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

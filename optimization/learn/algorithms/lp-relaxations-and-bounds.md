@@ -27,6 +27,9 @@ prerequisites:
 previous_lesson:
   title: "Enumeration, Search, and Complexity"
   url: /optimization/learn/algorithms/enumeration-search-and-complexity/
+next_lesson:
+  title: "Branch-and-Bound"
+  url: /optimization/learn/algorithms/branch-and-bound/
 concepts: [lp-relaxation, upper-bound, lower-bound, integrality-gap, optimality-gap, relative-optimality-gap, integer-objective-bound, optimality-certificate]
 labs: [relaxation-explorer]
 reviewed_on: 2026-12-25
@@ -334,7 +337,7 @@ The feasible zero solution and the LP bound both equal zero, so the exact optimu
 
 A relaxation is a method for obtaining valid objective bounds by relaxing constraints, not a way to make a fractional solution feasible in the original model. Read the objective sense first, attach the feasible candidate and LP optimum to their correct sides, and distinguish the integrality gap from the candidate certificate gap. Coincident valid bounds prove the optimal value.
 
-Try the [standalone LP Relaxation Explorer]({{ '/optimization/labs/relaxation/' | relative_url }}) again. Review [OPT-009]({{ '/optimization/learn/algorithms/enumeration-search-and-complexity/' | relative_url }}) if the exact search reference is unfamiliar. The next planned lesson, **OPT-011: Branch-and-Bound**, will use these bounds to avoid searching subproblems that cannot improve an incumbent.
+Try the [standalone LP Relaxation Explorer]({{ '/optimization/labs/relaxation/' | relative_url }}) again. Review [OPT-009]({{ '/optimization/learn/algorithms/enumeration-search-and-complexity/' | relative_url }}) if the exact search reference is unfamiliar. Continue to [OPT-011: Branch-and-Bound]({{ '/optimization/learn/algorithms/branch-and-bound/' | relative_url }}), which uses these bounds to avoid searching subproblems that cannot improve an incumbent.
 
 **Primary references:**
 

@@ -47,6 +47,9 @@
     {% if page.labs contains 'relaxation-explorer' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-relaxation.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     {% endif %}
+    {% if page.labs contains 'branch-and-bound-tree' %}
+    <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-branch-and-bound.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    {% endif %}
     <script>
       window.MathJax = {
         tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },

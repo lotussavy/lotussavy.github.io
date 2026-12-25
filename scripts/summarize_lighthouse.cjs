@@ -11,7 +11,8 @@ const runs=[
  ['Optimization OPT-007 mobile','lighthouse-optimization-integrality-mobile.json'],
  ['Optimization OPT-008 mobile','lighthouse-optimization-validation-mobile.json'],
  ['Optimization OPT-009 mobile','lighthouse-optimization-enumeration-mobile.json'],
- ['Optimization OPT-010 mobile','lighthouse-optimization-relaxation-mobile.json']
+ ['Optimization OPT-010 mobile','lighthouse-optimization-relaxation-mobile.json'],
+ ['Optimization OPT-011 mobile','lighthouse-optimization-branch-and-bound-mobile.json']
 ];
 const table=['\n### Lighthouse lab baseline\n','| Page | Performance | Accessibility | SEO | LCP | CLS | TBT |','|---|---:|---:|---:|---:|---:|---:|'];
 for(const [name,file] of runs){
