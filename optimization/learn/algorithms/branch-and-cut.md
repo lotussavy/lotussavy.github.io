@@ -119,13 +119,13 @@ Let \\(F_N\\) denote all original integer-feasible points satisfying a node's br
 a^\top x\le\beta
 \\]
 
-is **valid** at node \\(N\\) if every \\(x\in F_N\\) satisfies it. It is a **violated cut** for the current LP optimizer \\(\hat{x}\\) if additionally \\(a^\top\hat{x}>\beta\\). After adding it, the new relaxation is
+is **valid** at node \\(N\\) if every \\(x\in F_N\\) satisfies it. It is a **violated cut** for the current LP optimizer \\(\hat{x}\\) if additionally \\(a^\top\hat{x}>\beta\\). After adding it, denote the new relaxation by \\(Q_N\\):
 
 \\[
-P'_N=P_N\cap\lbrace x:a^\top x\le\beta\rbrace.
+Q_N=P_N\cap\lbrace x:a^\top x\le\beta\rbrace.
 \\]
 
-Validity guarantees \\(F_N\subseteq P'_N\subseteq P_N\\). Separation is the task of identifying a valid inequality violated by a given relaxation solution. The inequality may be nonviolated or redundant at a different point; in this explorer, only violated inequalities are added.
+Validity guarantees \\(F_N\subseteq Q_N\subseteq P_N\\). Separation is the task of identifying a valid inequality violated by a given relaxation solution. The inequality may be nonviolated or redundant at a different point; in this explorer, only violated inequalities are added.
 
 A **global cut** is valid for all original integer-feasible points. It may be used throughout the search. A **local cut** relies on restrictions of a specific search node; it is guaranteed only for solutions in that node and its descendants. This teaching solver inherits every added cut within the subtree and never copies a local cut into an unrelated branch. Globally valid cuts could be shared across all open nodes in a production implementation; here they are only inherited to simplify the trace.
 
@@ -177,13 +177,13 @@ A proof that used a branch-specific upper bound must not be treated as a proof o
 **Bound direction.** In maximization, where the integer node optimum exists,
 
 \\[
-z_N^{\star}\le \max_{x\in P'_N}c^\top x\le\max_{x\in P_N}c^\top x.
+z_N^{\star}\le \max_{x\in Q_N}c^\top x\le\max_{x\in P_N}c^\top x.
 \\]
 
 In minimization,
 
 \\[
-z_N^{\star}\ge\min_{x\in P'_N}c^\top x\ge\min_{x\in P_N}c^\top x.
+z_N^{\star}\ge\min_{x\in Q_N}c^\top x\ge\min_{x\in P_N}c^\top x.
 \\]
 
 The second set of inequalities holds because we optimize over a smaller set after adding a cut. If the tighter LP is empty, the node has no integer point; no finite LP objective should be invented. If the LP optimizer is integral, the node's relaxation bound and its attainable integer objective coincide.
@@ -198,7 +198,7 @@ A branch-and-cut loop extends the OPT-011 algorithm:
 4. If a fractional solution remains, branch on the first fractional integer variable, using its floor and ceiling. Pass the active cuts to both children.
 5. Continue until the frontier is exhausted. If a feasible incumbent exists, its value is optimal; otherwise, the original integer model is infeasible.
 
-Cut separation is done at the root and later nodes, not just as preprocessing. The explorer uses deterministic depth-first traversal, first fractional x then y, and lexicographically first optimal vertex. Cut candidates are considered in capacity, delivery, variable, then node-derived delivery order when all are enabled. A cut step includes its re-solve; the next node-decision step records whether to branch or close. Both root and child LP solves count toward computational work. No objective-value rounding is used in this lesson so the effects of model cuts and bound rounding are not confused.
+Cut separation is done at the root and later nodes, not just as preprocessing. The explorer uses deterministic depth-first traversal, first fractional x then y, and lexicographically first optimal vertex. Cut candidates are considered in capacity, delivery, variable, then node-derived delivery order when all are enabled. A cut step includes its re-solve; the next node-decision step records whether to branch or close. If the re-solve is infeasible, the previous finite bound is retained only until the explicit closure event; the new node LP has no finite objective. Both root and child LP solves count toward computational work. No objective-value rounding is used in this lesson so the effects of model cuts and bound rounding are not confused.
 
 Modern integer optimization systems can generate many cut families, use separation priorities, cut pools, heuristics and different node-selection strategies. Local or global cuts must still be valid for their stated scopes. Excessive cuts can increase LP cost, degrade numerical stability or provide little benefit; a smaller tree alone is not a runtime guarantee.
 

@@ -40,9 +40,11 @@ const {chromium}=require('playwright');
    await get('preset').selectOption('zero');await get('finish').click();assert.equal(await get('inc').innerText(),'0');assert.equal(await get('gap').innerText(),'Absolute gap: 0');
    await get('preset').selectOption('default');await get('cap').focus();await get('cap').press('End');assert.equal(await get('cap').inputValue(),'12');assert.equal(await get('nodes').innerText(),'0 / 1');
    await get('preset').selectOption('local');await get('finish').click();
-   for(const width of [375,320]){
+   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+   for(const width of [1280,375,320]){
     await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),route+'/'+width);
     assert.equal(await lab.locator('.ol-bc-scroll').getAttribute('tabindex'),'0');
+    const audit=await page.evaluate(()=>axe.run(document.querySelector('[data-bc]'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(audit.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),[],route+' populated tree/'+width);
    }
    if(route.includes('/learn/')){
     await page.waitForFunction(()=>Boolean(window.MathJax?.startup?.promise));await page.evaluate(()=>window.MathJax.startup.promise);
