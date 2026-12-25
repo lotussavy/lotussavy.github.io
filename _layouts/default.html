@@ -50,6 +50,9 @@
     {% if page.labs contains 'branch-and-bound-tree' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-branch-and-bound.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     {% endif %}
+    {% if page.labs contains 'heuristics-explorer' %}
+    <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-heuristics.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    {% endif %}
     {% if page.labs contains 'branch-and-cut-explorer' %}
     <link rel="stylesheet" media="screen" href="{{ '/assets/css/optimization-branch-and-cut.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     {% endif %}

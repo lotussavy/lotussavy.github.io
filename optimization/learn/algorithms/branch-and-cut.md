@@ -25,6 +25,9 @@ prerequisites:
 previous_lesson:
   title: "Branch-and-Bound"
   url: /optimization/learn/algorithms/branch-and-bound/
+next_lesson:
+  title: "Heuristics vs Exact Methods"
+  url: /optimization/learn/algorithms/heuristics-versus-exact-methods/
 concepts: [branch-and-cut, cutting-plane, valid-inequality, separation, global-cut, local-cut, relaxation-strength, branch-and-bound, node-bound]
 labs: [branch-and-cut-explorer]
 reviewed_on: 2026-12-25
@@ -375,4 +378,4 @@ All integer-feasible decisions of the node are contained in the cut relaxation. 
 
 Branch-and-cut combines valid inequalities, LP reoptimization and systematic branching. A violated cut improves the relaxation geometry without deleting integer-feasible points. Bounds must be interpreted in the correct direction, cut scope must be respected, and a complete search establishes an optimality or infeasibility certificate.
 
-The next chapter, **OPT-013: Heuristics vs Exact Methods**, will address heuristic approaches and how feasible solutions can be obtained without waiting for a complete exact search. Until it is published, use the [standalone explorer]({{ '/optimization/labs/branch-and-cut/' | relative_url }}) to compare cut policies and their exact terminal results.
+Continue with [OPT-013: Heuristics vs Exact Methods]({{ '/optimization/learn/algorithms/heuristics-versus-exact-methods/' | relative_url }}) to compare feasible heuristic solutions with rigorous optimality certificates. Revisit the [standalone explorer]({{ '/optimization/labs/branch-and-cut/' | relative_url }}) to compare cut policies and exact terminal results.

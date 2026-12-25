@@ -1,0 +1,17 @@
+# OPT-013 instructional design
+
+December 25, 2026 — owner-authorized next chapter.
+
+| Learning outcome | Interactive task | Evidence |
+| --- | --- | --- |
+| Distinguish exact methods, heuristics, and certificates | Compare a greedy feasible plan with a budget-limited enumeration | Checks 1–2 |
+| Construct a deterministic density heuristic, respecting the capacity | Follow acceptance and rejection ledger | Checks 1, 3 |
+| Explain local optimality versus global optimality | Toggle best-improvement one-add/one-swap neighborhood, compare trap and improvement presets | Checks 3–4 |
+| Use fractional-knapsack LP and integer objective bounds | Inspect exact rational upper bound and certified absolute gap before and after enumeration | Checks 2, 5–6 |
+| Compare hybrid seeding and work honestly | Toggle seed, advance subsets, compare certificates and counts | Checks 6–7 |
+
+Original synthetic 0–1 project selection: six independent projects with positive integer resource requirements and nonnegative integer benefits, single nonnegative capacity, maximize benefit. Explicitly no mandatory delivery, so empty set always feasible. Default density trap A=(6,14), B=(5,11), C=(5,11), D=(3,4), E=(2,2), F=(1,1), capacity 10. Greedy A,D,F obtains 19; no improving one-add or one-swap exists; B,C gives 22; fractional bound 114/5=22.8; floor 22; equality certifies before all 64 subsets inspected. Improvement case A=(6,16), B=(3,7), C=(4,9), D=(5,10), E=(5,10), F=(7,15), capacity 10: greedy A,B 23, exchange B for C gives 25, bound 101/4=25.25, floor 25. Coincidental-optimum case A=(6,15), B=(7,14), C=(8,13), D=(9,12), E=(10,10), F=(11,9), capacity 10: greedy 15, LP upper 23, exact 15; heuristic alone cannot prove it. Tied and zero-objective cases included; capacity 0 and large capacity. Fractional packing is exact only for the one-capacity nonnegative LP, not for general MILP.
+
+Density, absolute benefit and lightest-first constructive heuristics, optional best strictly improving single-add or single-swap local search, deterministic ties. The exact baseline is exhaustive binary-mask enumeration, optionally initialized with the feasible heuristic result; exact reference not used by heuristic. A learner controls subset budget or steps, can see progress, incumbent, bound, absolute gap and actual candidate. Stop early only as a teaching choice: if incumbent equals proven integer upper bound it is certified, otherwise remaining global gap unknown within bound; after full enumeration global bound collapses to optimum. Relative gap not used; no division by zero. Compare greedy item checks, local neighbor evaluations, and exact subset checks as different work units; not measured times or algorithm superiority. Warm start cannot reduce full enumeration count, though often useful for pruning in branch-and-bound.
+
+Mathematical review: exact cross-product density ordering; exact rational relaxation and floor; independent brute-force subset oracle (Python itertools combinations), DP and SciPy HiGHS LP/MILP on distinct scenarios/capacities; compare all traces across Python and JS, feasibility of every path, no improving neighbor at termination, monotonic feasible incumbent, complete exact enumeration, zero/ties, gap and early certificate. No claim of general approximation factor or speed. Browser tests include both routes, responsive/keyboard, populated audits, math rendering, code identity, no-JS fallback and navigation. Dedicated screen-reader compatibility AT-001 remains unexecuted.

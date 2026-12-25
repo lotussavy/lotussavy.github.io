@@ -1,0 +1,56 @@
+<section class="ol-he" data-he aria-labelledby="he-title">
+  <h3 id="he-title">Heuristic vs Exact Explorer</h3>
+  <p>Select projects under one resource budget. Compare a constructive rule, optional local improvement, and a controlled exhaustive search on precisely the same instance.</p>
+  <fieldset data-he-controls disabled>
+    <legend>Problem and heuristic</legend>
+    <div class="ol-he-inputs">
+      <div><label for="he-preset">Scenario</label><select id="he-preset" data-he-preset><option value="trap">Greedy trap</option><option value="improve">Local improvement</option><option value="coincide">Coincidental optimum</option><option value="ties">Tied benefits and densities</option><option value="zero">Zero benefits</option></select></div>
+      <div><label for="he-policy">Greedy rule</label><select id="he-policy" data-he-policy><option value="density">Highest benefit / resource</option><option value="benefit">Highest benefit</option><option value="lightest">Lightest project first</option></select></div>
+      <div><label for="he-capacity">Resource budget: <output data-he-capacity-text>10</output></label><input type="range" id="he-capacity" data-he-capacity min="0" max="30" step="1" value="10"></div>
+      <div class="ol-he-check"><label for="he-improve"><input type="checkbox" id="he-improve" data-he-improve> Improve with one-add / one-swap search</label></div>
+    </div>
+    <p class="ol-he-note">Changing the problem or heuristic recalculates that plan and restarts the exact search at zero subsets. No exact result is used by the heuristic.</p>
+  </fieldset>
+  <div class="ol-he-panel">
+    <h4>1. Construct a feasible plan</h4>
+    <p data-he-greedy-summary>Density rule: A, D, F; benefit 19, resource 10 / 10.</p>
+    <div class="ol-he-scroll" role="region" tabindex="0" aria-label="Project data and plan membership; scroll horizontally on narrow screens">
+      <table><caption>Project data and selections</caption><thead><tr><th scope="col">Project</th><th scope="col">Resource</th><th scope="col">Benefit</th><th scope="col">Density</th><th scope="col">Heuristic</th><th scope="col">Search best</th></tr></thead><tbody data-he-items><tr><th scope="row">A</th><td>6</td><td>14</td><td>2.33</td><td>Yes</td><td>No</td></tr><tr><th scope="row">B</th><td>5</td><td>11</td><td>2.20</td><td>No</td><td>No</td></tr><tr><th scope="row">C</th><td>5</td><td>11</td><td>2.20</td><td>No</td><td>No</td></tr><tr><th scope="row">D</th><td>3</td><td>4</td><td>1.33</td><td>Yes</td><td>No</td></tr><tr><th scope="row">E</th><td>2</td><td>2</td><td>1.00</td><td>No</td><td>No</td></tr><tr><th scope="row">F</th><td>1</td><td>1</td><td>1.00</td><td>Yes</td><td>No</td></tr></tbody></table>
+    </div>
+    <details><summary>Greedy decision ledger</summary><div class="ol-he-scroll" role="region" tabindex="0" aria-label="Greedy decisions"><table><caption>Each project is considered exactly once</caption><thead><tr><th scope="col">Project</th><th scope="col">Decision</th><th scope="col">Resource used</th><th scope="col">Benefit</th></tr></thead><tbody data-he-greedy><tr><td colspan="4">Enable JavaScript to inspect the trace.</td></tr></tbody></table></div></details>
+    <div class="ol-he-local" data-he-local>Local search is off.</div>
+    <p class="ol-he-note" data-he-work>6 greedy item checks · 0 neighbor checks</p>
+  </div>
+  <div class="ol-he-panel">
+    <h4>2. Search for proof</h4>
+    <fieldset data-he-search-controls disabled>
+      <legend>Exact enumeration</legend>
+      <div class="ol-he-check"><label for="he-seed"><input type="checkbox" id="he-seed" data-he-seed> Start from heuristic incumbent (warm start)</label></div>
+      <label for="he-budget">Subsets examined: <output data-he-budget-text>0 / 64</output></label>
+      <input id="he-budget" data-he-budget type="range" min="0" max="64" step="1" value="0">
+      <div class="ol-he-actions"><button type="button" data-he-step>Next subset</button><button type="button" data-he-eight>Advance 8</button><button type="button" data-he-finish>Examine all</button><button type="button" data-he-reset>Reset search</button></div>
+      <p class="ol-he-note">Subsets follow binary-mask order, A is the least significant bit. A complete run checks all 64 subsets, with or without a warm start. Moving the budget backward reconstructs the prefix.</p>
+    </fieldset>
+    <div class="ol-he-metrics">
+      <div><span>Feasible heuristic benefit</span><strong data-he-hvalue>19</strong><small data-he-hplan>A, D, F</small></div>
+      <div><span>Best feasible search benefit</span><strong data-he-inc>0</strong><small data-he-iplan>Empty set</small></div>
+      <div><span>Proven upper bound</span><strong data-he-bound>22</strong><small data-he-lp>Fractional LP: 114/5; floor = 22</small></div>
+    </div>
+    <div class="ol-he-chart" role="img" aria-label="Benefit comparison and bound" data-he-chart>
+      <div><span>Heuristic plan</span><span data-he-bar-h-text>19</span><div class="ol-he-track"><div data-he-bar-h class="ol-he-bar heuristic" style="width:86%"></div></div></div>
+      <div><span>Search incumbent</span><span data-he-bar-i-text>0</span><div class="ol-he-track"><div data-he-bar-i class="ol-he-bar incumbent" style="width:0"></div></div></div>
+      <div><span>Proven upper bound</span><span data-he-bar-u-text>22</span><div class="ol-he-track"><div data-he-bar-u class="ol-he-bar bound" style="width:100%"></div></div></div>
+    </div>
+    <p class="ol-he-result" role="status" aria-live="polite" aria-atomic="true" data-he-status>Search has not started. Heuristic plan is feasible; the upper bound does not yet prove it optimal.</p>
+    <p data-he-certificate>Fractional relaxation fills A and 4/5 of B. Integer objective upper bound is 22.</p>
+    <p data-he-last>Last candidate: none examined.</p>
+    <div class="ol-he-scroll" role="region" tabindex="0" aria-label="Recent enumeration decisions; scroll horizontally on narrow screens">
+      <table><caption>Most recent eight subset checks</caption><thead><tr><th scope="col">Mask</th><th scope="col">Projects</th><th scope="col">Resource</th><th scope="col">Benefit</th><th scope="col">Decision</th><th scope="col">Best</th></tr></thead><tbody data-he-ledger><tr><td colspan="6">No subsets examined.</td></tr></tbody></table>
+    </div>
+    <p data-he-compare>Heuristic quality is not established without a proof. Continue enumeration or compare it with the relaxation upper bound.</p>
+    <p class="ol-he-note">Counts are distinct kinds of work (item checks, neighbor checks, subset checks), not measured running times. The heuristic does not inspect the exact enumeration, and completion is not necessary if a feasible plan already attains a valid bound.</p>
+  </div>
+  <noscript><p>JavaScript is off; controls are disabled. At capacity 10, the density heuristic picks A, D and F, obtaining 19. No improving one-add or one-swap exists. The feasible pair B and C gives 22. The fractional LP bound is 114/5, so the integer upper bound is 22: that pair is certified optimal. Full enumeration checks all 64 subsets.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/heuristics-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/heuristics-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

@@ -245,6 +245,22 @@
     "lesson": "OPT-009"
   },
   {
+    "id": "exact-method",
+    "title": "Exact method",
+    "aliases": [
+      "exact algorithm",
+      "exact optimization"
+    ],
+    "definition": "An algorithm designed to establish an optimum or other definitive model status when run to completion under its assumptions. An interrupted exact search need not have an optimal solution.",
+    "example": "Full enumeration certifies the best feasible project selection after checking every subset.",
+    "lesson": "OPT-013",
+    "related": [
+      "enumeration",
+      "branch-and-bound",
+      "optimality-certificate"
+    ]
+  },
+  {
     "id": "exhaustive-enumeration",
     "title": "Exhaustive enumeration",
     "aliases": [
@@ -363,6 +379,23 @@
     ]
   },
   {
+    "id": "greedy-heuristic",
+    "title": "Greedy heuristic",
+    "aliases": [
+      "greedy algorithm",
+      "greedy construction",
+      "density rule"
+    ],
+    "definition": "A constructive rule that selects a locally attractive decision at each step without a general global optimality guarantee.",
+    "example": "Ranking indivisible projects by benefit per resource and accepting those that fit gives 19 in the OPT-013 trap although 22 is feasible.",
+    "lesson": "OPT-013",
+    "related": [
+      "heuristic",
+      "knapsack-problem",
+      "feasible-solution"
+    ]
+  },
+  {
     "id": "heuristic",
     "title": "Heuristic",
     "aliases": [
@@ -478,6 +511,23 @@
     ]
   },
   {
+    "id": "knapsack-problem",
+    "title": "Knapsack problem",
+    "aliases": [
+      "binary knapsack",
+      "0-1 knapsack",
+      "project selection"
+    ],
+    "definition": "A selection problem maximizing total benefits subject to a resource capacity; in the 0–1 version each item is selected wholly or not at all.",
+    "example": "Six projects of resource weights 6, 5, 5, 3, 2, 1 compete for ten units.",
+    "lesson": "OPT-013",
+    "related": [
+      "binary-variable",
+      "lp-relaxation",
+      "greedy-heuristic"
+    ]
+  },
+  {
     "id": "level-set",
     "title": "Level set",
     "aliases": [
@@ -540,6 +590,23 @@
       "global-optimum",
       "best-known-solution",
       "optimality-certificate"
+    ]
+  },
+  {
+    "id": "local-search",
+    "title": "Local search",
+    "aliases": [
+      "neighborhood search",
+      "hill climbing",
+      "local improvement"
+    ],
+    "definition": "An improvement method that explores specified nearby alternatives to a current solution and may stop at a local rather than global optimum.",
+    "example": "Exchange a selected project for an unselected project if the resource constraint holds and benefit increases.",
+    "lesson": "OPT-013",
+    "related": [
+      "neighborhood",
+      "local-optimum",
+      "heuristic"
     ]
   },
   {
@@ -671,6 +738,23 @@
       "model-validation",
       "optimality-certificate",
       "dimensional-consistency"
+    ]
+  },
+  {
+    "id": "neighborhood",
+    "title": "Neighborhood",
+    "aliases": [
+      "move set",
+      "one swap",
+      "one add"
+    ],
+    "definition": "The set of candidate solutions reachable from a current solution by a specified move; a local optimum is relative to the chosen feasible neighborhood.",
+    "example": "One-add and one-swap moves do not improve the density trap plan, even though a larger exchange does.",
+    "lesson": "OPT-013",
+    "related": [
+      "local-search",
+      "local-optimum",
+      "feasible-set"
     ]
   },
   {
@@ -1028,6 +1112,23 @@
       "cutting-plane",
       "global-cut",
       "local-cut"
+    ]
+  },
+  {
+    "id": "warm-start",
+    "title": "Warm start",
+    "aliases": [
+      "starting solution",
+      "initial feasible plan",
+      "heuristic seed"
+    ],
+    "definition": "A previously obtained compatible solution or other initialization information used to start an optimization algorithm. A feasible seed can improve the initial best-known objective; it does not by itself prove optimality.",
+    "example": "Start exact enumeration from the greedy plan of benefit 19 rather than the empty set. A full enumeration still checks all 64 subsets.",
+    "lesson": "OPT-013",
+    "related": [
+      "best-known-solution",
+      "heuristic",
+      "branch-and-bound"
     ]
   }
 ]

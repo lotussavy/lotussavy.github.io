@@ -1,0 +1,8 @@
+# OPT-013 / Heuristics vs Exact Methods review record
+
+December 25, 2026 — candidate implementation.
+
+- Eleven-section lesson, seven assessments, embedded and standalone explorer, exact downloadable standard-library Python.
+- Five new Node tests pass. 13,020 preset/budget configurations, 340,380 subset events, 548 local sweeps, 6,574 certified search prefixes, 160 distinct generated-instance checks, independent DP and subset references. Every heuristic and seeded search incumbent is feasible, every prefix bound covers the exact optimum, local neighborhoods enumerated independently, all complete searches obtain the optimum, with deterministic tie selection.
+- Three Python tests pass, comparing all 13,020 JS/Python prefix traces field by field. Independent combinations + SciPy HiGHS check 155 LPs and 155 MILPs. Default greedy trap 19 vs 22; local add/swap improvement 23 to 25; coincidental optimum 15 with loose upper bound 23. The certificate is separate from the heuristic; both objective loss and bound gap are explicitly distinguished; zero objective needs no relative division. 
+- Candidate accessibility metadata remains false until complete browser/site-wide verification. Dedicated screen-reader compatibility testing AT-001 remains outstanding. Synthetic single-capacity teaching model, not externally peer-reviewed, a general-purpose solver or industrial runtime benchmark.
