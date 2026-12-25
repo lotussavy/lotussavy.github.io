@@ -27,6 +27,9 @@ prerequisites:
 previous_lesson:
   title: "Branch-and-Cut"
   url: /optimization/learn/algorithms/branch-and-cut/
+next_lesson:
+  title: "Optimality Gap and Solver Logs"
+  url: /optimization/learn/algorithms/optimality-gap-and-solver-logs/
 concepts: [heuristic, exact-method, greedy-heuristic, local-search, neighborhood, warm-start, knapsack-problem, optimality-gap, optimality-certificate, lp-relaxation]
 labs: [heuristics-explorer]
 reviewed_on: 2026-12-25
@@ -336,4 +339,4 @@ Further reading: [OPT-009: Enumeration, Search, and Complexity]({{ '/optimizatio
 
 Heuristics construct or improve feasible plans but need independent evidence to make global claims. Exact methods can produce bounds and proof, although a stopped search may provide only an incumbent and a gap. Combining them is often useful, as long as feasibility and bound validity are preserved.
 
-The next chapter, **OPT-014: Optimality Gap and Solver Logs**, will extend our optimization algorithm toolkit by interpreting solver bounds, incumbents, stopping criteria and logs. Until it is published, use the [standalone comparison explorer]({{ '/optimization/labs/heuristics/' | relative_url }}) and explain which of your results are feasible, suboptimal, or certified optimal.
+Continue to [OPT-014: Optimality Gap and Solver Logs]({{ '/optimization/learn/algorithms/optimality-gap-and-solver-logs/' | relative_url }}) to interpret solver bounds, stopping criteria and reproducible logs.

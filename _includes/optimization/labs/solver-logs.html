@@ -1,0 +1,42 @@
+<section class="ol-sl" data-sl aria-labelledby="sl-title">
+  <h3 id="sl-title">Annotated Solver Log Explorer</h3>
+  <p>Replay a deterministic branch-and-bound search on six synthetic projects with one capacity of 10 units. Change the objective and stopping rules to see what is actually certified. These are generated teaching logs, not Gurobi or other commercial solver output.</p>
+  <fieldset data-sl-controls disabled>
+    <legend>Model and termination settings</legend>
+    <div class="ol-sl-inputs">
+      <div><label for="sl-preset">Scenario</label><select id="sl-preset" data-sl-preset><option value="trap">Improve the feasible plan</option><option value="coincide">Improve the bound</option><option value="zero">Zero benefits</option></select></div>
+      <div><label for="sl-sense">Objective direction</label><select id="sl-sense" data-sl-sense><option value="max">Maximize net benefit</option><option value="min">Minimize negative net benefit</option></select></div>
+      <div><label for="sl-shift">Constant added to benefit</label><select id="sl-shift" data-sl-shift><option value="0">0 — original objective</option><option value="-19">−19 — zero warm-start objective</option><option value="-20">−20 — opposite signs</option><option value="-22">−22 — zero optimum (first scenario)</option></select></div>
+      <div class="ol-sl-check"><label for="sl-warm"><input id="sl-warm" data-sl-warm type="checkbox" checked> Start with a feasible greedy plan</label></div>
+      <div><label for="sl-limit">Node limit</label><select id="sl-limit" data-sl-limit><option value="127">127 — full allowance</option><option value="0">0 — root bound only</option><option value="1">1 node</option><option value="4">4 nodes</option><option value="10">10 nodes</option><option value="20">20 nodes</option></select></div>
+      <div><label for="sl-relative">Relative gap target</label><select id="sl-relative" data-sl-relative><option value="0">0% — exact</option><option value="100">1%</option><option value="500">5%</option><option value="1000">10%</option><option value="2000">20%</option><option value="5000">50%</option></select></div>
+      <div><label for="sl-absolute">Absolute gap target (objective units)</label><select id="sl-absolute" data-sl-absolute><option value="0">0 — exact</option><option value="1">1 unit</option><option value="3">3 units</option></select></div>
+    </div>
+    <p class="ol-sl-note">Changing settings restarts the replay. The first satisfied rule stops the run: exact equality, either positive gap target, or the node limit, in that order. The root relaxation is bounded before node 1. Counts are not seconds.</p>
+    <details><summary>Inspect the instance</summary><div class="ol-sl-scroll" role="region" tabindex="0" aria-label="Project data"><table><caption>Capacity 10: positive resource requirements and nonnegative integer benefits</caption><thead><tr><th scope="col">Project</th><th scope="col">Resource</th><th scope="col">Benefit</th></tr></thead><tbody data-sl-items><tr><th scope="row">A</th><td>6</td><td>14</td></tr><tr><th scope="row">B</th><td>5</td><td>11</td></tr><tr><th scope="row">C</th><td>5</td><td>11</td></tr><tr><th scope="row">D</th><td>3</td><td>4</td></tr><tr><th scope="row">E</th><td>2</td><td>2</td></tr><tr><th scope="row">F</th><td>1</td><td>1</td></tr></tbody></table></div></details>
+    <label for="sl-step">Processed nodes: <output data-sl-step-text>0</output></label><input id="sl-step" data-sl-step type="range" min="0" max="9" step="1" value="0">
+    <div class="ol-sl-actions"><button type="button" data-sl-next>Process next node</button><button type="button" data-sl-run>Run to stop</button><button type="button" data-sl-reset>Restart replay</button></div>
+  </fieldset>
+  <div class="ol-sl-metrics">
+    <div><span data-sl-inc-label>Incumbent · lower bound</span><strong data-sl-inc>19</strong><small data-sl-plan>A, D, F · resource 10 / 10</small></div>
+    <div><span data-sl-bound-label>Best bound · upper bound</span><strong data-sl-bound>22</strong><small>Global, not just the current node</small></div>
+    <div><span>Absolute gap</span><strong data-sl-gap>3</strong><small>Objective units</small></div>
+    <div><span>Relative gap</span><strong data-sl-relative-gap>15.79%</strong><small>Absolute gap / |incumbent|</small></div>
+  </div>
+  <div class="ol-sl-panel">
+    <h4>Certified objective interval</h4>
+    <p data-sl-interval>19 ≤ optimum ≤ 22. At most 3 objective units can be gained.</p>
+    <div class="ol-sl-scale" aria-hidden="true"><span data-sl-scale-low>0</span><span data-sl-scale-high>43</span></div>
+    <div class="ol-sl-track" role="img" aria-label="Objective interval from 19 to 22 on scale 0 to 43" data-sl-track><div class="ol-sl-band" data-sl-band style="left:44.18%;width:6.98%"></div><span class="ol-sl-point ol-sl-i" data-sl-point-i style="left:44.18%"></span><span class="ol-sl-point ol-sl-b" data-sl-point-b style="left:51.16%"></span></div>
+    <p class="ol-sl-note"><span class="ol-sl-key ol-sl-i"></span> Feasible objective <span class="ol-sl-key ol-sl-b"></span> Valid best bound. Shaded interval contains the unknown optimal objective; matching markers certify it. Scale includes all possible raw benefits and the objective shift.</p>
+    <p class="ol-sl-result" role="status" aria-live="polite" aria-atomic="true" data-sl-status>Ready — feasible incumbent 19; no exact proof yet.</p>
+    <p data-sl-event>Root bounded; greedy warm start. One open node.</p>
+  </div>
+  <div class="ol-sl-scroll" role="region" tabindex="0" aria-label="Solver log rows; scroll horizontally on narrow screens">
+    <table><caption>Generated log prefix — most recent row highlighted</caption><thead><tr><th scope="col">Nodes</th><th scope="col">Open</th><th scope="col">Event</th><th scope="col">Incumbent</th><th scope="col">Best bound</th><th scope="col">Abs. gap</th><th scope="col">Rel. gap</th></tr></thead><tbody data-sl-log><tr data-selected="true"><th scope="row">0</th><td>1</td><td>Warm start; root bounded</td><td>19</td><td>22</td><td>3</td><td>15.79%</td></tr></tbody></table>
+  </div>
+  <p data-sl-explanation>At the initial row, the root bound is the floor of 22.8. The gap is 3/19, not 3/22. A positive gap is a certificate of remaining uncertainty, not necessarily the actual loss.</p>
+  <noscript><p>JavaScript is off; controls are disabled. Default trace: the initial greedy plan A,D,F achieves 19, the integer root bound is 22 and the relative gap is 15.79%. After processing nine nodes, B,C achieves 22 and the bound remains 22: exact proof, with three open nodes unable to improve it. A 20% relative target stops at row zero even though this plan is suboptimal. In a cold run before a feasible solution is recorded, the gap is unavailable, not zero.</p></noscript>
+  <script defer src="{{ '/assets/js/optimization/solver-logs-model.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+  <script defer src="{{ '/assets/js/optimization/solver-logs-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+</section>

@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
     '/optimization/learn/algorithms/enumeration-search-and-complexity/', '/optimization/labs/enumeration/',
     '/optimization/learn/algorithms/lp-relaxations-and-bounds/', '/optimization/labs/relaxation/',
     '/optimization/learn/algorithms/branch-and-bound/', '/optimization/labs/branch-and-bound/',
-    '/optimization/learn/algorithms/branch-and-cut/', '/optimization/labs/branch-and-cut/', '/optimization/learn/algorithms/heuristics-versus-exact-methods/', '/optimization/labs/heuristics/'];
+    '/optimization/learn/algorithms/branch-and-cut/', '/optimization/labs/branch-and-cut/', '/optimization/learn/algorithms/heuristics-versus-exact-methods/', '/optimization/labs/heuristics/', '/optimization/learn/algorithms/optimality-gap-and-solver-logs/', '/optimization/labs/solver-logs/'];
   const results = [];
   try {
     for (const width of [1280, 375, 320]) {

@@ -346,6 +346,23 @@
     ]
   },
   {
+    "id": "gap-tolerance",
+    "title": "Gap tolerance",
+    "aliases": [
+      "MIPGap parameter",
+      "absolute gap target",
+      "relative gap target"
+    ],
+    "definition": "A specified acceptable amount of objective uncertainty used as a termination criterion. Reaching a positive tolerance need not establish exact equality.",
+    "example": "A feasible objective of 19 and upper bound of 22 meet a relative target of 20% under the feasible-objective denominator convention.",
+    "lesson": "OPT-014",
+    "related": [
+      "optimality-gap",
+      "relative-optimality-gap",
+      "solver-status"
+    ]
+  },
+  {
     "id": "global-cut",
     "title": "Global cut",
     "aliases": [
@@ -359,6 +376,24 @@
       "cutting-plane",
       "local-cut",
       "valid-inequality"
+    ]
+  },
+  {
+    "id": "global-objective-bound",
+    "title": "Global objective bound",
+    "aliases": [
+      "best bound",
+      "BestBd",
+      "dual bound"
+    ],
+    "definition": "A valid optimistic bound on the optimal objective across the remaining search as well as the best feasible value; it is an upper bound for max and a lower bound for min.",
+    "example": "A maximizing search with feasible benefit 19 and global upper bound 22 certifies the interval [19,22].",
+    "lesson": "OPT-014",
+    "related": [
+      "node-bound",
+      "upper-bound",
+      "lower-bound",
+      "search-frontier"
     ]
   },
   {
@@ -774,6 +809,22 @@
     ]
   },
   {
+    "id": "node-limit",
+    "title": "Node limit",
+    "aliases": [
+      "NodeLimit",
+      "processed node cap"
+    ],
+    "definition": "A limit on the number of search-tree nodes processed by an algorithm, as defined by its implementation. Reaching it may interrupt an incomplete proof.",
+    "example": "At four processed nodes the OPT-014 first scenario has feasible benefit 19 and global bound 22.",
+    "lesson": "OPT-014",
+    "related": [
+      "search-node",
+      "solver-status",
+      "time-limit"
+    ]
+  },
+  {
     "id": "objective-function",
     "title": "Objective function",
     "aliases": [
@@ -912,7 +963,7 @@
       "percentage bound gap"
     ],
     "definition": "A bound difference scaled by an explicitly specified nonzero reference magnitude. A common convention divides the absolute upper–lower bound gap by the absolute feasible candidate value.",
-    "example": "For bounds 10 and 35/3, dividing their difference by 10 gives about 16.67%. A zero denominator is undefined under this definition.",
+    "example": "For bounds 19 and 22, dividing their difference by 19 gives 15.79%. With a zero feasible objective, the ratio is undefined as ordinary division; some conventions assign zero at equality or infinity otherwise.",
     "lesson": "OPT-010",
     "related": [
       "optimality-gap",
@@ -1033,6 +1084,24 @@
     ]
   },
   {
+    "id": "solver-status",
+    "title": "Solver status",
+    "aliases": [
+      "termination status",
+      "solve status",
+      "termination reason"
+    ],
+    "definition": "The outcome or reason a solver reports when a solve ends, such as optimal within tolerance, infeasible, or stopped at a limit. Interpret it with solution availability and valid bounds.",
+    "example": "An early time limit without a recorded feasible solution does not establish infeasibility.",
+    "lesson": "OPT-014",
+    "related": [
+      "optimality-certificate",
+      "infeasibility",
+      "gap-tolerance",
+      "time-limit"
+    ]
+  },
+  {
     "id": "tight-constraint",
     "title": "Tight constraint",
     "aliases": [
@@ -1064,6 +1133,22 @@
       "combinatorial-growth"
     ],
     "lesson": "OPT-009"
+  },
+  {
+    "id": "time-limit",
+    "title": "Time limit",
+    "aliases": [
+      "TimeLimit",
+      "wall-clock limit"
+    ],
+    "definition": "An elapsed-time stopping criterion. It is not a proof that an available feasible plan is optimal or that no feasible plan exists.",
+    "example": "A minimizing solve stopped at a time limit with a feasible cost 105 and lower bound 100 can report that the remaining objective improvement is at most 5.",
+    "lesson": "OPT-014",
+    "related": [
+      "solver-status",
+      "node-limit",
+      "optimality-gap"
+    ]
   },
   {
     "id": "trade-off",
